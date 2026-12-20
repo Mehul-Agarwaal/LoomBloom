@@ -55,11 +55,6 @@ func (api API) OnboardingMiddleware(next http.Handler) http.Handler {
 		// Read session token
 		cookie, err := r.Cookie(SessionCookieName)
 		if err != nil {
-			// No session. If trying to access onboarding pages, let through
-			if path == "/plans" || path == "/checkout" || path == "/payment/checkout" || path == "/payment/callback" {
-				next.ServeHTTP(w, r)
-				return
-			}
 			http.Redirect(w, r, "/login", http.StatusSeeOther)
 			return
 		}
@@ -81,18 +76,10 @@ func (api API) OnboardingMiddleware(next http.Handler) http.Handler {
 			return
 		}
 
-		// Check onboarding state
-		if org.SubscriptionPlan == "" || org.SubscriptionPlan == "inactive" {
-			if path != "/plans" && path != "/checkout" && path != "/payment/checkout" && path != "/payment/callback" {
-				http.Redirect(w, r, "/plans", http.StatusSeeOther)
-				return
-			}
-		} else {
-			// Fully onboarded. If trying to go back to onboarding/auth pages, redirect to dashboard
-			if path == "/setup" || path == "/login" || path == "/plans" {
-				http.Redirect(w, r, "/", http.StatusSeeOther)
-				return
-			}
+		// Already logged in. If trying to go back to auth/setup pages, redirect to dashboard
+		if path == "/setup" || path == "/login" {
+			http.Redirect(w, r, "/", http.StatusSeeOther)
+			return
 		}
 
 		// Inject organization into request context
@@ -221,7 +208,7 @@ func (api API) setupPageHandler(w http.ResponseWriter, r *http.Request) {
 			OwnerEmail:       email,
 			Phone:            phone,
 			PhoneVerified:    true,
-			SubscriptionPlan: "inactive",
+			SubscriptionPlan: "starter",
 			PasswordHash:     passwordHash,
 		})
 		if err != nil {
@@ -237,7 +224,7 @@ func (api API) setupPageHandler(w http.ResponseWriter, r *http.Request) {
 		}
 
 		api.createSessionCookie(w, r, org.ID)
-		http.Redirect(w, r, "/plans", http.StatusSeeOther)
+		http.Redirect(w, r, "/", http.StatusSeeOther)
 	}
 }
 
@@ -301,76 +288,6 @@ func (api API) loginPageHandler(w http.ResponseWriter, r *http.Request) {
 		api.createSessionCookie(w, r, org.ID)
 		http.Redirect(w, r, "/", http.StatusSeeOther)
 	}
-}
-
-// plansPageHandler renders the pricing grid
-func (api API) plansPageHandler(w http.ResponseWriter, r *http.Request) {
-	org, ok := GetOrg(r.Context())
-	if !ok {
-		http.Redirect(w, r, "/setup", http.StatusSeeOther)
-		return
-	}
-
-	w.Header().Set("Content-Type", "text/html; charset=utf-8")
-	_ = views.PlansPage(org, "").Render(r.Context(), w)
-}
-
-// checkoutHandler initiates checkout by redirecting to payment screen
-func (api API) checkoutHandler(w http.ResponseWriter, r *http.Request) {
-	if r.Method != http.MethodPost {
-		http.Redirect(w, r, "/plans", http.StatusSeeOther)
-		return
-	}
-
-	_ = r.ParseForm()
-	plan := r.FormValue("plan")
-	if plan == "" {
-		plan = "starter"
-	}
-
-	// Redirect to mock payment gateway screen
-	http.Redirect(w, r, "/payment/checkout?plan="+plan, http.StatusSeeOther)
-}
-
-// mockCheckoutPageHandler renders the mock Stripe/Razorpay payment interface
-func (api API) mockCheckoutPageHandler(w http.ResponseWriter, r *http.Request) {
-	plan := r.URL.Query().Get("plan")
-	org, ok := GetOrg(r.Context())
-	if !ok {
-		http.Redirect(w, r, "/setup", http.StatusSeeOther)
-		return
-	}
-
-	w.Header().Set("Content-Type", "text/html; charset=utf-8")
-	_ = views.MockCheckoutPage(org, plan).Render(r.Context(), w)
-}
-
-// mockPaymentCallbackHandler processes successful payment response
-func (api API) mockPaymentCallbackHandler(w http.ResponseWriter, r *http.Request) {
-	if r.Method != http.MethodPost {
-		http.Redirect(w, r, "/plans", http.StatusSeeOther)
-		return
-	}
-
-	_ = r.ParseForm()
-	plan := r.FormValue("plan")
-	orgID := r.FormValue("org_id")
-
-	if plan == "" || orgID == "" {
-		http.Redirect(w, r, "/plans", http.StatusSeeOther)
-		return
-	}
-
-	// Update organization plan status in DB
-	err := api.store.UpdateSubscriptionPlan(r.Context(), orgID, plan)
-	if err != nil {
-		api.logger.Error("failed to activate subscription plan", "error", err)
-		http.Redirect(w, r, "/plans", http.StatusSeeOther)
-		return
-	}
-
-	api.logger.Info("Payment successful. Subscription activated.", "org_id", orgID, "plan", plan)
-	http.Redirect(w, r, "/", http.StatusSeeOther)
 }
 
 // logoutHandler clears session cookies
