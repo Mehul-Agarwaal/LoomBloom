@@ -46,7 +46,7 @@ func InventoryPage(org store.Organization, stock []store.StockItem, errStr strin
 				}()
 			}
 			ctx = templ.InitializeContext(ctx)
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 1, "<div class=\"page-header\"><div class=\"page-title\"><h2>Inventory & Stock</h2><p>Manage raw materials (yarn) and finished goods (fabric).</p></div><div style=\"display: flex; gap: 12px;\"><a href=\"/inventory/inward\" class=\"btn btn-primary\">Add Stock Inward</a> <a href=\"/inventory/outward\" class=\"btn\" style=\"border: 1px solid var(--line); color: var(--ink);\">Log Dispatch</a></div></div>")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 1, "<div class=\"page-header\"><div class=\"page-title\"><h2>Inventory & Yarn Stock</h2><p>Cotton cones, warp beams, and finished fabric in godown.</p></div><div style=\"display: flex; gap: 12px;\"><a href=\"/inventory/inward\" class=\"btn btn-primary\">+ Add Stock Inward</a> <a href=\"/inventory/outward\" class=\"btn btn-secondary\">Log Dispatch</a></div></div>")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -69,14 +69,14 @@ func InventoryPage(org store.Organization, stock []store.StockItem, errStr strin
 					return templ_7745c5c3_Err
 				}
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 4, " <div class=\"section\"><header><h3>Current Stock Levels</h3><span class=\"subtle\">")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 4, " <div class=\"section\"><header><h3>Current Stock</h3><span class=\"subtle mono\">")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
 			var templ_7745c5c3_Var4 string
 			templ_7745c5c3_Var4, templ_7745c5c3_Err = templ.JoinStringErrs(fmt.Sprintf("%d items", len(stock)))
 			if templ_7745c5c3_Err != nil {
-				return templ.Error{Err: templ_7745c5c3_Err, FileName: `pkg/views/inventory.templ`, Line: 30, Col: 62}
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `pkg/views/inventory.templ`, Line: 30, Col: 67}
 			}
 			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var4))
 			if templ_7745c5c3_Err != nil {
@@ -87,12 +87,12 @@ func InventoryPage(org store.Organization, stock []store.StockItem, errStr strin
 				return templ_7745c5c3_Err
 			}
 			if len(stock) == 0 {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 6, "<p class=\"empty\">No inventory items tracked yet. Click \"Add Stock Inward\" to begin.</p>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 6, "<p class=\"empty\">No stock logged yet. Tap + Add Stock Inward to record yarn or fabric.</p>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 			} else {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 7, "<table><thead><tr><th>Item Name</th><th>Quality / Type</th><th>Quantity</th><th>Last Updated</th></tr></thead> <tbody>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 7, "<table><thead><tr><th>Item Name</th><th>Quality / Count</th><th>Quantity</th><th>Storage / Date</th></tr></thead> <tbody>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
@@ -123,20 +123,20 @@ func InventoryPage(org store.Organization, stock []store.StockItem, errStr strin
 					if templ_7745c5c3_Err != nil {
 						return templ_7745c5c3_Err
 					}
-					templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 10, "</td><td style=\"font-weight: 600; color: var(--accent);\">")
+					templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 10, "</td><td class=\"mono\" style=\"font-weight: 600; color: var(--brand-electric-hover);\">")
 					if templ_7745c5c3_Err != nil {
 						return templ_7745c5c3_Err
 					}
 					var templ_7745c5c3_Var7 string
 					templ_7745c5c3_Var7, templ_7745c5c3_Err = templ.JoinStringErrs(fmt.Sprintf("%.2f %s", s.Quantity, s.Unit))
 					if templ_7745c5c3_Err != nil {
-						return templ.Error{Err: templ_7745c5c3_Err, FileName: `pkg/views/inventory.templ`, Line: 49, Col: 104}
+						return templ.Error{Err: templ_7745c5c3_Err, FileName: `pkg/views/inventory.templ`, Line: 49, Col: 131}
 					}
 					_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var7))
 					if templ_7745c5c3_Err != nil {
 						return templ_7745c5c3_Err
 					}
-					templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 11, "</td><td>")
+					templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 11, "</td><td class=\"mono\">")
 					if templ_7745c5c3_Err != nil {
 						return templ_7745c5c3_Err
 					}
@@ -213,7 +213,7 @@ func InventoryInwardFormPage(org store.Organization, errStr string) templ.Compon
 				}()
 			}
 			ctx = templ.InitializeContext(ctx)
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 16, "<div class=\"page-header\"><div class=\"page-title\"><h2>Add Stock Inward</h2><p>Record new raw materials or returned goods.</p></div><a href=\"/inventory\" class=\"btn\" style=\"border: 1px solid var(--line); color: var(--ink);\">Back to Inventory</a></div>")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 16, "<div class=\"page-header\"><div class=\"page-title\"><h2>Add Stock Inward</h2><p>Log incoming yarn cones or returned fabric.</p></div><a href=\"/inventory\" class=\"btn btn-secondary\">Back to Inventory</a></div>")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -236,7 +236,7 @@ func InventoryInwardFormPage(org store.Organization, errStr string) templ.Compon
 					return templ_7745c5c3_Err
 				}
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 19, " <div style=\"max-width: 600px; margin: 0 auto;\"><div class=\"form-card\" style=\"position: static;\"><h3>Inward Details</h3><form action=\"/inventory/inward\" method=\"POST\"><div class=\"form-group\"><label for=\"name\">Item Name *</label> <input type=\"text\" id=\"name\" name=\"name\" class=\"form-control\" placeholder=\"e.g. Cotton Yarn 40s\" required></div><div class=\"form-group\"><label for=\"quality\">Quality / Type</label> <input type=\"text\" id=\"quality\" name=\"quality\" class=\"form-control\" placeholder=\"e.g. A-Grade\"></div><div class=\"form-row\"><div class=\"form-group\"><label for=\"quantity\">Quantity *</label> <input type=\"number\" step=\"0.01\" id=\"quantity\" name=\"quantity\" class=\"form-control\" placeholder=\"0.00\" required></div><div class=\"form-group\"><label for=\"unit\">Unit</label> <input type=\"text\" id=\"unit\" name=\"unit\" class=\"form-control\" value=\"kg\"></div></div><div class=\"form-group\"><label for=\"stored_on\">Storage Location / Date</label> <input type=\"text\" id=\"stored_on\" name=\"stored_on\" class=\"form-control\" placeholder=\"e.g. Godown 1\"></div><button type=\"submit\" class=\"btn btn-primary btn-block\" style=\"margin-top: 16px;\">Record Inward</button></form></div></div>")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 19, " <div style=\"max-width: 600px; margin: 0 auto;\"><div class=\"form-card\" style=\"position: static;\"><h3>Inward Details</h3><form action=\"/inventory/inward\" method=\"POST\"><div class=\"form-group\"><label for=\"name\">Item Name *</label> <input type=\"text\" id=\"name\" name=\"name\" class=\"form-control\" placeholder=\"e.g. Cotton Yarn 40s\" required></div><div class=\"form-group\"><label for=\"quality\">Quality / Count</label> <input type=\"text\" id=\"quality\" name=\"quality\" class=\"form-control\" placeholder=\"e.g. A-Grade\"></div><div class=\"form-row\"><div class=\"form-group\"><label for=\"quantity\">Quantity *</label> <input type=\"number\" step=\"0.01\" id=\"quantity\" name=\"quantity\" class=\"form-control mono\" placeholder=\"0.00\" required></div><div class=\"form-group\"><label for=\"unit\">Unit</label> <input type=\"text\" id=\"unit\" name=\"unit\" class=\"form-control\" value=\"kg\"></div></div><div class=\"form-group\"><label for=\"stored_on\">Godown / Date</label> <input type=\"text\" id=\"stored_on\" name=\"stored_on\" class=\"form-control\" placeholder=\"e.g. Godown 1\"></div><button type=\"submit\" class=\"btn btn-primary btn-block\" style=\"margin-top: 16px;\">Save Inward</button></form></div></div>")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
