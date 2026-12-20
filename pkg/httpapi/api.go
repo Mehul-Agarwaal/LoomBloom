@@ -4,16 +4,26 @@ import (
 	"log/slog"
 	"net/http"
 
+	"golang.org/x/oauth2"
+
 	"loombloom/pkg/store"
 )
 
 type API struct {
-	store  store.Store
-	logger *slog.Logger
+	store       store.Store
+	logger      *slog.Logger
+	googleOAuth *oauth2.Config
+	oauthSecret string
 }
 
-func New(store store.Store, logger *slog.Logger) API {
-	return API{store: store, logger: logger}
+func New(store store.Store, logger *slog.Logger, opts ...Option) API {
+	api := API{store: store, logger: logger}
+	for _, opt := range opts {
+		if opt != nil {
+			opt(&api)
+		}
+	}
+	return api
 }
 
 func (api API) Routes() http.Handler {
@@ -67,6 +77,8 @@ func (api API) Routes() http.Handler {
 
 	mux.HandleFunc("GET /login", api.loginPageHandler)
 	mux.HandleFunc("POST /login", api.loginPageHandler)
+	mux.HandleFunc("GET /auth/google/login", api.googleLoginHandler)
+	mux.HandleFunc("GET /auth/google/callback", api.googleCallbackHandler)
 	mux.HandleFunc("GET /setup", api.setupPageHandler)
 	mux.HandleFunc("POST /setup", api.setupPageHandler)
 	mux.HandleFunc("GET /plans", api.plansPageHandler)

@@ -43,7 +43,11 @@ func init() {
 	db.SetMaxIdleConns(1)
 
 	// Initialize the application router
-	api := httpapi.New(store.New(db), logger)
+	api := httpapi.New(
+		store.New(db),
+		logger,
+		httpapi.WithGoogleOAuth(cfg.GoogleClientID, cfg.GoogleClientSecret, cfg.GoogleRedirectURL),
+	)
 	appHandler = api.Routes()
 }
 

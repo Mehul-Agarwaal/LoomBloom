@@ -46,8 +46,8 @@ func (api API) OnboardingMiddleware(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		path := r.URL.Path
 
-		// Bypasses for static and health endpoints
-		if path == "/healthz" || path == "/readyz" || path == "/setup" || path == "/login" {
+		// Bypasses for static, health, and OAuth endpoints
+		if path == "/healthz" || path == "/readyz" || path == "/setup" || path == "/login" || path == "/auth/google/login" || path == "/auth/google/callback" {
 			next.ServeHTTP(w, r)
 			return
 		}
@@ -68,7 +68,7 @@ func (api API) OnboardingMiddleware(next http.Handler) http.Handler {
 		sess, err := api.store.GetSession(r.Context(), cookie.Value)
 		if err != nil {
 			// Invalid or expired session
-			api.clearSessionCookie(w)
+			api.clearSessionCookie(w, r)
 			http.Redirect(w, r, "/login", http.StatusSeeOther)
 			return
 		}
@@ -76,7 +76,7 @@ func (api API) OnboardingMiddleware(next http.Handler) http.Handler {
 		// Fetch organization
 		org, err := api.store.GetOrganization(r.Context(), sess.OrganizationID)
 		if err != nil {
-			api.clearSessionCookie(w)
+			api.clearSessionCookie(w, r)
 			http.Redirect(w, r, "/login", http.StatusSeeOther)
 			return
 		}
@@ -101,14 +101,33 @@ func (api API) OnboardingMiddleware(next http.Handler) http.Handler {
 	})
 }
 
-func (api API) clearSessionCookie(w http.ResponseWriter) {
+func (api API) createSessionCookie(w http.ResponseWriter, r *http.Request, orgID string) {
+	token := GenerateSessionToken()
+	expiresAt := time.Now().Add(24 * time.Hour)
+	if _, err := api.store.CreateSession(r.Context(), orgID, token, expiresAt); err != nil {
+		api.logger.Error("create session error", "error", err)
+	}
+
+	http.SetCookie(w, &http.Cookie{
+		Name:     SessionCookieName,
+		Value:    token,
+		Path:     "/",
+		Expires:  expiresAt,
+		HttpOnly: true,
+		Secure:   isSecureRequest(r),
+		SameSite: http.SameSiteLaxMode,
+	})
+}
+
+func (api API) clearSessionCookie(w http.ResponseWriter, r *http.Request) {
 	http.SetCookie(w, &http.Cookie{
 		Name:     SessionCookieName,
 		Value:    "",
 		Path:     "/",
 		Expires:  time.Unix(0, 0),
+		MaxAge:   -1,
 		HttpOnly: true,
-		Secure:   false, // Set to true in production with TLS
+		Secure:   isSecureRequest(r),
 		SameSite: http.SameSiteLaxMode,
 	})
 }
@@ -128,104 +147,122 @@ func normalizePhone(phone string) string {
 // setupPageHandler handles GET and POST for organization registration
 func (api API) setupPageHandler(w http.ResponseWriter, r *http.Request) {
 	if r.Method == http.MethodGet {
+		if r.URL.Query().Get("clear_google") == "1" {
+			api.clearPendingGoogleCookie(w, r)
+			http.Redirect(w, r, "/setup", http.StatusSeeOther)
+			return
+		}
+		var pendingPtr *googleUserInfo
+		if pending, ok := api.readPendingGoogleCookie(r); ok {
+			pendingPtr = &pending
+		}
 		w.Header().Set("Content-Type", "text/html; charset=utf-8")
-		_ = views.SetupPage("").Render(r.Context(), w)
+		_ = views.SetupPage(api.setupViewData("", pendingPtr)).Render(r.Context(), w)
 		return
 	}
 
 	if r.Method == http.MethodPost {
+		var pendingPtr *googleUserInfo
+		if pending, ok := api.readPendingGoogleCookie(r); ok {
+			pendingPtr = &pending
+		}
+
 		if err := r.ParseForm(); err != nil {
 			w.Header().Set("Content-Type", "text/html; charset=utf-8")
-			_ = views.SetupPage("Failed to parse form: "+err.Error()).Render(r.Context(), w)
+			_ = views.SetupPage(api.setupViewData("Failed to parse form: "+err.Error(), pendingPtr)).Render(r.Context(), w)
 			return
 		}
 
-		name := r.FormValue("name")
-		gstNumber := r.FormValue("gst_number")
-		ownerName := r.FormValue("owner_name")
-		email := r.FormValue("owner_email")
-		phone := normalizePhone(r.FormValue("phone"))
+		name := strings.TrimSpace(r.FormValue("name"))
+		gstNumber := strings.TrimSpace(r.FormValue("gst_number"))
+		ownerName := strings.TrimSpace(r.FormValue("owner_name"))
+		email := strings.TrimSpace(r.FormValue("owner_email"))
+		phone := normalizePhone(strings.TrimSpace(r.FormValue("phone")))
 		password := r.FormValue("password")
 
-		if name == "" || gstNumber == "" || ownerName == "" || email == "" || phone == "" || password == "" {
-			w.Header().Set("Content-Type", "text/html; charset=utf-8")
-			_ = views.SetupPage("All fields are required.").Render(r.Context(), w)
-			return
+		var googleID string
+		var passwordHash string
+		if pendingPtr != nil {
+			googleID = pendingPtr.ID
+			email = pendingPtr.Email
+			if ownerName == "" {
+				ownerName = pendingPtr.Name
+			}
+			if name == "" || gstNumber == "" || ownerName == "" || phone == "" {
+				w.Header().Set("Content-Type", "text/html; charset=utf-8")
+				_ = views.SetupPage(api.setupViewData("All fields are required.", pendingPtr)).Render(r.Context(), w)
+				return
+			}
+		} else {
+			if name == "" || gstNumber == "" || ownerName == "" || email == "" || phone == "" || password == "" {
+				w.Header().Set("Content-Type", "text/html; charset=utf-8")
+				_ = views.SetupPage(api.setupViewData("All fields are required.", nil)).Render(r.Context(), w)
+				return
+			}
+
+			hashedPassword, err := bcrypt.GenerateFromPassword([]byte(password), bcrypt.DefaultCost)
+			if err != nil {
+				api.logger.Error("failed to hash password", "error", err)
+				w.Header().Set("Content-Type", "text/html; charset=utf-8")
+				_ = views.SetupPage(api.setupViewData("Failed to process registration.", nil)).Render(r.Context(), w)
+				return
+			}
+			passwordHash = string(hashedPassword)
 		}
 
-		hashedPassword, err := bcrypt.GenerateFromPassword([]byte(password), bcrypt.DefaultCost)
-		if err != nil {
-			api.logger.Error("failed to hash password", "error", err)
-			w.Header().Set("Content-Type", "text/html; charset=utf-8")
-			_ = views.SetupPage("Failed to process registration.").Render(r.Context(), w)
-			return
-		}
-
-		api.logger.Info("New registration attempt", "enterprise", name, "email", email, "phone", phone)
+		api.logger.Info("New registration attempt", "enterprise", name, "email", email, "phone", phone, "google", googleID != "")
 
 		// Create organization
 		org, err := api.store.CreateOrganization(r.Context(), store.Organization{
+			GoogleID:         googleID,
 			Name:             name,
 			GSTNumber:        gstNumber,
 			OwnerName:        ownerName,
 			OwnerEmail:       email,
 			Phone:            phone,
-			PhoneVerified:    true, // Implicitly verified in password flow
+			PhoneVerified:    true,
 			SubscriptionPlan: "inactive",
-			PasswordHash:     string(hashedPassword),
+			PasswordHash:     passwordHash,
 		})
 		if err != nil {
 			api.logger.Error("failed to create organization", "error", err)
 			w.Header().Set("Content-Type", "text/html; charset=utf-8")
-			_ = views.SetupPage("Failed to create enterprise: "+err.Error()).Render(r.Context(), w)
+			_ = views.SetupPage(api.setupViewData("Failed to create enterprise: "+err.Error(), pendingPtr)).Render(r.Context(), w)
 			return
 		}
 
 		api.logger.Info("Organization registered successfully", "org_id", org.ID, "enterprise", name)
-
-		// Generate Session token
-		token := GenerateSessionToken()
-		_, err = api.store.CreateSession(r.Context(), org.ID, token, time.Now().Add(24*time.Hour))
-		if err != nil {
-			api.logger.Error("create session error", "error", err)
+		if pendingPtr != nil {
+			api.clearPendingGoogleCookie(w, r)
 		}
 
-		http.SetCookie(w, &http.Cookie{
-			Name:     SessionCookieName,
-			Value:    token,
-			Path:     "/",
-			Expires:  time.Now().Add(24 * time.Hour),
-			HttpOnly: true,
-			Secure:   false,
-			SameSite: http.SameSiteLaxMode,
-		})
-
+		api.createSessionCookie(w, r, org.ID)
 		http.Redirect(w, r, "/plans", http.StatusSeeOther)
 	}
 }
 
-// loginPageHandler handles GET and POST for OTP-based login
+// loginPageHandler handles GET and POST for email/phone password login
 func (api API) loginPageHandler(w http.ResponseWriter, r *http.Request) {
 	if r.Method == http.MethodGet {
 		w.Header().Set("Content-Type", "text/html; charset=utf-8")
-		_ = views.LoginPage("").Render(r.Context(), w)
+		_ = views.LoginPage(r.URL.Query().Get("error"), api.googleOAuthEnabled()).Render(r.Context(), w)
 		return
 	}
 
 	if r.Method == http.MethodPost {
 		if err := r.ParseForm(); err != nil {
 			w.Header().Set("Content-Type", "text/html; charset=utf-8")
-			_ = views.LoginPage("Failed to parse form: "+err.Error()).Render(r.Context(), w)
+			_ = views.LoginPage("Failed to parse form: "+err.Error(), api.googleOAuthEnabled()).Render(r.Context(), w)
 			return
 		}
 
 		email := strings.TrimSpace(r.FormValue("email"))
 		phone := normalizePhone(strings.TrimSpace(r.FormValue("phone")))
 		password := r.FormValue("password")
-		
+
 		if (email == "" && phone == "") || password == "" {
 			w.Header().Set("Content-Type", "text/html; charset=utf-8")
-			_ = views.LoginPage("Please enter your email/phone and password.").Render(r.Context(), w)
+			_ = views.LoginPage("Please enter your email/phone and password.", api.googleOAuthEnabled()).Render(r.Context(), w)
 			return
 		}
 
@@ -242,36 +279,26 @@ func (api API) loginPageHandler(w http.ResponseWriter, r *http.Request) {
 		if err != nil {
 			api.logger.Warn("Login failed: no account found", "email", email, "phone", phone)
 			w.Header().Set("Content-Type", "text/html; charset=utf-8")
-			_ = views.LoginPage("Invalid credentials.").Render(r.Context(), w)
+			_ = views.LoginPage("Invalid credentials.", api.googleOAuthEnabled()).Render(r.Context(), w)
+			return
+		}
+
+		if org.PasswordHash == "" && org.GoogleID != "" {
+			w.Header().Set("Content-Type", "text/html; charset=utf-8")
+			_ = views.LoginPage("This account uses Google Sign-In. Please continue with Google.", api.googleOAuthEnabled()).Render(r.Context(), w)
 			return
 		}
 
 		if err := bcrypt.CompareHashAndPassword([]byte(org.PasswordHash), []byte(password)); err != nil {
 			api.logger.Warn("Login failed: invalid password", "email", email, "phone", phone)
 			w.Header().Set("Content-Type", "text/html; charset=utf-8")
-			_ = views.LoginPage("Invalid credentials.").Render(r.Context(), w)
+			_ = views.LoginPage("Invalid credentials.", api.googleOAuthEnabled()).Render(r.Context(), w)
 			return
 		}
 
 		api.logger.Info("Login: account found and verified", "org_id", org.ID, "enterprise", org.Name)
 
-		// Create session token
-		token := GenerateSessionToken()
-		_, err = api.store.CreateSession(r.Context(), org.ID, token, time.Now().Add(24*time.Hour))
-		if err != nil {
-			api.logger.Error("create session error", "error", err)
-		}
-
-		http.SetCookie(w, &http.Cookie{
-			Name:     SessionCookieName,
-			Value:    token,
-			Path:     "/",
-			Expires:  time.Now().Add(24 * time.Hour),
-			HttpOnly: true,
-			Secure:   false,
-			SameSite: http.SameSiteLaxMode,
-		})
-
+		api.createSessionCookie(w, r, org.ID)
 		http.Redirect(w, r, "/", http.StatusSeeOther)
 	}
 }
@@ -354,6 +381,6 @@ func (api API) logoutHandler(w http.ResponseWriter, r *http.Request) {
 		_ = api.store.DeleteSession(r.Context(), cookie.Value)
 	}
 	api.logger.Info("User logged out", "org_id", org.ID, "enterprise", org.Name)
-	api.clearSessionCookie(w)
+	api.clearSessionCookie(w, r)
 	http.Redirect(w, r, "/login", http.StatusSeeOther)
 }
