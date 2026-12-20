@@ -19,10 +19,10 @@ templ ProductionPage(org store.Organization, entries []store.ProductionEntry, ma
 	@PageLayout("Production", org, "production") {
 		<div class="page-header">
 			<div class="page-title">
-				<h2>Production Log ({ org.Name })</h2>
-				<p>Track daily machine output shifts, metrics, and weaver operations.</p>
+				<h2>Shift Production ({ org.Name })</h2>
+				<p>Daily loom tallies, meters woven, and shift assignments.</p>
 			</div>
-			<a href="/production/new" class="btn btn-primary">Log Production</a>
+			<a href="/production/new" class="btn btn-primary">+ Log Shift Output</a>
 		</div>
 
 		if errStr != "" {
@@ -33,27 +33,27 @@ templ ProductionPage(org store.Organization, entries []store.ProductionEntry, ma
 
 		<div class="section">
 			<header>
-				<h3>Recorded Daily Output</h3>
-				<span class="subtle">{ fmt.Sprintf("%d logs", len(entries)) }</span>
+				<h3>Shift Tallies</h3>
+				<span class="subtle mono">{ fmt.Sprintf("%d logs", len(entries)) }</span>
 			</header>
 			if len(entries) == 0 {
-				<p class="empty">No production entries logged yet. Click "Log Production" to add one.</p>
+				<p class="empty">No shift logs yet. Tap + Log Shift Output to record today's tally.</p>
 			} else {
 				<table>
 					<thead>
 						<tr>
 							<th>Date</th>
-							<th>Loom / Machine</th>
-							<th>Weaver / Worker</th>
+							<th>Loom ID</th>
+							<th>Weaver</th>
 							<th>Shift</th>
-							<th>Quantity</th>
+							<th>Output</th>
 						</tr>
 					</thead>
 					<tbody>
 						for _, e := range entries {
 							<tr>
-								<td>{ e.EntryDate.Format("02 Jan 2006") }</td>
-								<td style="font-weight: 600;">
+								<td class="mono">{ e.EntryDate.Format("02 Jan 2006") }</td>
+								<td class="mono" style="font-weight: 600;">
 									if num, ok := machineMap[e.MachineID]; ok {
 										{ num }
 									} else {
@@ -68,7 +68,7 @@ templ ProductionPage(org store.Organization, entries []store.ProductionEntry, ma
 									}
 								</td>
 								<td style="text-transform: capitalize;">{ e.Shift }</td>
-								<td style="font-weight: 600; color: var(--accent);">{ fmt.Sprintf("%.2f %s", e.Quantity, e.Unit) }</td>
+								<td class="mono" style="font-weight: 600; color: var(--brand-electric-hover);">{ fmt.Sprintf("%.2f %s", e.Quantity, e.Unit) }</td>
 							</tr>
 						}
 					</tbody>
@@ -79,13 +79,13 @@ templ ProductionPage(org store.Organization, entries []store.ProductionEntry, ma
 }
 
 templ ProductionFormPage(org store.Organization, machines []store.Machine, workers []store.Worker, errStr string) {
-	@PageLayout("Log Production", org, "production") {
+	@PageLayout("Log Shift Output", org, "production") {
 		<div class="page-header">
 			<div class="page-title">
 				<h2>Log Shift Output</h2>
-				<p>Record production data for a specific shift and machine.</p>
+				<p>Record meters woven or picks for a loom and shift.</p>
 			</div>
-			<a href="/production" class="btn" style="border: 1px solid var(--line); color: var(--ink);">Back to Logs</a>
+			<a href="/production" class="btn btn-secondary">Back to Logs</a>
 		</div>
 
 		if errStr != "" {
@@ -96,10 +96,10 @@ templ ProductionFormPage(org store.Organization, machines []store.Machine, worke
 
 		<div style="max-width: 600px; margin: 0 auto;">
 			<div class="form-card" style="position: static;">
-				<h3>Log Output</h3>
+				<h3>Shift Entry</h3>
 				<form action="/production/new" method="POST">
 					<div class="form-group">
-						<label for="machine_id">Loom / Machine *</label>
+						<label for="machine_id">Loom ID *</label>
 						<select id="machine_id" name="machine_id" class="form-control" required>
 							<option value="" disabled selected>Select a Loom</option>
 							for _, m := range machines {
@@ -108,43 +108,42 @@ templ ProductionFormPage(org store.Organization, machines []store.Machine, worke
 						</select>
 					</div>
 					<div class="form-group">
-						<label for="worker_id">Weaver / Worker</label>
+						<label for="worker_id">Weaver</label>
 						<select id="worker_id" name="worker_id" class="form-control">
-							<option value="">None / Unassigned</option>
+							<option value="">Unassigned</option>
 							for _, w := range workers {
 								<option value={ w.ID }>{ w.Name }</option>
 							}
 						</select>
 					</div>
 					<div class="form-group">
-						<label for="entry_date">Production Date *</label>
-						<input type="date" id="entry_date" name="entry_date" class="form-control" required />
+						<label for="entry_date">Shift Date *</label>
+						<input type="date" id="entry_date" name="entry_date" class="form-control mono" required />
 					</div>
 					<div class="form-group">
 						<label for="shift">Shift</label>
 						<select id="shift" name="shift" class="form-control">
-							<option value="morning" selected>Morning</option>
-							<option value="evening">Evening</option>
-							<option value="night">Night</option>
+							<option value="morning" selected>Shift A (Morning)</option>
+							<option value="evening">Shift B (Evening)</option>
+							<option value="night">Shift C (Night)</option>
 						</select>
 					</div>
 					<div class="form-row">
 						<div class="form-group">
 							<label for="quantity">Quantity *</label>
-							<input type="number" step="0.01" id="quantity" name="quantity" class="form-control" placeholder="0.00" required />
+							<input type="number" step="0.01" id="quantity" name="quantity" class="form-control mono" placeholder="0.00" required />
 						</div>
 						<div class="form-group">
 							<label for="unit">Unit</label>
 							<input type="text" id="unit" name="unit" class="form-control" value="meters" />
 						</div>
 					</div>
-					<button type="submit" class="btn btn-primary btn-block" style="margin-top: 16px;">Log Production</button>
+					<button type="submit" class="btn btn-primary btn-block" style="margin-top: 16px;">Save Shift Log</button>
 				</form>
 			</div>
 		</div>
 
 		<script>
-			// Pre-fill today's date in local time zone
 			document.addEventListener("DOMContentLoaded", function() {
 				const dateInput = document.getElementById("entry_date");
 				if (dateInput && !dateInput.value) {

@@ -1,0 +1,319 @@
+package views
+
+import (
+	"loombloom/pkg/store"
+)
+
+templ MockCheckoutPage(org store.Organization, plan string) {
+	<!doctype html>
+	<html lang="en">
+		<head>
+			<meta charset="utf-8"/>
+			<meta name="viewport" content="width=device-width, initial-scale=1"/>
+			<title>Checkout - LoomBloom</title>
+			<link rel="icon" type="image/png" href="/images/loombloom-icon.png"/>
+			<style>
+				@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap');
+
+				:root {
+					--brand-navy: #0F172A;
+					--brand-steel: #1E293B;
+					--brand-electric: #0284C7;
+					--brand-electric-hover: #0369A1;
+					--brand-slate: #64748B;
+					--bg-canvas: #F8FAFC;
+					--bg-surface: #FFFFFF;
+					--border-subtle: #E2E8F0;
+					--status-running: #0F766E;
+					--status-stopped: #DC2626;
+				}
+				* { box-sizing: border-box; }
+				body {
+					margin: 0;
+					font-family: 'IBM Plex Sans', Inter, system-ui, sans-serif;
+					color: var(--brand-navy);
+					background-color: var(--bg-canvas);
+					min-height: 100vh;
+					display: grid;
+					place-items: center;
+					padding: 24px;
+				}
+				.checkout-card {
+					width: 100%;
+					max-width: 520px;
+					background: var(--bg-surface);
+					border: 1px solid var(--border-subtle);
+					border-radius: 16px;
+					padding: 36px;
+					box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+				}
+				.brand {
+					display: flex;
+					justify-content: center;
+					margin-bottom: 20px;
+				}
+				.brand-logo {
+					height: 36px;
+					width: auto;
+					display: block;
+				}
+				.header {
+					display: flex;
+					align-items: center;
+					justify-content: space-between;
+					border-bottom: 1px solid var(--border-subtle);
+					padding-bottom: 16px;
+					margin-bottom: 24px;
+				}
+				.portal-title {
+					font-size: 18px;
+					font-weight: 700;
+					color: var(--brand-navy);
+					display: flex;
+					align-items: center;
+					gap: 8px;
+				}
+				.lock-icon {
+					color: var(--status-running);
+					font-size: 16px;
+				}
+				.plan-badge {
+					background: rgba(2, 132, 199, 0.10);
+					border: 1px solid rgba(2, 132, 199, 0.25);
+					color: var(--brand-electric-hover);
+					font-size: 12px;
+					font-weight: 600;
+					padding: 4px 12px;
+					border-radius: 999px;
+					text-transform: uppercase;
+				}
+				.order-details {
+					background: var(--bg-canvas);
+					border-radius: 8px;
+					padding: 16px;
+					margin-bottom: 24px;
+					border: 1px solid var(--border-subtle);
+				}
+				.detail-row {
+					display: flex;
+					justify-content: space-between;
+					font-size: 14px;
+					margin-bottom: 8px;
+				}
+				.detail-row:last-child {
+					margin-bottom: 0;
+					font-weight: 700;
+					border-top: 1px solid var(--border-subtle);
+					padding-top: 8px;
+					margin-top: 8px;
+				}
+				.detail-label {
+					color: var(--brand-slate);
+				}
+				.detail-value {
+					color: var(--brand-navy);
+					font-family: 'IBM Plex Mono', monospace;
+					font-variant-numeric: tabular-nums;
+				}
+				.tab-container {
+					display: flex;
+					gap: 8px;
+					margin-bottom: 20px;
+				}
+				.tab {
+					flex: 1;
+					min-height: 44px;
+					display: flex;
+					align-items: center;
+					justify-content: center;
+					padding: 8px 12px;
+					border-radius: 8px;
+					border: 1px solid #CBD5E1;
+					font-size: 13px;
+					font-weight: 600;
+					cursor: pointer;
+					background: var(--bg-surface);
+					color: var(--brand-steel);
+					transition: all 0.15s ease;
+				}
+				.tab.active {
+					border-color: var(--brand-electric);
+					background: rgba(2, 132, 199, 0.08);
+					color: var(--brand-electric-hover);
+				}
+				.form-group {
+					margin-bottom: 16px;
+				}
+				.form-group label {
+					display: block;
+					font-size: 13px;
+					font-weight: 600;
+					color: var(--brand-steel);
+					margin-bottom: 6px;
+				}
+				.form-control {
+					width: 100%;
+					min-height: 44px;
+					padding: 10px 12px;
+					background: var(--bg-surface);
+					border: 1px solid #CBD5E1;
+					border-radius: 8px;
+					color: var(--brand-navy);
+					font-family: inherit;
+					font-size: 15px;
+					transition: border-color 0.15s ease, box-shadow 0.15s ease;
+				}
+				.form-control:focus {
+					outline: none;
+					border-color: var(--brand-electric);
+					box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
+				}
+				.form-row {
+					display: grid;
+					grid-template-columns: repeat(2, minmax(0, 1fr));
+					gap: 12px;
+				}
+				.pay-btn {
+					width: 100%;
+					min-height: 46px;
+					border-radius: 8px;
+					font-size: 15px;
+					font-weight: 600;
+					border: none;
+					cursor: pointer;
+					background: var(--brand-electric);
+					color: #FFFFFF;
+					transition: background-color 0.15s ease;
+					margin-top: 12px;
+				}
+				.pay-btn:hover {
+					background: var(--brand-electric-hover);
+				}
+				.footer-note {
+					text-align: center;
+					font-size: 12px;
+					color: var(--brand-slate);
+					margin-top: 20px;
+					line-height: 1.5;
+				}
+			</style>
+		</head>
+		<body>
+			<div class="checkout-card">
+				<div class="brand">
+					<img src="/images/loombloom-logo-primary.png" alt="LoomBloom" class="brand-logo"/>
+				</div>
+				<div class="header">
+					<div class="portal-title">
+						<span class="lock-icon">🔒</span> Checkout
+					</div>
+					<div class="plan-badge">{ plan } Plan</div>
+				</div>
+
+				<div class="order-details">
+					<div class="detail-row">
+						<span class="detail-label">Mill</span>
+						<span class="detail-value">{ org.Name }</span>
+					</div>
+					<div class="detail-row">
+						<span class="detail-label">GSTIN</span>
+						<span class="detail-value">{ org.GSTNumber }</span>
+					</div>
+					<div class="detail-row">
+						<span class="detail-label">Plan</span>
+						<span class="detail-value" style="text-transform: capitalize;">{ plan } monthly</span>
+					</div>
+					<div class="detail-row">
+						<span class="detail-label">Total</span>
+						<span class="detail-value">
+							if plan == "starter" {
+								₹1,499
+							} else if plan == "pro" {
+								₹2,999
+							} else {
+								₹5,999
+							}
+						</span>
+					</div>
+				</div>
+
+				<div class="tab-container">
+					<div class="tab active" onclick="selectTab('card')">💳 Card</div>
+					<div class="tab" onclick="selectTab('upi')">📱 UPI / QR</div>
+					<div class="tab" onclick="selectTab('net')">🏦 Net Banking</div>
+				</div>
+
+				<form id="payment-form" method="POST" action="/payment/callback">
+					<input type="hidden" name="plan" value={ plan }/>
+					<input type="hidden" name="org_id" value={ org.ID }/>
+
+					<!-- Card Payment fields -->
+					<div id="card-fields">
+						<div class="form-group">
+							<label for="card_num">Card Number</label>
+							<input type="text" id="card_num" class="form-control mono" placeholder="4111 2222 3333 4444" value="4111 2222 3333 4444" required/>
+						</div>
+						<div class="form-row">
+							<div class="form-group">
+								<label for="expiry">Expiry Date</label>
+								<input type="text" id="expiry" class="form-control mono" placeholder="MM/YY" value="12/28" required/>
+							</div>
+							<div class="form-group">
+								<label for="cvv">CVV</label>
+								<input type="password" id="cvv" class="form-control mono" placeholder="123" value="123" required/>
+							</div>
+						</div>
+					</div>
+
+					<!-- UPI payment placeholder -->
+					<div id="upi-fields" style="display: none;">
+						<div class="form-group">
+							<label for="upi_id">UPI ID</label>
+							<input type="text" id="upi_id" class="form-control" placeholder="e.g. owner@okaxis"/>
+						</div>
+					</div>
+
+					<button type="submit" class="pay-btn">Confirm Payment</button>
+				</form>
+
+				<div class="footer-note">
+					Checkout simulation sandbox.<br/>
+					Confirming activates your selected mill plan.
+				</div>
+			</div>
+
+			<script>
+				function selectTab(type) {
+					document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+					event.target.classList.add('active');
+
+					const cardFields = document.getElementById('card-fields');
+					const upiFields = document.getElementById('upi-fields');
+
+					if (type === 'card') {
+						cardFields.style.display = 'block';
+						upiFields.style.display = 'none';
+						document.getElementById('card_num').required = true;
+						document.getElementById('expiry').required = true;
+						document.getElementById('cvv').required = true;
+						document.getElementById('upi_id').required = false;
+					} else if (type === 'upi') {
+						cardFields.style.display = 'none';
+						upiFields.style.display = 'block';
+						document.getElementById('card_num').required = false;
+						document.getElementById('expiry').required = false;
+						document.getElementById('cvv').required = false;
+						document.getElementById('upi_id').required = true;
+					} else {
+						cardFields.style.display = 'none';
+						upiFields.style.display = 'none';
+						document.getElementById('card_num').required = false;
+						document.getElementById('expiry').required = false;
+						document.getElementById('cvv').required = false;
+						document.getElementById('upi_id').required = false;
+					}
+				}
+			</script>
+		</body>
+	</html>
+}
