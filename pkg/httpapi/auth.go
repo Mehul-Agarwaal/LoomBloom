@@ -46,13 +46,8 @@ func (api API) OnboardingMiddleware(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		path := r.URL.Path
 
-<<<<<<< HEAD
-		// Bypasses for static and health endpoints
-		if path == "/healthz" || path == "/readyz" || path == "/setup" || path == "/login" || strings.HasPrefix(path, "/images/") {
-=======
-		// Bypasses for static, health, and OAuth endpoints
-		if path == "/healthz" || path == "/readyz" || path == "/setup" || path == "/login" || path == "/auth/google/login" || path == "/auth/google/callback" {
->>>>>>> main
+		// Bypasses for static brand assets, health, and OAuth endpoints
+		if path == "/healthz" || path == "/readyz" || path == "/setup" || path == "/login" || strings.HasPrefix(path, "/images/") || path == "/auth/google/login" || path == "/auth/google/callback" {
 			next.ServeHTTP(w, r)
 			return
 		}
