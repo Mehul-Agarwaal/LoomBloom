@@ -5,6 +5,7 @@ import (
 	"net/http"
 
 	"loombloom/pkg/store"
+	"loombloom/public"
 )
 
 type API struct {
@@ -18,6 +19,9 @@ func New(store store.Store, logger *slog.Logger) API {
 
 func (api API) Routes() http.Handler {
 	mux := http.NewServeMux()
+
+	// Static brand assets
+	mux.Handle("GET /images/", http.FileServer(http.FS(public.Assets)))
 
 	// Dashboard
 	mux.HandleFunc("GET /", api.dashboard)

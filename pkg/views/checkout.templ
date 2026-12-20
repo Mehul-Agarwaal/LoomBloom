@@ -10,32 +10,29 @@ templ MockCheckoutPage(org store.Organization, plan string) {
 		<head>
 			<meta charset="utf-8"/>
 			<meta name="viewport" content="width=device-width, initial-scale=1"/>
-			<title>Secure Payment Portal - LoomBloom</title>
+			<title>Checkout - LoomBloom</title>
+			<link rel="icon" type="image/png" href="/images/loombloom-icon.png"/>
 			<style>
-				@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+				@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap');
 
 				:root {
-					color-scheme: dark;
-					--ink: #f8fafc;
-					--muted: #94a3b8;
-					--line: rgba(99, 102, 241, 0.12);
-					--paper: #05070f;
-					--panel: rgba(13, 17, 35, 0.65);
-					--accent: #00e5ff;
-					--accent-2: #c084fc;
-					--neon-blue: #00e5ff;
-					--neon-purple: #c084fc;
-					--deep-purple: #7c3aed;
-					--danger: #ff1744;
-					--ok: #00e676;
+					--brand-navy: #0F172A;
+					--brand-steel: #1E293B;
+					--brand-electric: #0284C7;
+					--brand-electric-hover: #0369A1;
+					--brand-slate: #64748B;
+					--bg-canvas: #F8FAFC;
+					--bg-surface: #FFFFFF;
+					--border-subtle: #E2E8F0;
+					--status-running: #0F766E;
+					--status-stopped: #DC2626;
 				}
 				* { box-sizing: border-box; }
 				body {
 					margin: 0;
-					font-family: 'Plus Jakarta Sans', Inter, sans-serif;
-					color: var(--ink);
-					background: radial-gradient(circle at 50% 0%, #150d30 0%, #05070f 75%);
-					background-attachment: fixed;
+					font-family: 'IBM Plex Sans', Inter, system-ui, sans-serif;
+					color: var(--brand-navy);
+					background-color: var(--bg-canvas);
 					min-height: 100vh;
 					display: grid;
 					place-items: center;
@@ -44,38 +41,46 @@ templ MockCheckoutPage(org store.Organization, plan string) {
 				.checkout-card {
 					width: 100%;
 					max-width: 520px;
-					background: var(--panel);
-					border: 1px solid var(--line);
+					background: var(--bg-surface);
+					border: 1px solid var(--border-subtle);
 					border-radius: 16px;
 					padding: 36px;
-					backdrop-filter: blur(16px);
-					box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.5), 0 0 25px rgba(0, 229, 255, 0.05);
+					box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+				}
+				.brand {
+					display: flex;
+					justify-content: center;
+					margin-bottom: 20px;
+				}
+				.brand-logo {
+					height: 36px;
+					width: auto;
+					display: block;
 				}
 				.header {
 					display: flex;
 					align-items: center;
 					justify-content: space-between;
-					border-bottom: 1px solid var(--line);
-					padding-bottom: 20px;
+					border-bottom: 1px solid var(--border-subtle);
+					padding-bottom: 16px;
 					margin-bottom: 24px;
 				}
 				.portal-title {
-					font-family: 'Outfit', sans-serif;
 					font-size: 18px;
 					font-weight: 700;
-					color: var(--ink);
+					color: var(--brand-navy);
 					display: flex;
 					align-items: center;
 					gap: 8px;
 				}
 				.lock-icon {
-					color: var(--ok);
+					color: var(--status-running);
 					font-size: 16px;
 				}
 				.plan-badge {
-					background: rgba(192, 132, 252, 0.12);
-					border: 1px solid rgba(192, 132, 252, 0.3);
-					color: var(--neon-purple);
+					background: rgba(2, 132, 199, 0.10);
+					border: 1px solid rgba(2, 132, 199, 0.25);
+					color: var(--brand-electric-hover);
 					font-size: 12px;
 					font-weight: 600;
 					padding: 4px 12px;
@@ -83,11 +88,11 @@ templ MockCheckoutPage(org store.Organization, plan string) {
 					text-transform: uppercase;
 				}
 				.order-details {
-					background: rgba(0, 0, 0, 0.2);
+					background: var(--bg-canvas);
 					border-radius: 8px;
 					padding: 16px;
 					margin-bottom: 24px;
-					border: 1px solid rgba(255, 255, 255, 0.03);
+					border: 1px solid var(--border-subtle);
 				}
 				.detail-row {
 					display: flex;
@@ -98,15 +103,17 @@ templ MockCheckoutPage(org store.Organization, plan string) {
 				.detail-row:last-child {
 					margin-bottom: 0;
 					font-weight: 700;
-					border-top: 1px solid var(--line);
+					border-top: 1px solid var(--border-subtle);
 					padding-top: 8px;
 					margin-top: 8px;
 				}
 				.detail-label {
-					color: var(--muted);
+					color: var(--brand-slate);
 				}
 				.detail-value {
-					color: var(--ink);
+					color: var(--brand-navy);
+					font-family: 'IBM Plex Mono', monospace;
+					font-variant-numeric: tabular-nums;
 				}
 				.tab-container {
 					display: flex;
@@ -115,47 +122,51 @@ templ MockCheckoutPage(org store.Organization, plan string) {
 				}
 				.tab {
 					flex: 1;
-					text-align: center;
-					padding: 12px;
+					min-height: 44px;
+					display: flex;
+					align-items: center;
+					justify-content: center;
+					padding: 8px 12px;
 					border-radius: 8px;
-					border: 1px solid rgba(255, 255, 255, 0.08);
+					border: 1px solid #CBD5E1;
 					font-size: 13px;
 					font-weight: 600;
 					cursor: pointer;
-					background: rgba(255, 255, 255, 0.02);
-					transition: all 0.2s;
+					background: var(--bg-surface);
+					color: var(--brand-steel);
+					transition: all 0.15s ease;
 				}
 				.tab.active {
-					border-color: var(--neon-blue);
-					background: rgba(0, 229, 255, 0.08);
-					color: var(--neon-blue);
+					border-color: var(--brand-electric);
+					background: rgba(2, 132, 199, 0.08);
+					color: var(--brand-electric-hover);
 				}
 				.form-group {
 					margin-bottom: 16px;
 				}
 				.form-group label {
 					display: block;
-					font-size: 12px;
+					font-size: 13px;
 					font-weight: 600;
-					color: var(--muted);
+					color: var(--brand-steel);
 					margin-bottom: 6px;
 				}
 				.form-control {
 					width: 100%;
-					height: 40px;
-					padding: 8px 12px;
-					background: rgba(5, 7, 15, 0.7);
-					border: 1px solid rgba(255, 255, 255, 0.08);
+					min-height: 44px;
+					padding: 10px 12px;
+					background: var(--bg-surface);
+					border: 1px solid #CBD5E1;
 					border-radius: 8px;
-					color: var(--ink);
+					color: var(--brand-navy);
 					font-family: inherit;
-					font-size: 14px;
-					transition: all 0.2s;
+					font-size: 15px;
+					transition: border-color 0.15s ease, box-shadow 0.15s ease;
 				}
 				.form-control:focus {
 					outline: none;
-					border-color: var(--neon-blue);
-					background: rgba(5, 7, 15, 0.9);
+					border-color: var(--brand-electric);
+					box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
 				}
 				.form-row {
 					display: grid;
@@ -164,26 +175,24 @@ templ MockCheckoutPage(org store.Organization, plan string) {
 				}
 				.pay-btn {
 					width: 100%;
-					height: 46px;
+					min-height: 46px;
 					border-radius: 8px;
 					font-size: 15px;
-					font-weight: 700;
+					font-weight: 600;
 					border: none;
 					cursor: pointer;
-					background: linear-gradient(135deg, var(--neon-blue), var(--deep-purple));
-					color: #05070f;
-					box-shadow: 0 4px 15px rgba(0, 229, 255, 0.2);
-					transition: all 0.2s;
+					background: var(--brand-electric);
+					color: #FFFFFF;
+					transition: background-color 0.15s ease;
 					margin-top: 12px;
 				}
 				.pay-btn:hover {
-					transform: translateY(-1px);
-					box-shadow: 0 6px 20px rgba(0, 229, 255, 0.35), 0 0 10px rgba(192, 132, 252, 0.25);
+					background: var(--brand-electric-hover);
 				}
 				.footer-note {
 					text-align: center;
 					font-size: 12px;
-					color: var(--muted);
+					color: var(--brand-slate);
 					margin-top: 20px;
 					line-height: 1.5;
 				}
@@ -191,16 +200,19 @@ templ MockCheckoutPage(org store.Organization, plan string) {
 		</head>
 		<body>
 			<div class="checkout-card">
+				<div class="brand">
+					<img src="/images/loombloom-logo-primary.png" alt="LoomBloom" class="brand-logo"/>
+				</div>
 				<div class="header">
 					<div class="portal-title">
-						<span class="lock-icon">🔒</span> Secure Checkout
+						<span class="lock-icon">🔒</span> Checkout
 					</div>
 					<div class="plan-badge">{ plan } Plan</div>
 				</div>
 
 				<div class="order-details">
 					<div class="detail-row">
-						<span class="detail-label">Enterprise</span>
+						<span class="detail-label">Mill</span>
 						<span class="detail-value">{ org.Name }</span>
 					</div>
 					<div class="detail-row">
@@ -208,11 +220,11 @@ templ MockCheckoutPage(org store.Organization, plan string) {
 						<span class="detail-value">{ org.GSTNumber }</span>
 					</div>
 					<div class="detail-row">
-						<span class="detail-label">Plan Billed</span>
+						<span class="detail-label">Plan</span>
 						<span class="detail-value" style="text-transform: capitalize;">{ plan } monthly</span>
 					</div>
 					<div class="detail-row">
-						<span class="detail-label">Total Amount</span>
+						<span class="detail-label">Total</span>
 						<span class="detail-value">
 							if plan == "starter" {
 								₹1,499
@@ -239,16 +251,16 @@ templ MockCheckoutPage(org store.Organization, plan string) {
 					<div id="card-fields">
 						<div class="form-group">
 							<label for="card_num">Card Number</label>
-							<input type="text" id="card_num" class="form-control" placeholder="4111 2222 3333 4444" value="4111 2222 3333 4444" required/>
+							<input type="text" id="card_num" class="form-control mono" placeholder="4111 2222 3333 4444" value="4111 2222 3333 4444" required/>
 						</div>
 						<div class="form-row">
 							<div class="form-group">
 								<label for="expiry">Expiry Date</label>
-								<input type="text" id="expiry" class="form-control" placeholder="MM/YY" value="12/28" required/>
+								<input type="text" id="expiry" class="form-control mono" placeholder="MM/YY" value="12/28" required/>
 							</div>
 							<div class="form-group">
 								<label for="cvv">CVV</label>
-								<input type="password" id="cvv" class="form-control" placeholder="123" value="123" required/>
+								<input type="password" id="cvv" class="form-control mono" placeholder="123" value="123" required/>
 							</div>
 						</div>
 					</div>
@@ -261,12 +273,12 @@ templ MockCheckoutPage(org store.Organization, plan string) {
 						</div>
 					</div>
 
-					<button type="submit" class="pay-btn">Simulate Payment Success</button>
+					<button type="submit" class="pay-btn">Confirm Payment</button>
 				</form>
 
 				<div class="footer-note">
-					This is a secure checkout simulation sandbox.<br/>
-					Clicking the pay button will successfully register the subscription.
+					Checkout simulation sandbox.<br/>
+					Confirming activates your selected mill plan.
 				</div>
 			</div>
 

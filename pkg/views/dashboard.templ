@@ -9,37 +9,43 @@ templ DashboardPage(data store.Dashboard) {
 	@PageLayout("Dashboard", data.Organization, "dashboard") {
 		if data.Organization.ID == "" {
 			<section class="hero-panel" style="padding: 24px;">
-				<h2>No business data yet</h2>
-				<p style="margin-top: 12px; color: var(--muted); line-height: 1.6;">Run the development seed migration to populate machines, workers, stock, raw materials, payments, and production records.</p>
+				<h2>No mill data yet</h2>
+				<p style="margin-top: 8px; color: var(--brand-slate); line-height: 1.6;">Run the seed migration to load looms, weavers, stock, and shift logs.</p>
 			</section>
 		} else {
 			<section class="hero">
-				<div class="hero-panel" style="padding: 24px;">
-					<h2 style="font-size: clamp(28px, 4vw, 48px); line-height: 1.02; max-width: 780px; letter-spacing: 0;">{ data.Organization.Name }</h2>
-					<p style="margin-top: 12px; max-width: 720px; color: var(--muted); line-height: 1.6;">Track machines, workers, inventory, production, and payments from one practical workspace built for daily loom business management.</p>
-				</div>
-				<aside class="side-panel" style="padding: 18px; display: grid; align-content: space-between; gap: 18px;">
+				<div class="hero-panel" style="padding: 24px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px;">
 					<div>
-						<p class="subtle">Owner</p>
-						<strong style="display: block; font-size: 30px; font-family: 'Outfit', sans-serif; font-weight: 700; color: var(--neon-purple);">{ data.Organization.OwnerName }</strong>
+						<h2 style="font-size: clamp(24px, 3.5vw, 36px); line-height: 1.1; color: var(--brand-navy); font-weight: 700;">{ data.Organization.Name }</h2>
+						<p style="margin-top: 8px; max-width: 680px; color: var(--brand-slate); line-height: 1.5; font-size: 15px;">Daily shift tallies, loom status, weaver output, and yarn stock at a glance.</p>
+					</div>
+					<div style="display: flex; flex-wrap: wrap; gap: 10px;">
+						<a href="/production/new" class="btn btn-primary">+ Log Shift Output</a>
+						<a href="/machines/new" class="btn btn-secondary">+ Add Loom</a>
+					</div>
+				</div>
+				<aside class="side-panel" style="padding: 20px; display: grid; align-content: space-between; gap: 16px;">
+					<div>
+						<p class="subtle">Supervisor / Owner</p>
+						<strong style="display: block; font-size: 22px; font-weight: 700; color: var(--brand-navy); margin-top: 4px;">{ data.Organization.OwnerName }</strong>
 					</div>
 					<div>
-						<p class="subtle">Phone</p>
-						<strong style="display: block; font-size: 30px; font-family: 'Outfit', sans-serif; font-weight: 700; color: var(--neon-blue);">{ data.Organization.Phone }</strong>
+						<p class="subtle">Desk Contact</p>
+						<strong class="mono" style="display: block; font-size: 20px; font-weight: 600; color: var(--brand-electric-hover); margin-top: 4px;">{ data.Organization.Phone }</strong>
 					</div>
 				</aside>
 			</section>
 			<section class="grid">
-				<div class="metric"><span>Machines</span><strong>{ fmt.Sprint(data.MachineCount) }</strong><em>registered looms</em></div>
-				<div class="metric"><span>Workers</span><strong>{ fmt.Sprint(data.WorkerCount) }</strong><em>active weaver records</em></div>
-				<div class="metric"><span>Today Production</span><strong>{ fmt.Sprintf("%.2f m", data.TodayProduction) }</strong><em>current day output</em></div>
-				<div class="metric"><span>Stock Quantity</span><strong>{ fmt.Sprintf("%.2f", data.StockQuantity) }</strong><em>finished stock stored</em></div>
-				<div class="metric"><span>Raw Materials</span><strong>{ fmt.Sprint(data.RawMaterialCount) }</strong><em>material categories</em></div>
-				<div class="metric"><span>Spare Parts</span><strong>{ fmt.Sprint(data.SparePartCount) }</strong><em>maintenance items</em></div>
-				<div class="metric"><span>Payments</span><strong>{ fmt.Sprintf("Rs %.2f", data.PaymentTotal) }</strong><em>recorded amount</em></div>
-				<div class="metric"><span>Subscription</span><strong>{ data.Organization.SubscriptionPlan }</strong><em>current account plan</em></div>
+				<div class="metric"><span>Registered Looms</span><strong class="mono">{ fmt.Sprint(data.MachineCount) }</strong><em>on floor</em></div>
+				<div class="metric"><span>Active Weavers</span><strong class="mono">{ fmt.Sprint(data.WorkerCount) }</strong><em>shift roster</em></div>
+				<div class="metric"><span>Today's Output</span><strong class="mono">{ fmt.Sprintf("%.2f m", data.TodayProduction) }</strong><em>meters woven</em></div>
+				<div class="metric"><span>Finished Stock</span><strong class="mono">{ fmt.Sprintf("%.2f", data.StockQuantity) }</strong><em>in godown</em></div>
+				<div class="metric"><span>Yarn & Materials</span><strong class="mono">{ fmt.Sprint(data.RawMaterialCount) }</strong><em>stock categories</em></div>
+				<div class="metric"><span>Spare Parts</span><strong class="mono">{ fmt.Sprint(data.SparePartCount) }</strong><em>maintenance items</em></div>
+				<div class="metric"><span>Payments</span><strong class="mono">{ fmt.Sprintf("Rs %.2f", data.PaymentTotal) }</strong><em>recorded total</em></div>
+				<div class="metric"><span>Account Plan</span><strong style="text-transform: capitalize;">{ data.Organization.SubscriptionPlan }</strong><em>active tier</em></div>
 			</section>
-			
+
 			<style>
 				.grid {
 					display: grid;
@@ -51,50 +57,40 @@ templ DashboardPage(data store.Dashboard) {
 				.hero {
 					display: grid;
 					grid-template-columns: minmax(0, 1.7fr) minmax(260px, 0.8fr);
-					gap: 24px;
+					gap: 20px;
 					align-items: stretch;
 					margin-bottom: 24px;
 				}
 				.metric {
-					min-height: 120px;
-					padding: 20px;
-					border: 1px solid var(--line);
+					min-height: 118px;
+					padding: 18px 20px;
+					border: 1px solid var(--border-subtle);
 					border-radius: 12px;
-					background: var(--panel);
-					backdrop-filter: blur(16px);
-					box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.25);
-					transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+					background: var(--bg-surface);
+					box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+					transition: border-color 0.15s ease;
 				}
 				.metric:hover {
-					border-color: rgba(0, 229, 255, 0.25);
-					box-shadow: 0 8px 32px 0 rgba(0, 229, 255, 0.05), 0 0 15px rgba(192, 132, 252, 0.05);
-					transform: translateY(-2px);
+					border-color: var(--brand-electric);
 				}
-				.metric span { color: var(--muted); font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
-				.metric strong { font-family: 'Outfit', sans-serif; display: block; margin-top: 10px; font-size: 28px; line-height: 1.1; font-weight: 700; color: var(--ink); }
-				.metric em { display: block; margin-top: 8px; color: var(--neon-blue); font-size: 12px; font-style: normal; font-weight: 500; }
+				.metric span { color: var(--brand-slate); font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+				.metric strong { display: block; margin-top: 8px; font-size: 28px; line-height: 1.15; font-weight: 700; color: var(--brand-navy); }
+				.metric em { display: block; margin-top: 6px; color: var(--brand-electric-hover); font-size: 12px; font-style: normal; font-weight: 500; }
 				.side-panel {
-					background: var(--panel);
-					border: 1px solid var(--line);
+					background: var(--bg-surface);
+					border: 1px solid var(--border-subtle);
 					border-radius: 12px;
-					backdrop-filter: blur(16px);
-					box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.25);
-					transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-				}
-				.side-panel:hover {
-					border-color: rgba(192, 132, 252, 0.25);
-					box-shadow: 0 8px 32px 0 rgba(192, 132, 252, 0.05), 0 0 15px rgba(0, 229, 255, 0.05);
-					transform: translateY(-2px);
+					box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
 				}
 				.columns {
 					display: grid;
 					grid-template-columns: repeat(2, minmax(0, 1fr));
-					gap: 24px;
+					gap: 20px;
 				}
 				.dashboard-layout {
 					display: grid;
 					grid-template-columns: minmax(0, 1fr) minmax(320px, 380px);
-					gap: 24px;
+					gap: 20px;
 					align-items: start;
 				}
 				@media (max-width: 1100px) {
@@ -113,23 +109,25 @@ templ DashboardPage(data store.Dashboard) {
 				<section class="columns">
 					<div class="section">
 						<header>
-							<h3>Machines</h3>
-							<span class="subtle">recent looms</span>
+							<h3>Looms</h3>
+							<a href="/machines" class="subtle" style="text-decoration: none; color: var(--brand-electric-hover); font-weight: 600;">View all</a>
 						</header>
 						if len(data.RecentMachines) == 0 {
-							<p class="empty">No machines found.</p>
+							<p class="empty">No looms registered yet. Tap + Add Loom to start.</p>
 						} else {
 							<table>
-								<thead><tr><th>Machine</th><th>Size</th><th>Type</th><th>Status</th></tr></thead>
+								<thead><tr><th>Loom ID</th><th>Size</th><th>Type</th><th>Status</th></tr></thead>
 								<tbody>
 									for _, machine := range data.RecentMachines {
 										<tr>
-											<td>{ machine.MachineNumber }</td>
-											<td>{ machine.Size }</td>
-											<td>{ machine.Type }</td>
+											<td class="mono" style="font-weight: 600;">{ machine.MachineNumber }</td>
+											<td class="mono">{ machine.Size }</td>
+											<td style="text-transform: capitalize;">{ machine.Type }</td>
 											<td>
 												if machine.Status == "maintenance" {
 													<span class="status warn">{ machine.Status }</span>
+												} else if machine.Status == "stopped" || machine.Status == "down" {
+													<span class="status stopped">{ machine.Status }</span>
 												} else {
 													<span class="status">{ machine.Status }</span>
 												}
@@ -142,21 +140,21 @@ templ DashboardPage(data store.Dashboard) {
 					</div>
 					<div class="section">
 						<header>
-							<h3>Workers</h3>
-							<span class="subtle">recent workers</span>
+							<h3>Weavers</h3>
+							<a href="/workers" class="subtle" style="text-decoration: none; color: var(--brand-electric-hover); font-weight: 600;">View all</a>
 						</header>
 						if len(data.RecentWorkers) == 0 {
-							<p class="empty">No workers found.</p>
+							<p class="empty">No weavers added yet. Add a weaver to assign shifts.</p>
 						} else {
 							<table>
-								<thead><tr><th>Name</th><th>Avg Production</th><th>Closes</th><th>Shifts</th></tr></thead>
+								<thead><tr><th>Name</th><th>Avg Output</th><th>Closes</th><th>Shifts</th></tr></thead>
 								<tbody>
 									for _, worker := range data.RecentWorkers {
 										<tr>
-											<td>{ worker.Name }</td>
-											<td>{ fmt.Sprintf("%.2f", worker.AverageProduction) }</td>
-											<td>{ fmt.Sprint(worker.ClosePerShift) }</td>
-											<td>{ fmt.Sprint(worker.NumberOfShifts) }</td>
+											<td style="font-weight: 600;">{ worker.Name }</td>
+											<td class="mono">{ fmt.Sprintf("%.2f m", worker.AverageProduction) }</td>
+											<td class="mono">{ fmt.Sprint(worker.ClosePerShift) }</td>
+											<td class="mono">{ fmt.Sprint(worker.NumberOfShifts) }</td>
 										</tr>
 									}
 								</tbody>
@@ -166,20 +164,20 @@ templ DashboardPage(data store.Dashboard) {
 					<div class="section">
 						<header>
 							<h3>Stock</h3>
-							<span class="subtle">recent stock</span>
+							<a href="/inventory" class="subtle" style="text-decoration: none; color: var(--brand-electric-hover); font-weight: 600;">View all</a>
 						</header>
 						if len(data.RecentStockItems) == 0 {
-							<p class="empty">No stock found.</p>
+							<p class="empty">No stock logged yet. Record an inward entry to track yarn.</p>
 						} else {
 							<table>
-								<thead><tr><th>Item</th><th>Quality</th><th>Stored On</th><th>Qty</th></tr></thead>
+								<thead><tr><th>Item</th><th>Quality</th><th>Location</th><th>Qty</th></tr></thead>
 								<tbody>
 									for _, item := range data.RecentStockItems {
 										<tr>
-											<td>{ item.Name }</td>
+											<td style="font-weight: 600;">{ item.Name }</td>
 											<td>{ item.Quality }</td>
 											<td>{ item.StoredOn }</td>
-											<td>{ fmt.Sprintf("%.2f %s", item.Quantity, item.Unit) }</td>
+											<td class="mono">{ fmt.Sprintf("%.2f %s", item.Quantity, item.Unit) }</td>
 										</tr>
 									}
 								</tbody>
@@ -188,20 +186,20 @@ templ DashboardPage(data store.Dashboard) {
 					</div>
 					<div class="section">
 						<header>
-							<h3>Production</h3>
-							<span class="subtle">recent entries</span>
+							<h3>Shift Logs</h3>
+							<a href="/production" class="subtle" style="text-decoration: none; color: var(--brand-electric-hover); font-weight: 600;">View all</a>
 						</header>
 						if len(data.RecentProductions) == 0 {
-							<p class="empty">No production found.</p>
+							<p class="empty">No shift logs yet. Tap + Log Shift Output to start.</p>
 						} else {
 							<table>
-								<thead><tr><th>Date</th><th>Shift</th><th>Qty</th></tr></thead>
+								<thead><tr><th>Date</th><th>Shift</th><th>Output</th></tr></thead>
 								<tbody>
 									for _, entry := range data.RecentProductions {
 										<tr>
-											<td>{ entry.EntryDate.Format("02 Jan 2006") }</td>
-											<td>{ entry.Shift }</td>
-											<td>{ fmt.Sprintf("%.2f %s", entry.Quantity, entry.Unit) }</td>
+											<td class="mono">{ entry.EntryDate.Format("02 Jan 2006") }</td>
+											<td style="text-transform: capitalize;">{ entry.Shift }</td>
+											<td class="mono" style="font-weight: 600; color: var(--brand-electric-hover);">{ fmt.Sprintf("%.2f %s", entry.Quantity, entry.Unit) }</td>
 										</tr>
 									}
 								</tbody>

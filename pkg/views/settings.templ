@@ -8,8 +8,8 @@ templ SettingsPage(org store.Organization, errStr string) {
 	@PageLayout("Settings", org, "settings") {
 		<div class="page-header">
 			<div class="page-title">
-				<h2>Factory Settings</h2>
-				<p>Manage your organization details, plan, and billing.</p>
+				<h2>Mill Settings</h2>
+				<p>Manage mill profile and active plan.</p>
 			</div>
 		</div>
 
@@ -21,15 +21,15 @@ templ SettingsPage(org store.Organization, errStr string) {
 
 		<div class="two-col">
 			<div class="form-card" style="position: static;">
-				<h3>Organization Profile</h3>
+				<h3>Mill Profile</h3>
 				<form action="/settings" method="POST">
 					<div class="form-group">
-						<label for="name">Organization Name</label>
+						<label for="name">Mill / Organization Name</label>
 						<input type="text" id="name" name="name" class="form-control" value={ org.Name } required />
 					</div>
 					<div class="form-group">
-						<label for="contact">Primary Contact</label>
-						<input type="text" id="contact" name="contact" class="form-control" placeholder="Contact number" />
+						<label for="contact">Desk Phone</label>
+						<input type="text" id="contact" name="contact" class="form-control mono" value={ org.Phone } placeholder="Contact number" />
 					</div>
 					<button type="submit" class="btn btn-primary" style="margin-top: 16px;">Save Changes</button>
 				</form>
@@ -37,20 +37,20 @@ templ SettingsPage(org store.Organization, errStr string) {
 
 			<div class="section">
 				<header>
-					<h3>Subscription & Billing</h3>
+					<h3>Plan & Status</h3>
 				</header>
 				<div style="padding: 24px;">
 					<p class="subtle">Current Plan</p>
 					<div style="display: flex; align-items: center; justify-content: space-between; margin-top: 8px;">
-						<div style="font-size: 24px; font-weight: 700; text-transform: capitalize; color: var(--neon-purple);">
+						<div style="font-size: 24px; font-weight: 700; text-transform: capitalize; color: var(--brand-navy);">
 							{ org.SubscriptionPlan }
 						</div>
-						if org.SubscriptionPlan != "premium" {
+						if org.SubscriptionPlan != "premium" && org.SubscriptionPlan != "enterprise" {
 							<a href="/plans" class="btn btn-primary">Upgrade</a>
 						}
 					</div>
-					<hr style="border: 0; border-bottom: 1px solid var(--line); margin: 24px 0;" />
-					<p class="subtle" style="margin-bottom: 8px;">Billing Status</p>
+					<hr style="border: 0; border-bottom: 1px solid var(--border-subtle); margin: 24px 0;" />
+					<p class="subtle" style="margin-bottom: 8px;">Account Status</p>
 					<span class="status">Active</span>
 				</div>
 			</div>

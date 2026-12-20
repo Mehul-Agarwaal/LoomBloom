@@ -47,7 +47,7 @@ func (api API) OnboardingMiddleware(next http.Handler) http.Handler {
 		path := r.URL.Path
 
 		// Bypasses for static and health endpoints
-		if path == "/healthz" || path == "/readyz" || path == "/setup" || path == "/login" {
+		if path == "/healthz" || path == "/readyz" || path == "/setup" || path == "/login" || strings.HasPrefix(path, "/images/") {
 			next.ServeHTTP(w, r)
 			return
 		}

@@ -10,31 +10,28 @@ templ SetupPage(errStr string) {
 		<head>
 			<meta charset="utf-8"/>
 			<meta name="viewport" content="width=device-width, initial-scale=1"/>
-			<title>Register Your Enterprise - LoomBloom</title>
+			<title>Register Mill - LoomBloom</title>
+			<link rel="icon" type="image/png" href="/images/loombloom-icon.png"/>
 			<style>
-				@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+				@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap');
 
 				:root {
-					color-scheme: dark;
-					--ink: #f8fafc;
-					--muted: #94a3b8;
-					--line: rgba(99, 102, 241, 0.12);
-					--paper: #05070f;
-					--panel: rgba(13, 17, 35, 0.65);
-					--accent: #00e5ff;
-					--accent-2: #c084fc;
-					--neon-blue: #00e5ff;
-					--neon-purple: #c084fc;
-					--deep-purple: #7c3aed;
-					--danger: #ff1744;
+					--brand-navy: #0F172A;
+					--brand-steel: #1E293B;
+					--brand-electric: #0284C7;
+					--brand-electric-hover: #0369A1;
+					--brand-slate: #64748B;
+					--bg-canvas: #F8FAFC;
+					--bg-surface: #FFFFFF;
+					--border-subtle: #E2E8F0;
+					--status-stopped: #DC2626;
 				}
 				* { box-sizing: border-box; }
 				body {
 					margin: 0;
-					font-family: 'Plus Jakarta Sans', Inter, sans-serif;
-					color: var(--ink);
-					background: radial-gradient(circle at 50% 0%, #150d30 0%, #05070f 75%);
-					background-attachment: fixed;
+					font-family: 'IBM Plex Sans', Inter, system-ui, sans-serif;
+					color: var(--brand-navy);
+					background-color: var(--bg-canvas);
 					min-height: 100vh;
 					display: grid;
 					place-items: center;
@@ -43,123 +40,103 @@ templ SetupPage(errStr string) {
 				.container {
 					width: 100%;
 					max-width: 480px;
-					background: var(--panel);
-					border: 1px solid var(--line);
+					background: var(--bg-surface);
+					border: 1px solid var(--border-subtle);
 					border-radius: 16px;
 					padding: 36px;
-					backdrop-filter: blur(16px);
-					box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.5), 0 0 25px rgba(0, 229, 255, 0.05);
+					box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
 				}
 				.brand {
 					display: flex;
 					align-items: center;
 					justify-content: center;
-					gap: 12px;
-					margin-bottom: 32px;
+					padding: 8px 0;
+					margin-bottom: 24px;
 				}
-				.mark {
-					display: grid;
-					place-items: center;
-					width: 44px;
+				.brand-logo {
 					height: 44px;
-					border-radius: 12px;
-					background: linear-gradient(135deg, var(--neon-blue), var(--deep-purple));
-					color: #05070f;
-					font-weight: 800;
-					font-size: 18px;
-					box-shadow: 0 0 20px rgba(0, 229, 255, 0.35);
-					font-family: 'Outfit', sans-serif;
-				}
-				.brand h1 {
-					font-family: 'Outfit', sans-serif;
-					font-size: 24px;
-					font-weight: 700;
-					margin: 0;
-					letter-spacing: -0.5px;
+					width: auto;
+					display: block;
 				}
 				.header-text {
 					text-align: center;
 					margin-bottom: 28px;
 				}
 				.header-text h2 {
-					font-family: 'Outfit', sans-serif;
-					font-size: 20px;
-					font-weight: 600;
-					margin: 0 0 8px 0;
-					color: var(--neon-purple);
+					font-size: 22px;
+					font-weight: 700;
+					margin: 0 0 6px 0;
+					color: var(--brand-navy);
 				}
 				.header-text p {
 					font-size: 14px;
-					color: var(--muted);
+					color: var(--brand-slate);
 					margin: 0;
 				}
 				.form-group {
-					margin-bottom: 20px;
+					margin-bottom: 18px;
 				}
 				.form-group label {
 					display: block;
 					font-size: 13px;
 					font-weight: 600;
 					margin-bottom: 6px;
-					color: var(--muted);
+					color: var(--brand-steel);
 				}
 				.form-control {
 					width: 100%;
-					height: 42px;
+					min-height: 44px;
 					padding: 10px 14px;
-					border: 1px solid rgba(255, 255, 255, 0.08);
+					border: 1px solid #CBD5E1;
 					border-radius: 8px;
-					background: rgba(5, 7, 15, 0.7);
-					color: var(--ink);
+					background: var(--bg-surface);
+					color: var(--brand-navy);
 					font-family: inherit;
-					font-size: 14px;
-					transition: all 0.2s ease;
+					font-size: 15px;
+					transition: border-color 0.15s ease, box-shadow 0.15s ease;
 				}
 				.form-control:focus {
 					outline: none;
-					border-color: var(--neon-blue);
-					box-shadow: 0 0 10px rgba(0, 229, 255, 0.15);
-					background: rgba(5, 7, 15, 0.9);
+					border-color: var(--brand-electric);
+					box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
 				}
 				.btn {
 					display: inline-flex;
 					align-items: center;
 					justify-content: center;
 					width: 100%;
-					height: 44px;
+					min-height: 44px;
 					border-radius: 8px;
 					font-size: 15px;
 					font-weight: 600;
-					border: 1px solid transparent;
+					border: none;
 					cursor: pointer;
-					transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+					transition: background-color 0.15s ease;
 					font-family: inherit;
 					margin-top: 10px;
-					background: linear-gradient(135deg, var(--neon-blue), var(--deep-purple));
-					color: #05070f;
-					box-shadow: 0 4px 15px rgba(0, 229, 255, 0.2);
+					background: var(--brand-electric);
+					color: #FFFFFF;
 				}
 				.btn:hover {
-					transform: translateY(-1px);
-					box-shadow: 0 6px 20px rgba(0, 229, 255, 0.35), 0 0 10px rgba(192, 132, 252, 0.25);
+					background: var(--brand-electric-hover);
 				}
 				.alert {
 					padding: 12px 16px;
 					border-radius: 8px;
 					margin-bottom: 20px;
 					font-size: 14px;
-					background: rgba(255, 23, 68, 0.12);
-					border: 1px solid rgba(255, 23, 68, 0.2);
-					color: var(--danger);
+					background: rgba(220, 38, 38, 0.08);
+					border: 1px solid rgba(220, 38, 38, 0.25);
+					color: var(--status-stopped);
 				}
 				.auth-link {
 					text-align: center;
 					margin-top: 20px;
-					font-size: 13px;
-					color: var(--muted);
+					font-size: 14px;
+					color: var(--brand-slate);
 				}
 				.auth-link a {
-					color: var(--neon-purple);
+					color: var(--brand-electric-hover);
 					text-decoration: none;
 					font-weight: 600;
 				}
@@ -171,21 +148,20 @@ templ SetupPage(errStr string) {
 		<body>
 			<div class="container">
 				<div class="brand">
-					<div class="mark">LB</div>
-					<h1>LoomBloom</h1>
+					<img src="/images/loombloom-logo-primary.png" alt="LoomBloom" class="brand-logo"/>
 				</div>
 				<div class="header-text">
-					<h2>Enterprise Setup</h2>
-					<p>Register your enterprise details to begin</p>
+					<h2>Mill Setup</h2>
+					<p>Enter your mill details to start logging shifts</p>
 				</div>
-				
+
 				if errStr != "" {
 					<div class="alert">{ errStr }</div>
 				}
 
 				<form method="POST" action="/setup">
 					<div class="form-group">
-						<label for="name">Enterprise Name</label>
+						<label for="name">Mill / Organization Name</label>
 						<input type="text" id="name" name="name" class="form-control" placeholder="e.g. Acme Textiles" required/>
 					</div>
 					<div class="form-group">
@@ -193,25 +169,25 @@ templ SetupPage(errStr string) {
 						<input type="text" id="gst_number" name="gst_number" class="form-control" placeholder="e.g. 22AAAAA0000A1Z5" required/>
 					</div>
 					<div class="form-group">
-						<label for="owner_name">Owner Name</label>
-						<input type="text" id="owner_name" name="owner_name" class="form-control" placeholder="e.g. John Doe" required/>
+						<label for="owner_name">Owner / Supervisor Name</label>
+						<input type="text" id="owner_name" name="owner_name" class="form-control" placeholder="e.g. Ramesh Patel" required/>
 					</div>
 					<div class="form-group">
 						<label for="owner_email">Owner Email</label>
-						<input type="email" id="owner_email" name="owner_email" class="form-control" placeholder="e.g. john@example.com" required/>
+						<input type="email" id="owner_email" name="owner_email" class="form-control" placeholder="e.g. ramesh@acmetextiles.com" required/>
 					</div>
 					<div class="form-group">
-						<label for="phone">Owner Phone Number</label>
+						<label for="phone">Phone Number</label>
 						<input type="tel" id="phone" name="phone" class="form-control" placeholder="e.g. 9876543210" required/>
 					</div>
 					<div class="form-group">
 						<label for="password">Password</label>
 						<input type="password" id="password" name="password" class="form-control" placeholder="Create a password" required/>
 					</div>
-					<button type="submit" class="btn">Register</button>
+					<button type="submit" class="btn">Create Mill Account</button>
 				</form>
 				<div class="auth-link">
-					Already have an account? <a href="/login">Login</a>
+					Already registered? <a href="/login">Sign in</a>
 				</div>
 			</div>
 		</body>
@@ -224,31 +200,28 @@ templ LoginPage(errStr string) {
 		<head>
 			<meta charset="utf-8"/>
 			<meta name="viewport" content="width=device-width, initial-scale=1"/>
-			<title>Login - LoomBloom</title>
+			<title>Sign In - LoomBloom</title>
+			<link rel="icon" type="image/png" href="/images/loombloom-icon.png"/>
 			<style>
-				@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+				@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap');
 
 				:root {
-					color-scheme: dark;
-					--ink: #f8fafc;
-					--muted: #94a3b8;
-					--line: rgba(99, 102, 241, 0.12);
-					--paper: #05070f;
-					--panel: rgba(13, 17, 35, 0.65);
-					--accent: #00e5ff;
-					--accent-2: #c084fc;
-					--neon-blue: #00e5ff;
-					--neon-purple: #c084fc;
-					--deep-purple: #7c3aed;
-					--danger: #ff1744;
+					--brand-navy: #0F172A;
+					--brand-steel: #1E293B;
+					--brand-electric: #0284C7;
+					--brand-electric-hover: #0369A1;
+					--brand-slate: #64748B;
+					--bg-canvas: #F8FAFC;
+					--bg-surface: #FFFFFF;
+					--border-subtle: #E2E8F0;
+					--status-stopped: #DC2626;
 				}
 				* { box-sizing: border-box; }
 				body {
 					margin: 0;
-					font-family: 'Plus Jakarta Sans', Inter, sans-serif;
-					color: var(--ink);
-					background: radial-gradient(circle at 50% 0%, #150d30 0%, #05070f 75%);
-					background-attachment: fixed;
+					font-family: 'IBM Plex Sans', Inter, system-ui, sans-serif;
+					color: var(--brand-navy);
+					background-color: var(--bg-canvas);
 					min-height: 100vh;
 					display: grid;
 					place-items: center;
@@ -257,124 +230,108 @@ templ LoginPage(errStr string) {
 				.container {
 					width: 100%;
 					max-width: 440px;
-					background: var(--panel);
-					border: 1px solid var(--line);
+					background: var(--bg-surface);
+					border: 1px solid var(--border-subtle);
 					border-radius: 16px;
 					padding: 36px;
-					backdrop-filter: blur(16px);
-					box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.5), 0 0 25px rgba(0, 229, 255, 0.05);
+					box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
 				}
 				.brand {
 					display: flex;
 					align-items: center;
 					justify-content: center;
-					gap: 12px;
-					margin-bottom: 32px;
+					padding: 8px 0;
+					margin-bottom: 24px;
 				}
-				.mark {
-					display: grid;
-					place-items: center;
-					width: 44px;
+				.brand-logo {
 					height: 44px;
-					border-radius: 12px;
-					background: linear-gradient(135deg, var(--neon-blue), var(--deep-purple));
-					color: #05070f;
-					font-weight: 800;
-					font-size: 18px;
-					box-shadow: 0 0 20px rgba(0, 229, 255, 0.35);
-					font-family: 'Outfit', sans-serif;
-				}
-				.brand h1 {
-					font-family: 'Outfit', sans-serif;
-					font-size: 24px;
-					font-weight: 700;
-					margin: 0;
-					letter-spacing: -0.5px;
+					width: auto;
+					display: block;
 				}
 				.header-text {
 					text-align: center;
 					margin-bottom: 28px;
 				}
 				.header-text h2 {
-					font-family: 'Outfit', sans-serif;
-					font-size: 20px;
-					font-weight: 600;
-					margin: 0 0 8px 0;
-					color: var(--neon-purple);
+					font-size: 22px;
+					font-weight: 700;
+					margin: 0 0 6px 0;
+					color: var(--brand-navy);
 				}
 				.header-text p {
 					font-size: 14px;
-					color: var(--muted);
+					color: var(--brand-slate);
 					margin: 0;
 					line-height: 1.5;
 				}
 				.form-group {
-					margin-bottom: 20px;
+					margin-bottom: 18px;
 				}
 				.form-group label {
 					display: block;
 					font-size: 13px;
 					font-weight: 600;
 					margin-bottom: 6px;
-					color: var(--muted);
+					color: var(--brand-steel);
 				}
 				.form-control {
 					width: 100%;
-					height: 42px;
+					min-height: 44px;
 					padding: 10px 14px;
-					border: 1px solid rgba(255, 255, 255, 0.08);
+					border: 1px solid #CBD5E1;
 					border-radius: 8px;
-					background: rgba(5, 7, 15, 0.7);
-					color: var(--ink);
+					background: var(--bg-surface);
+					color: var(--brand-navy);
 					font-family: inherit;
-					font-size: 14px;
-					transition: all 0.2s ease;
+					font-size: 15px;
+					transition: border-color 0.15s ease, box-shadow 0.15s ease;
 				}
 				.form-control:focus {
 					outline: none;
-					border-color: var(--neon-blue);
-					box-shadow: 0 0 10px rgba(0, 229, 255, 0.15);
-					background: rgba(5, 7, 15, 0.9);
+					border-color: var(--brand-electric);
+					box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
+				}
+				.form-control:disabled {
+					background: var(--bg-canvas);
+					color: var(--brand-slate);
 				}
 				.btn {
 					display: inline-flex;
 					align-items: center;
 					justify-content: center;
 					width: 100%;
-					height: 44px;
+					min-height: 44px;
 					border-radius: 8px;
 					font-size: 15px;
 					font-weight: 600;
-					border: 1px solid transparent;
+					border: none;
 					cursor: pointer;
-					transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+					transition: background-color 0.15s ease;
 					font-family: inherit;
 					margin-top: 10px;
-					background: linear-gradient(135deg, var(--neon-blue), var(--deep-purple));
-					color: #05070f;
-					box-shadow: 0 4px 15px rgba(0, 229, 255, 0.2);
+					background: var(--brand-electric);
+					color: #FFFFFF;
 				}
 				.btn:hover {
-					transform: translateY(-1px);
-					box-shadow: 0 6px 20px rgba(0, 229, 255, 0.35), 0 0 10px rgba(192, 132, 252, 0.25);
+					background: var(--brand-electric-hover);
 				}
 				.alert {
 					padding: 12px 16px;
 					border-radius: 8px;
 					margin-bottom: 20px;
 					font-size: 14px;
-					background: rgba(255, 23, 68, 0.12);
-					border: 1px solid rgba(255, 23, 68, 0.2);
-					color: var(--danger);
+					background: rgba(220, 38, 38, 0.08);
+					border: 1px solid rgba(220, 38, 38, 0.25);
+					color: var(--status-stopped);
 				}
 				.auth-link {
 					text-align: center;
 					margin-top: 20px;
-					font-size: 13px;
-					color: var(--muted);
+					font-size: 14px;
+					color: var(--brand-slate);
 				}
 				.auth-link a {
-					color: var(--neon-purple);
+					color: var(--brand-electric-hover);
 					text-decoration: none;
 					font-weight: 600;
 				}
@@ -386,14 +343,13 @@ templ LoginPage(errStr string) {
 		<body>
 			<div class="container">
 				<div class="brand">
-					<div class="mark">LB</div>
-					<h1>LoomBloom</h1>
+					<img src="/images/loombloom-logo-primary.png" alt="LoomBloom" class="brand-logo"/>
 				</div>
 				<div class="header-text">
-					<h2>Welcome Back</h2>
-					<p>Enter your credentials to login</p>
+					<h2>Sign In</h2>
+					<p>Open your shift board and loom logs</p>
 				</div>
-				
+
 				if errStr != "" {
 					<div class="alert">{ errStr }</div>
 				}
@@ -401,9 +357,9 @@ templ LoginPage(errStr string) {
 				<form method="POST" action="/login" id="loginForm">
 					<div class="form-group">
 						<label for="email">Email</label>
-						<input type="email" id="email" name="email" class="form-control" placeholder="e.g. john@example.com" autofocus/>
+						<input type="email" id="email" name="email" class="form-control" placeholder="e.g. ramesh@acmetextiles.com" autofocus/>
 					</div>
-					<div style="text-align: center; color: var(--muted); margin-bottom: 20px; font-weight: 600; font-size: 14px;">OR</div>
+					<div style="text-align: center; color: var(--brand-slate); margin-bottom: 18px; font-weight: 600; font-size: 12px; letter-spacing: 0.5px;">OR</div>
 					<div class="form-group">
 						<label for="phone">Phone Number</label>
 						<input type="tel" id="phone" name="phone" class="form-control" placeholder="e.g. 9876543210"/>
@@ -412,7 +368,7 @@ templ LoginPage(errStr string) {
 						<label for="password">Password</label>
 						<input type="password" id="password" name="password" class="form-control" placeholder="Enter your password" required/>
 					</div>
-					<button type="submit" class="btn">Login</button>
+					<button type="submit" class="btn">Sign In</button>
 				</form>
 				<script>
 					const emailInput = document.getElementById('email');
@@ -447,13 +403,12 @@ templ LoginPage(errStr string) {
 					});
 				</script>
 				<div class="auth-link">
-					Don't have an account? <a href="/setup">Register</a>
+					New mill? <a href="/setup">Register here</a>
 				</div>
 			</div>
 		</body>
 	</html>
 }
-
 
 templ PlansPage(org store.Organization, errStr string) {
 	<!doctype html>
@@ -461,32 +416,29 @@ templ PlansPage(org store.Organization, errStr string) {
 		<head>
 			<meta charset="utf-8"/>
 			<meta name="viewport" content="width=device-width, initial-scale=1"/>
-			<title>Select a Subscription Plan - LoomBloom</title>
+			<title>Select Plan - LoomBloom</title>
+			<link rel="icon" type="image/png" href="/images/loombloom-icon.png"/>
 			<style>
-				@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+				@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap');
 
 				:root {
-					color-scheme: dark;
-					--ink: #f8fafc;
-					--muted: #94a3b8;
-					--line: rgba(99, 102, 241, 0.12);
-					--paper: #05070f;
-					--panel: rgba(13, 17, 35, 0.65);
-					--accent: #00e5ff;
-					--accent-2: #c084fc;
-					--neon-blue: #00e5ff;
-					--neon-purple: #c084fc;
-					--deep-purple: #7c3aed;
-					--danger: #ff1744;
-					--ok: #00e676;
+					--brand-navy: #0F172A;
+					--brand-steel: #1E293B;
+					--brand-electric: #0284C7;
+					--brand-electric-hover: #0369A1;
+					--brand-slate: #64748B;
+					--bg-canvas: #F8FAFC;
+					--bg-surface: #FFFFFF;
+					--border-subtle: #E2E8F0;
+					--status-running: #0F766E;
+					--status-stopped: #DC2626;
 				}
 				* { box-sizing: border-box; }
 				body {
 					margin: 0;
-					font-family: 'Plus Jakarta Sans', Inter, sans-serif;
-					color: var(--ink);
-					background: radial-gradient(circle at 50% 0%, #150d30 0%, #05070f 75%);
-					background-attachment: fixed;
+					font-family: 'IBM Plex Sans', Inter, system-ui, sans-serif;
+					color: var(--brand-navy);
+					background-color: var(--bg-canvas);
 					min-height: 100vh;
 					display: flex;
 					flex-direction: column;
@@ -495,91 +447,62 @@ templ PlansPage(org store.Organization, errStr string) {
 				}
 				.header {
 					text-align: center;
-					margin-bottom: 48px;
+					margin-bottom: 40px;
 					max-width: 600px;
 				}
 				.brand {
 					display: flex;
 					align-items: center;
 					justify-content: center;
-					gap: 12px;
-					margin-bottom: 24px;
+					padding: 8px 0;
+					margin-bottom: 20px;
 				}
-				.mark {
-					display: grid;
-					place-items: center;
-					width: 44px;
+				.brand-logo {
 					height: 44px;
-					border-radius: 12px;
-					background: linear-gradient(135deg, var(--neon-blue), var(--deep-purple));
-					color: #05070f;
-					font-weight: 800;
-					font-size: 18px;
-					box-shadow: 0 0 20px rgba(0, 229, 255, 0.35);
-					font-family: 'Outfit', sans-serif;
-				}
-				.brand h1 {
-					font-family: 'Outfit', sans-serif;
-					font-size: 26px;
-					font-weight: 700;
-					margin: 0;
-					letter-spacing: -0.5px;
+					width: auto;
+					display: block;
 				}
 				.header h2 {
-					font-family: 'Outfit', sans-serif;
-					font-size: 32px;
+					font-size: 28px;
 					font-weight: 700;
-					margin: 0 0 12px 0;
-					background: linear-gradient(to right, #ffffff, #94a3b8);
-					-webkit-background-clip: text;
-					-webkit-text-fill-color: transparent;
+					margin: 0 0 8px 0;
+					color: var(--brand-navy);
 				}
 				.header p {
-					font-size: 16px;
-					color: var(--muted);
+					font-size: 15px;
+					color: var(--brand-slate);
 					margin: 0;
 					line-height: 1.5;
 				}
 				.plans-grid {
 					display: grid;
 					grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-					gap: 32px;
+					gap: 24px;
 					width: 100%;
 					max-width: 960px;
-					margin-bottom: 48px;
+					margin-bottom: 40px;
 				}
 				.plan-card {
-					background: var(--panel);
-					border: 1px solid var(--line);
+					background: var(--bg-surface);
+					border: 1px solid var(--border-subtle);
 					border-radius: 16px;
-					padding: 40px 32px;
+					padding: 32px 28px;
 					display: flex;
 					flex-direction: column;
-					backdrop-filter: blur(16px);
-					box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+					box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
 					position: relative;
-					transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-					overflow: hidden;
-				}
-				.plan-card:hover {
-					border-color: rgba(0, 229, 255, 0.25);
-					box-shadow: 0 12px 40px rgba(0, 229, 255, 0.06), 0 0 15px rgba(192, 132, 252, 0.05);
-					transform: translateY(-4px);
 				}
 				.plan-card.popular {
-					border-color: rgba(192, 132, 252, 0.4);
-					box-shadow: 0 8px 32px 0 rgba(192, 132, 252, 0.08);
-				}
-				.plan-card.popular:hover {
-					border-color: var(--neon-purple);
-					box-shadow: 0 12px 40px rgba(192, 132, 252, 0.15), 0 0 20px rgba(0, 229, 255, 0.08);
+					border: 2px solid var(--brand-electric);
+					box-shadow: 0 8px 24px rgba(2, 132, 199, 0.10);
 				}
 				.badge {
 					position: absolute;
 					top: 16px;
 					right: 16px;
-					background: linear-gradient(135deg, var(--neon-purple), var(--deep-purple));
-					color: #05070f;
+					background: rgba(2, 132, 199, 0.10);
+					border: 1px solid rgba(2, 132, 199, 0.25);
+					color: var(--brand-electric-hover);
 					font-size: 11px;
 					font-weight: 700;
 					padding: 4px 10px;
@@ -588,41 +511,38 @@ templ PlansPage(org store.Organization, errStr string) {
 					letter-spacing: 0.5px;
 				}
 				.plan-name {
-					font-family: 'Outfit', sans-serif;
-					font-size: 22px;
-					font-weight: 600;
-					margin-bottom: 8px;
-					color: var(--ink);
-				}
-				.plan-card.popular .plan-name {
-					color: var(--neon-purple);
+					font-size: 20px;
+					font-weight: 700;
+					margin-bottom: 6px;
+					color: var(--brand-navy);
 				}
 				.plan-desc {
-					font-size: 13px;
-					color: var(--muted);
-					margin-bottom: 24px;
-					min-height: 36px;
+					font-size: 14px;
+					color: var(--brand-slate);
+					margin-bottom: 20px;
+					min-height: 40px;
 				}
 				.plan-price {
-					margin-bottom: 28px;
+					margin-bottom: 24px;
 					display: flex;
 					align-items: baseline;
 					gap: 4px;
 				}
 				.price {
-					font-family: 'Outfit', sans-serif;
-					font-size: 40px;
+					font-family: 'IBM Plex Mono', monospace;
+					font-variant-numeric: tabular-nums;
+					font-size: 36px;
 					font-weight: 700;
-					color: var(--ink);
+					color: var(--brand-navy);
 				}
 				.period {
 					font-size: 14px;
-					color: var(--muted);
+					color: var(--brand-slate);
 				}
 				.features-list {
 					list-style: none;
 					padding: 0;
-					margin: 0 0 36px 0;
+					margin: 0 0 28px 0;
 					flex-grow: 1;
 				}
 				.features-list li {
@@ -630,12 +550,12 @@ templ PlansPage(org store.Organization, errStr string) {
 					align-items: center;
 					gap: 10px;
 					font-size: 14px;
-					color: var(--ink);
-					margin-bottom: 12px;
+					color: var(--brand-steel);
+					margin-bottom: 10px;
 				}
 				.features-list li::before {
 					content: "✓";
-					color: var(--ok);
+					color: var(--status-running);
 					font-weight: 700;
 				}
 				.btn-select {
@@ -643,60 +563,58 @@ templ PlansPage(org store.Organization, errStr string) {
 					align-items: center;
 					justify-content: center;
 					width: 100%;
-					height: 44px;
+					min-height: 44px;
 					border-radius: 8px;
 					font-size: 15px;
 					font-weight: 600;
-					border: 1px solid rgba(255, 255, 255, 0.08);
+					border: 1px solid #CBD5E1;
 					cursor: pointer;
-					background: rgba(255, 255, 255, 0.03);
-					color: var(--ink);
-					transition: all 0.2s;
+					background: var(--bg-surface);
+					color: var(--brand-navy);
+					transition: all 0.15s ease;
 					font-family: inherit;
 					text-decoration: none;
 				}
 				.btn-select:hover {
-					background: rgba(255, 255, 255, 0.08);
-					border-color: rgba(255, 255, 255, 0.15);
+					background: var(--bg-canvas);
+					border-color: var(--brand-navy);
 				}
 				.plan-card.popular .btn-select {
-					background: linear-gradient(135deg, var(--neon-blue), var(--deep-purple));
-					color: #05070f;
-					border: none;
-					box-shadow: 0 4px 15px rgba(0, 229, 255, 0.15);
+					background: var(--brand-electric);
+					color: #FFFFFF;
+					border-color: var(--brand-electric);
 				}
 				.plan-card.popular .btn-select:hover {
-					transform: translateY(-1px);
-					box-shadow: 0 6px 20px rgba(0, 229, 255, 0.3), 0 0 10px rgba(192, 132, 252, 0.2);
+					background: var(--brand-electric-hover);
+					border-color: var(--brand-electric-hover);
 				}
 				.alert {
 					padding: 12px 16px;
 					border-radius: 8px;
 					margin-bottom: 24px;
 					font-size: 14px;
-					background: rgba(255, 23, 68, 0.12);
-					border: 1px solid rgba(255, 23, 68, 0.2);
-					color: var(--danger);
+					background: rgba(220, 38, 38, 0.08);
+					border: 1px solid rgba(220, 38, 38, 0.25);
+					color: var(--status-stopped);
 					max-width: 600px;
 					width: 100%;
 					text-align: center;
 				}
 				.simulate-notice {
 					font-size: 12px;
-					color: var(--muted);
+					color: var(--brand-slate);
 					text-align: center;
-					margin-top: 16px;
+					margin-top: 12px;
 				}
 			</style>
 		</head>
 		<body>
 			<div class="header">
 				<div class="brand">
-					<div class="mark">LB</div>
-					<h1>LoomBloom</h1>
+					<img src="/images/loombloom-logo-primary.png" alt="LoomBloom" class="brand-logo"/>
 				</div>
-				<h2>Choose Your Enterprise Plan</h2>
-				<p>Scale your loom operations with precise tracking, worker payroll details, and real-time production metrics.</p>
+				<h2>Select Your Mill Plan</h2>
+				<p>Choose the plan that fits your active loom count and shift logging needs.</p>
 			</div>
 
 			if errStr != "" {
@@ -707,16 +625,16 @@ templ PlansPage(org store.Organization, errStr string) {
 				<!-- Starter Plan -->
 				<div class="plan-card">
 					<div class="plan-name">Starter</div>
-					<div class="plan-desc">For small loom owners getting started.</div>
+					<div class="plan-desc">For small sheds getting shift tallies organized.</div>
 					<div class="plan-price">
 						<span class="price">₹1,499</span>
 						<span class="period">/ month</span>
 					</div>
 					<ul class="features-list">
-						<li>Up to 10 Looms / Machines</li>
-						<li>Up to 15 Workers</li>
-						<li>Production Log Book</li>
-						<li>Basic Stock Control</li>
+						<li>Up to 10 Looms</li>
+						<li>Up to 15 Weavers</li>
+						<li>Daily Shift Production Log</li>
+						<li>Basic Yarn & Stock Control</li>
 						<li>Email Support</li>
 					</ul>
 					<form method="POST" action="/checkout">
@@ -730,18 +648,18 @@ templ PlansPage(org store.Organization, errStr string) {
 				<div class="plan-card popular">
 					<div class="badge">Most Popular</div>
 					<div class="plan-name">Pro Bloom</div>
-					<div class="plan-desc">For medium/large loom manufacturers.</div>
+					<div class="plan-desc">For active mills tracking multi-shift output.</div>
 					<div class="plan-price">
 						<span class="price">₹2,999</span>
 						<span class="period">/ month</span>
 					</div>
 					<ul class="features-list">
-						<li>Unlimited Looms / Machines</li>
-						<li>Unlimited Workers</li>
-						<li>Advanced Production Metrics</li>
-						<li>Stock Tracking & alerts</li>
-						<li>Priority 24/7 Support</li>
-						<li>Shift Management Logs</li>
+						<li>Unlimited Looms</li>
+						<li>Unlimited Weavers</li>
+						<li>Shift Efficiency & Output Logs</li>
+						<li>Stock Tracking & Alerts</li>
+						<li>Priority Support</li>
+						<li>Shift A / B / C Tallies</li>
 					</ul>
 					<form method="POST" action="/checkout">
 						<input type="hidden" name="plan" value="pro"/>
@@ -753,17 +671,17 @@ templ PlansPage(org store.Organization, errStr string) {
 				<!-- Enterprise Plan -->
 				<div class="plan-card">
 					<div class="plan-name">Enterprise</div>
-					<div class="plan-desc">Custom integrations & multiple factories.</div>
+					<div class="plan-desc">For multi-shed operations and custom integrations.</div>
 					<div class="plan-price">
 						<span class="price">₹5,999</span>
 						<span class="period">/ month</span>
 					</div>
 					<ul class="features-list">
-						<li>Multi-Factory Administration</li>
+						<li>Multi-Shed Administration</li>
 						<li>Custom API Integrations</li>
 						<li>Dedicated Account Rep</li>
-						<li>SLA Guaranteed Uptime</li>
-						<li>Custom Reporting Modules</li>
+						<li>Uptime SLA</li>
+						<li>Custom Reporting</li>
 					</ul>
 					<form method="POST" action="/checkout">
 						<input type="hidden" name="plan" value="enterprise"/>
