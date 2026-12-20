@@ -1,5 +1,9 @@
 package views
 
+import (
+	"loombloom/pkg/store"
+)
+
 type SetupPageData struct {
 	Error         string
 	GoogleEnabled bool
@@ -243,43 +247,34 @@ templ SetupPage(data SetupPageData) {
 					<img src="/images/loombloom-logo-primary.png" alt="LoomBloom" class="brand-logo"/>
 				</div>
 				<div class="header-text">
-<<<<<<< HEAD
-					<h2>Mill Setup</h2>
-					<p>Enter your mill details to start logging shifts</p>
-				</div>
+		if data.GooglePending {
+			<h2>Complete Enterprise Setup</h2>
+			<p>Finish registering your enterprise to continue</p>
+		} else {
+			<h2>Enterprise Setup</h2>
+			<p>Register your enterprise details to begin</p>
+		}
+		</div>
+		
+		if data.Error != "" {
+			<div class="alert">{ data.Error }</div>
+		}
 
-				if errStr != "" {
-					<div class="alert">{ errStr }</div>
-=======
-					if data.GooglePending {
-						<h2>Complete Enterprise Setup</h2>
-						<p>Finish registering your enterprise to continue</p>
-					} else {
-						<h2>Enterprise Setup</h2>
-						<p>Register your enterprise details to begin</p>
-					}
+		if data.GooglePending {
+			<div class="google-badge">
+				<div class="google-badge-left">
+					@googleIcon()
+					<span class="google-badge-email">{ data.OwnerEmail }</span>
 				</div>
-				
-				if data.Error != "" {
-					<div class="alert">{ data.Error }</div>
-				}
-
-				if data.GooglePending {
-					<div class="google-badge">
-						<div class="google-badge-left">
-							@googleIcon()
-							<span class="google-badge-email">{ data.OwnerEmail }</span>
-						</div>
-						<a href="/setup?clear_google=1">Change</a>
-					</div>
-				} else if data.GoogleEnabled {
-					<a href="/auth/google/login" class="btn-google">
-						@googleIcon()
-						Continue with Google
-					</a>
-					<div class="oauth-divider">or register with email</div>
->>>>>>> main
-				}
+				<a href="/setup?clear_google=1">Change</a>
+			</div>
+		} else if data.GoogleEnabled {
+			<a href="/auth/google/login" class="btn-google">
+				@googleIcon()
+				Continue with Google
+			</a>
+			<div class="oauth-divider">or register with email</div>
+		}
 
 				<form method="POST" action="/setup">
 					<div class="form-group">
@@ -291,51 +286,34 @@ templ SetupPage(data SetupPageData) {
 						<input type="text" id="gst_number" name="gst_number" class="form-control" placeholder="e.g. 22AAAAA0000A1Z5" required/>
 					</div>
 					<div class="form-group">
-<<<<<<< HEAD
-						<label for="owner_name">Owner / Supervisor Name</label>
-						<input type="text" id="owner_name" name="owner_name" class="form-control" placeholder="e.g. Ramesh Patel" required/>
-					</div>
-					<div class="form-group">
-						<label for="owner_email">Owner Email</label>
-						<input type="email" id="owner_email" name="owner_email" class="form-control" placeholder="e.g. ramesh@acmetextiles.com" required/>
-=======
-						<label for="owner_name">Owner Name</label>
-						<input type="text" id="owner_name" name="owner_name" class="form-control" placeholder="e.g. John Doe" value={ data.OwnerName } required/>
-					</div>
-					<div class="form-group">
-						<label for="owner_email">Owner Email</label>
-						if data.GooglePending {
-							<input type="email" id="owner_email" name="owner_email" class="form-control" value={ data.OwnerEmail } readonly required/>
-						} else {
-							<input type="email" id="owner_email" name="owner_email" class="form-control" placeholder="e.g. john@example.com" required/>
-						}
->>>>>>> main
+		<label for="owner_name">Owner Name</label>
+		<input type="text" id="owner_name" name="owner_name" class="form-control" placeholder="e.g. John Doe" value={ data.OwnerName } required/>
+	</div>
+	<div class="form-group">
+		<label for="owner_email">Owner Email</label>
+		if data.GooglePending {
+			<input type="email" id="owner_email" name="owner_email" class="form-control" value={ data.OwnerEmail } readonly required/>
+		} else {
+			<input type="email" id="owner_email" name="owner_email" class="form-control" placeholder="e.g. john@example.com" required/>
+		}
 					</div>
 					<div class="form-group">
 						<label for="phone">Phone Number</label>
 						<input type="tel" id="phone" name="phone" class="form-control" placeholder="e.g. 9876543210" required/>
 					</div>
-<<<<<<< HEAD
-					<div class="form-group">
-						<label for="password">Password</label>
-						<input type="password" id="password" name="password" class="form-control" placeholder="Create a password" required/>
-					</div>
-					<button type="submit" class="btn">Create Mill Account</button>
-=======
-					if !data.GooglePending {
-						<div class="form-group">
-							<label for="password">Password</label>
-							<input type="password" id="password" name="password" class="form-control" placeholder="Create a password" required/>
-						</div>
-					}
-					<button type="submit" class="btn">
-						if data.GooglePending {
-							Complete Setup
-						} else {
-							Register
-						}
-					</button>
->>>>>>> main
+		if !data.GooglePending {
+			<div class="form-group">
+				<label for="password">Password</label>
+				<input type="password" id="password" name="password" class="form-control" placeholder="Create a password" required/>
+			</div>
+		}
+		<button type="submit" class="btn">
+			if data.GooglePending {
+				Complete Setup
+			} else {
+				Register
+			}
+		</button>
 				</form>
 				<div class="auth-link">
 					Already registered? <a href="/login">Sign in</a>
@@ -610,7 +588,6 @@ templ LoginPage(errStr string, googleEnabled bool) {
 	</html>
 }
 
-<<<<<<< HEAD
 templ PlansPage(org store.Organization, errStr string) {
 	<!doctype html>
 	<html lang="en">
@@ -894,6 +871,3 @@ templ PlansPage(org store.Organization, errStr string) {
 		</body>
 	</html>
 }
-=======
-
->>>>>>> main

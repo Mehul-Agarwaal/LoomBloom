@@ -54,20 +54,20 @@ func ProductionPage(org store.Organization, entries []store.ProductionEntry, mac
 				}()
 			}
 			ctx = templ.InitializeContext(ctx)
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 1, "<div class=\"page-header\"><div class=\"page-title\"><h2>Production Log (")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 1, "<div class=\"page-header\"><div class=\"page-title\"><h2>Shift Production (")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
 			var templ_7745c5c3_Var3 string
 			templ_7745c5c3_Var3, templ_7745c5c3_Err = templ.JoinStringErrs(org.Name)
 			if templ_7745c5c3_Err != nil {
-				return templ.Error{Err: templ_7745c5c3_Err, FileName: `pkg/views/production.templ`, Line: 22, Col: 34}
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `pkg/views/production.templ`, Line: 22, Col: 36}
 			}
 			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var3))
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 2, ")</h2><p>Track daily machine output shifts, metrics, and weaver operations.</p></div><a href=\"/production/new\" class=\"btn btn-primary\">Log Production</a></div>")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 2, ")</h2><p>Daily loom tallies, meters woven, and shift assignments.</p></div><a href=\"/production/new\" class=\"btn btn-primary\">+ Log Shift Output</a></div>")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -90,14 +90,14 @@ func ProductionPage(org store.Organization, entries []store.ProductionEntry, mac
 					return templ_7745c5c3_Err
 				}
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 5, " <div class=\"section\"><header><h3>Recorded Daily Output</h3><span class=\"subtle\">")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 5, " <div class=\"section\"><header><h3>Shift Tallies</h3><span class=\"subtle mono\">")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
 			var templ_7745c5c3_Var5 string
 			templ_7745c5c3_Var5, templ_7745c5c3_Err = templ.JoinStringErrs(fmt.Sprintf("%d logs", len(entries)))
 			if templ_7745c5c3_Err != nil {
-				return templ.Error{Err: templ_7745c5c3_Err, FileName: `pkg/views/production.templ`, Line: 37, Col: 63}
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `pkg/views/production.templ`, Line: 37, Col: 68}
 			}
 			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var5))
 			if templ_7745c5c3_Err != nil {
@@ -108,30 +108,30 @@ func ProductionPage(org store.Organization, entries []store.ProductionEntry, mac
 				return templ_7745c5c3_Err
 			}
 			if len(entries) == 0 {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 7, "<p class=\"empty\">No production entries logged yet. Click \"Log Production\" to add one.</p>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 7, "<p class=\"empty\">No shift logs yet. Tap + Log Shift Output to record today's tally.</p>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 			} else {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 8, "<table><thead><tr><th>Date</th><th>Loom / Machine</th><th>Weaver / Worker</th><th>Shift</th><th>Quantity</th></tr></thead> <tbody>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 8, "<table><thead><tr><th>Date</th><th>Loom ID</th><th>Weaver</th><th>Shift</th><th>Output</th></tr></thead> <tbody>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 				for _, e := range entries {
-					templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 9, "<tr><td>")
+					templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 9, "<tr><td class=\"mono\">")
 					if templ_7745c5c3_Err != nil {
 						return templ_7745c5c3_Err
 					}
 					var templ_7745c5c3_Var6 string
 					templ_7745c5c3_Var6, templ_7745c5c3_Err = templ.JoinStringErrs(e.EntryDate.Format("02 Jan 2006"))
 					if templ_7745c5c3_Err != nil {
-						return templ.Error{Err: templ_7745c5c3_Err, FileName: `pkg/views/production.templ`, Line: 55, Col: 47}
+						return templ.Error{Err: templ_7745c5c3_Err, FileName: `pkg/views/production.templ`, Line: 55, Col: 60}
 					}
 					_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var6))
 					if templ_7745c5c3_Err != nil {
 						return templ_7745c5c3_Err
 					}
-					templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 10, "</td><td style=\"font-weight: 600;\">")
+					templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 10, "</td><td class=\"mono\" style=\"font-weight: 600;\">")
 					if templ_7745c5c3_Err != nil {
 						return templ_7745c5c3_Err
 					}
@@ -184,14 +184,14 @@ func ProductionPage(org store.Organization, entries []store.ProductionEntry, mac
 					if templ_7745c5c3_Err != nil {
 						return templ_7745c5c3_Err
 					}
-					templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 15, "</td><td style=\"font-weight: 600; color: var(--accent);\">")
+					templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 15, "</td><td class=\"mono\" style=\"font-weight: 600; color: var(--brand-electric-hover);\">")
 					if templ_7745c5c3_Err != nil {
 						return templ_7745c5c3_Err
 					}
 					var templ_7745c5c3_Var10 string
 					templ_7745c5c3_Var10, templ_7745c5c3_Err = templ.JoinStringErrs(fmt.Sprintf("%.2f %s", e.Quantity, e.Unit))
 					if templ_7745c5c3_Err != nil {
-						return templ.Error{Err: templ_7745c5c3_Err, FileName: `pkg/views/production.templ`, Line: 71, Col: 104}
+						return templ.Error{Err: templ_7745c5c3_Err, FileName: `pkg/views/production.templ`, Line: 71, Col: 131}
 					}
 					_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var10))
 					if templ_7745c5c3_Err != nil {
@@ -254,7 +254,7 @@ func ProductionFormPage(org store.Organization, machines []store.Machine, worker
 				}()
 			}
 			ctx = templ.InitializeContext(ctx)
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 19, "<div class=\"page-header\"><div class=\"page-title\"><h2>Log Shift Output</h2><p>Record production data for a specific shift and machine.</p></div><a href=\"/production\" class=\"btn\" style=\"border: 1px solid var(--line); color: var(--ink);\">Back to Logs</a></div>")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 19, "<div class=\"page-header\"><div class=\"page-title\"><h2>Log Shift Output</h2><p>Record meters woven or picks for a loom and shift.</p></div><a href=\"/production\" class=\"btn btn-secondary\">Back to Logs</a></div>")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -277,7 +277,7 @@ func ProductionFormPage(org store.Organization, machines []store.Machine, worker
 					return templ_7745c5c3_Err
 				}
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 22, " <div style=\"max-width: 600px; margin: 0 auto;\"><div class=\"form-card\" style=\"position: static;\"><h3>Log Output</h3><form action=\"/production/new\" method=\"POST\"><div class=\"form-group\"><label for=\"machine_id\">Loom / Machine *</label> <select id=\"machine_id\" name=\"machine_id\" class=\"form-control\" required><option value=\"\" disabled selected>Select a Loom</option> ")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 22, " <div style=\"max-width: 600px; margin: 0 auto;\"><div class=\"form-card\" style=\"position: static;\"><h3>Shift Entry</h3><form action=\"/production/new\" method=\"POST\"><div class=\"form-group\"><label for=\"machine_id\">Loom ID *</label> <select id=\"machine_id\" name=\"machine_id\" class=\"form-control\" required><option value=\"\" disabled selected>Select a Loom</option> ")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -339,7 +339,7 @@ func ProductionFormPage(org store.Organization, machines []store.Machine, worker
 					return templ_7745c5c3_Err
 				}
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 28, "</select></div><div class=\"form-group\"><label for=\"worker_id\">Weaver / Worker</label> <select id=\"worker_id\" name=\"worker_id\" class=\"form-control\"><option value=\"\">None / Unassigned</option> ")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 28, "</select></div><div class=\"form-group\"><label for=\"worker_id\">Weaver</label> <select id=\"worker_id\" name=\"worker_id\" class=\"form-control\"><option value=\"\">Unassigned</option> ")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -375,13 +375,13 @@ func ProductionFormPage(org store.Organization, machines []store.Machine, worker
 					return templ_7745c5c3_Err
 				}
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 32, "</select></div><div class=\"form-group\"><label for=\"entry_date\">Production Date *</label> <input type=\"date\" id=\"entry_date\" name=\"entry_date\" class=\"form-control\" required></div><div class=\"form-group\"><label for=\"shift\">Shift</label> <select id=\"shift\" name=\"shift\" class=\"form-control\"><option value=\"morning\" selected>Morning</option> <option value=\"evening\">Evening</option> <option value=\"night\">Night</option></select></div><div class=\"form-row\"><div class=\"form-group\"><label for=\"quantity\">Quantity *</label> <input type=\"number\" step=\"0.01\" id=\"quantity\" name=\"quantity\" class=\"form-control\" placeholder=\"0.00\" required></div><div class=\"form-group\"><label for=\"unit\">Unit</label> <input type=\"text\" id=\"unit\" name=\"unit\" class=\"form-control\" value=\"meters\"></div></div><button type=\"submit\" class=\"btn btn-primary btn-block\" style=\"margin-top: 16px;\">Log Production</button></form></div></div><script>\r\n\t\t\t// Pre-fill today's date in local time zone\r\n\t\t\tdocument.addEventListener(\"DOMContentLoaded\", function() {\r\n\t\t\t\tconst dateInput = document.getElementById(\"entry_date\");\r\n\t\t\t\tif (dateInput && !dateInput.value) {\r\n\t\t\t\t\tconst today = new Date().toISOString().split('T')[0];\r\n\t\t\t\t\tdateInput.value = today;\r\n\t\t\t\t}\r\n\t\t\t});\r\n\t\t</script>")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 32, "</select></div><div class=\"form-group\"><label for=\"entry_date\">Shift Date *</label> <input type=\"date\" id=\"entry_date\" name=\"entry_date\" class=\"form-control mono\" required></div><div class=\"form-group\"><label for=\"shift\">Shift</label> <select id=\"shift\" name=\"shift\" class=\"form-control\"><option value=\"morning\" selected>Shift A (Morning)</option> <option value=\"evening\">Shift B (Evening)</option> <option value=\"night\">Shift C (Night)</option></select></div><div class=\"form-row\"><div class=\"form-group\"><label for=\"quantity\">Quantity *</label> <input type=\"number\" step=\"0.01\" id=\"quantity\" name=\"quantity\" class=\"form-control mono\" placeholder=\"0.00\" required></div><div class=\"form-group\"><label for=\"unit\">Unit</label> <input type=\"text\" id=\"unit\" name=\"unit\" class=\"form-control\" value=\"meters\"></div></div><button type=\"submit\" class=\"btn btn-primary btn-block\" style=\"margin-top: 16px;\">Save Shift Log</button></form></div></div><script>\n\t\t\tdocument.addEventListener(\"DOMContentLoaded\", function() {\n\t\t\t\tconst dateInput = document.getElementById(\"entry_date\");\n\t\t\t\tif (dateInput && !dateInput.value) {\n\t\t\t\t\tconst today = new Date().toISOString().split('T')[0];\n\t\t\t\t\tdateInput.value = today;\n\t\t\t\t}\n\t\t\t});\n\t\t</script>")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
 			return nil
 		})
-		templ_7745c5c3_Err = PageLayout("Log Production", org, "production").Render(templ.WithChildren(ctx, templ_7745c5c3_Var12), templ_7745c5c3_Buffer)
+		templ_7745c5c3_Err = PageLayout("Log Shift Output", org, "production").Render(templ.WithChildren(ctx, templ_7745c5c3_Var12), templ_7745c5c3_Buffer)
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}

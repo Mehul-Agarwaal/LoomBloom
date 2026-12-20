@@ -45,7 +45,7 @@ func SettingsPage(org store.Organization, errStr string) templ.Component {
 				}()
 			}
 			ctx = templ.InitializeContext(ctx)
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 1, "<div class=\"page-header\"><div class=\"page-title\"><h2>Factory Settings</h2><p>Manage your organization details.</p></div></div>")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 1, "<div class=\"page-header\"><div class=\"page-title\"><h2>Mill Settings</h2><p>Manage mill profile and active plan.</p></div></div>")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -68,7 +68,7 @@ func SettingsPage(org store.Organization, errStr string) templ.Component {
 					return templ_7745c5c3_Err
 				}
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 4, " <div class=\"two-col\"><div class=\"form-card\" style=\"position: static;\"><h3>Organization Profile</h3><form action=\"/settings\" method=\"POST\"><div class=\"form-group\"><label for=\"name\">Organization Name</label> <input type=\"text\" id=\"name\" name=\"name\" class=\"form-control\" value=\"")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 4, " <div class=\"two-col\"><div class=\"form-card\" style=\"position: static;\"><h3>Mill Profile</h3><form action=\"/settings\" method=\"POST\"><div class=\"form-group\"><label for=\"name\">Mill / Organization Name</label> <input type=\"text\" id=\"name\" name=\"name\" class=\"form-control\" value=\"")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -81,7 +81,43 @@ func SettingsPage(org store.Organization, errStr string) templ.Component {
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 5, "\" required></div><div class=\"form-group\"><label for=\"contact\">Primary Contact</label> <input type=\"text\" id=\"contact\" name=\"contact\" class=\"form-control\" placeholder=\"Contact number\"></div><button type=\"submit\" class=\"btn btn-primary\" style=\"margin-top: 16px;\">Save Changes</button></form></div><div class=\"section\"><header><h3>Account Status</h3></header><div style=\"padding: 24px;\"><p class=\"subtle\" style=\"margin-bottom: 8px;\">Organization Access</p><span class=\"status\">Active</span></div></div></div>")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 5, "\" required></div><div class=\"form-group\"><label for=\"contact\">Desk Phone</label> <input type=\"text\" id=\"contact\" name=\"contact\" class=\"form-control mono\" value=\"")
+			if templ_7745c5c3_Err != nil {
+				return templ_7745c5c3_Err
+			}
+			var templ_7745c5c3_Var5 string
+			templ_7745c5c3_Var5, templ_7745c5c3_Err = templ.ResolveAttributeValue(org.Phone)
+			if templ_7745c5c3_Err != nil {
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `pkg/views/settings.templ`, Line: 32, Col: 96}
+			}
+			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var5)
+			if templ_7745c5c3_Err != nil {
+				return templ_7745c5c3_Err
+			}
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 6, "\" placeholder=\"Contact number\"></div><button type=\"submit\" class=\"btn btn-primary\" style=\"margin-top: 16px;\">Save Changes</button></form></div><div class=\"section\"><header><h3>Plan & Status</h3></header><div style=\"padding: 24px;\"><p class=\"subtle\">Current Plan</p><div style=\"display: flex; align-items: center; justify-content: space-between; margin-top: 8px;\"><div style=\"font-size: 24px; font-weight: 700; text-transform: capitalize; color: var(--brand-navy);\">")
+			if templ_7745c5c3_Err != nil {
+				return templ_7745c5c3_Err
+			}
+			var templ_7745c5c3_Var6 string
+			templ_7745c5c3_Var6, templ_7745c5c3_Err = templ.JoinStringErrs(org.SubscriptionPlan)
+			if templ_7745c5c3_Err != nil {
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `pkg/views/settings.templ`, Line: 46, Col: 29}
+			}
+			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var6))
+			if templ_7745c5c3_Err != nil {
+				return templ_7745c5c3_Err
+			}
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 7, "</div>")
+			if templ_7745c5c3_Err != nil {
+				return templ_7745c5c3_Err
+			}
+			if org.SubscriptionPlan != "premium" && org.SubscriptionPlan != "enterprise" {
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 8, "<a href=\"/plans\" class=\"btn btn-primary\">Upgrade</a>")
+				if templ_7745c5c3_Err != nil {
+					return templ_7745c5c3_Err
+				}
+			}
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 9, "</div><hr style=\"border: 0; border-bottom: 1px solid var(--border-subtle); margin: 24px 0;\"><p class=\"subtle\" style=\"margin-bottom: 8px;\">Account Status</p><span class=\"status\">Active</span></div></div></div>")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
