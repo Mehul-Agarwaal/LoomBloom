@@ -4,6 +4,7 @@ import "time"
 
 type Organization struct {
 	ID               string    `json:"id"`
+	GoogleID         string    `json:"google_id,omitempty"`
 	Name             string    `json:"name"`
 	GSTNumber        string    `json:"gst_number"`
 	OwnerName        string    `json:"owner_name"`

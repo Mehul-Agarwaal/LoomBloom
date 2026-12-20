@@ -45,7 +45,7 @@ func SettingsPage(org store.Organization, errStr string) templ.Component {
 				}()
 			}
 			ctx = templ.InitializeContext(ctx)
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 1, "<div class=\"page-header\"><div class=\"page-title\"><h2>Factory Settings</h2><p>Manage your organization details, plan, and billing.</p></div></div>")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 1, "<div class=\"page-header\"><div class=\"page-title\"><h2>Factory Settings</h2><p>Manage your organization details.</p></div></div>")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -81,30 +81,7 @@ func SettingsPage(org store.Organization, errStr string) templ.Component {
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 5, "\" required></div><div class=\"form-group\"><label for=\"contact\">Primary Contact</label> <input type=\"text\" id=\"contact\" name=\"contact\" class=\"form-control\" placeholder=\"Contact number\"></div><button type=\"submit\" class=\"btn btn-primary\" style=\"margin-top: 16px;\">Save Changes</button></form></div><div class=\"section\"><header><h3>Subscription & Billing</h3></header><div style=\"padding: 24px;\"><p class=\"subtle\">Current Plan</p><div style=\"display: flex; align-items: center; justify-content: space-between; margin-top: 8px;\"><div style=\"font-size: 24px; font-weight: 700; text-transform: capitalize; color: var(--neon-purple);\">")
-			if templ_7745c5c3_Err != nil {
-				return templ_7745c5c3_Err
-			}
-			var templ_7745c5c3_Var5 string
-			templ_7745c5c3_Var5, templ_7745c5c3_Err = templ.JoinStringErrs(org.SubscriptionPlan)
-			if templ_7745c5c3_Err != nil {
-				return templ.Error{Err: templ_7745c5c3_Err, FileName: `pkg/views/settings.templ`, Line: 46, Col: 29}
-			}
-			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var5))
-			if templ_7745c5c3_Err != nil {
-				return templ_7745c5c3_Err
-			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 6, "</div>")
-			if templ_7745c5c3_Err != nil {
-				return templ_7745c5c3_Err
-			}
-			if org.SubscriptionPlan != "premium" {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 7, "<a href=\"/plans\" class=\"btn btn-primary\">Upgrade</a>")
-				if templ_7745c5c3_Err != nil {
-					return templ_7745c5c3_Err
-				}
-			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 8, "</div><hr style=\"border: 0; border-bottom: 1px solid var(--line); margin: 24px 0;\"><p class=\"subtle\" style=\"margin-bottom: 8px;\">Billing Status</p><span class=\"status\">Active</span></div></div></div>")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 5, "\" required></div><div class=\"form-group\"><label for=\"contact\">Primary Contact</label> <input type=\"text\" id=\"contact\" name=\"contact\" class=\"form-control\" placeholder=\"Contact number\"></div><button type=\"submit\" class=\"btn btn-primary\" style=\"margin-top: 16px;\">Save Changes</button></form></div><div class=\"section\"><header><h3>Account Status</h3></header><div style=\"padding: 24px;\"><p class=\"subtle\" style=\"margin-bottom: 8px;\">Organization Access</p><span class=\"status\">Active</span></div></div></div>")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}

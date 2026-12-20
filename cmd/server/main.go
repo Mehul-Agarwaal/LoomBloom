@@ -48,7 +48,11 @@ func main() {
 		os.Exit(1)
 	}
 
-	api := httpapi.New(store.New(db), logger)
+	api := httpapi.New(
+		store.New(db),
+		logger,
+		httpapi.WithGoogleOAuth(cfg.GoogleClientID, cfg.GoogleClientSecret, cfg.GoogleRedirectURL),
+	)
 	server := &http.Server{
 		Addr:         cfg.HTTPAddr,
 		Handler:      api.Routes(),

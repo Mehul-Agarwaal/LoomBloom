@@ -8,11 +8,15 @@ package views
 import "github.com/a-h/templ"
 import templruntime "github.com/a-h/templ/runtime"
 
-import (
-	"loombloom/pkg/store"
-)
+type SetupPageData struct {
+	Error         string
+	GoogleEnabled bool
+	GooglePending bool
+	OwnerName     string
+	OwnerEmail    string
+}
 
-func SetupPage(errStr string) templ.Component {
+func googleIcon() templ.Component {
 	return templruntime.GeneratedTemplate(func(templ_7745c5c3_Input templruntime.GeneratedComponentInput) (templ_7745c5c3_Err error) {
 		templ_7745c5c3_W, ctx := templ_7745c5c3_Input.Writer, templ_7745c5c3_Input.Context
 		if templ_7745c5c3_CtxErr := ctx.Err(); templ_7745c5c3_CtxErr != nil {
@@ -33,30 +37,7 @@ func SetupPage(errStr string) templ.Component {
 			templ_7745c5c3_Var1 = templ.NopComponent
 		}
 		ctx = templ.ClearChildren(ctx)
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 1, "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Register Your Enterprise - LoomBloom</title><style>\r\n\t\t\t\t@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');\r\n\r\n\t\t\t\t:root {\r\n\t\t\t\t\tcolor-scheme: dark;\r\n\t\t\t\t\t--ink: #f8fafc;\r\n\t\t\t\t\t--muted: #94a3b8;\r\n\t\t\t\t\t--line: rgba(99, 102, 241, 0.12);\r\n\t\t\t\t\t--paper: #05070f;\r\n\t\t\t\t\t--panel: rgba(13, 17, 35, 0.65);\r\n\t\t\t\t\t--accent: #00e5ff;\r\n\t\t\t\t\t--accent-2: #c084fc;\r\n\t\t\t\t\t--neon-blue: #00e5ff;\r\n\t\t\t\t\t--neon-purple: #c084fc;\r\n\t\t\t\t\t--deep-purple: #7c3aed;\r\n\t\t\t\t\t--danger: #ff1744;\r\n\t\t\t\t}\r\n\t\t\t\t* { box-sizing: border-box; }\r\n\t\t\t\tbody {\r\n\t\t\t\t\tmargin: 0;\r\n\t\t\t\t\tfont-family: 'Plus Jakarta Sans', Inter, sans-serif;\r\n\t\t\t\t\tcolor: var(--ink);\r\n\t\t\t\t\tbackground: radial-gradient(circle at 50% 0%, #150d30 0%, #05070f 75%);\r\n\t\t\t\t\tbackground-attachment: fixed;\r\n\t\t\t\t\tmin-height: 100vh;\r\n\t\t\t\t\tdisplay: grid;\r\n\t\t\t\t\tplace-items: center;\r\n\t\t\t\t\tpadding: 24px;\r\n\t\t\t\t}\r\n\t\t\t\t.container {\r\n\t\t\t\t\twidth: 100%;\r\n\t\t\t\t\tmax-width: 480px;\r\n\t\t\t\t\tbackground: var(--panel);\r\n\t\t\t\t\tborder: 1px solid var(--line);\r\n\t\t\t\t\tborder-radius: 16px;\r\n\t\t\t\t\tpadding: 36px;\r\n\t\t\t\t\tbackdrop-filter: blur(16px);\r\n\t\t\t\t\tbox-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.5), 0 0 25px rgba(0, 229, 255, 0.05);\r\n\t\t\t\t}\r\n\t\t\t\t.brand {\r\n\t\t\t\t\tdisplay: flex;\r\n\t\t\t\t\talign-items: center;\r\n\t\t\t\t\tjustify-content: center;\r\n\t\t\t\t\tgap: 12px;\r\n\t\t\t\t\tmargin-bottom: 32px;\r\n\t\t\t\t}\r\n\t\t\t\t.mark {\r\n\t\t\t\t\tdisplay: grid;\r\n\t\t\t\t\tplace-items: center;\r\n\t\t\t\t\twidth: 44px;\r\n\t\t\t\t\theight: 44px;\r\n\t\t\t\t\tborder-radius: 12px;\r\n\t\t\t\t\tbackground: linear-gradient(135deg, var(--neon-blue), var(--deep-purple));\r\n\t\t\t\t\tcolor: #05070f;\r\n\t\t\t\t\tfont-weight: 800;\r\n\t\t\t\t\tfont-size: 18px;\r\n\t\t\t\t\tbox-shadow: 0 0 20px rgba(0, 229, 255, 0.35);\r\n\t\t\t\t\tfont-family: 'Outfit', sans-serif;\r\n\t\t\t\t}\r\n\t\t\t\t.brand h1 {\r\n\t\t\t\t\tfont-family: 'Outfit', sans-serif;\r\n\t\t\t\t\tfont-size: 24px;\r\n\t\t\t\t\tfont-weight: 700;\r\n\t\t\t\t\tmargin: 0;\r\n\t\t\t\t\tletter-spacing: -0.5px;\r\n\t\t\t\t}\r\n\t\t\t\t.header-text {\r\n\t\t\t\t\ttext-align: center;\r\n\t\t\t\t\tmargin-bottom: 28px;\r\n\t\t\t\t}\r\n\t\t\t\t.header-text h2 {\r\n\t\t\t\t\tfont-family: 'Outfit', sans-serif;\r\n\t\t\t\t\tfont-size: 20px;\r\n\t\t\t\t\tfont-weight: 600;\r\n\t\t\t\t\tmargin: 0 0 8px 0;\r\n\t\t\t\t\tcolor: var(--neon-purple);\r\n\t\t\t\t}\r\n\t\t\t\t.header-text p {\r\n\t\t\t\t\tfont-size: 14px;\r\n\t\t\t\t\tcolor: var(--muted);\r\n\t\t\t\t\tmargin: 0;\r\n\t\t\t\t}\r\n\t\t\t\t.form-group {\r\n\t\t\t\t\tmargin-bottom: 20px;\r\n\t\t\t\t}\r\n\t\t\t\t.form-group label {\r\n\t\t\t\t\tdisplay: block;\r\n\t\t\t\t\tfont-size: 13px;\r\n\t\t\t\t\tfont-weight: 600;\r\n\t\t\t\t\tmargin-bottom: 6px;\r\n\t\t\t\t\tcolor: var(--muted);\r\n\t\t\t\t}\r\n\t\t\t\t.form-control {\r\n\t\t\t\t\twidth: 100%;\r\n\t\t\t\t\theight: 42px;\r\n\t\t\t\t\tpadding: 10px 14px;\r\n\t\t\t\t\tborder: 1px solid rgba(255, 255, 255, 0.08);\r\n\t\t\t\t\tborder-radius: 8px;\r\n\t\t\t\t\tbackground: rgba(5, 7, 15, 0.7);\r\n\t\t\t\t\tcolor: var(--ink);\r\n\t\t\t\t\tfont-family: inherit;\r\n\t\t\t\t\tfont-size: 14px;\r\n\t\t\t\t\ttransition: all 0.2s ease;\r\n\t\t\t\t}\r\n\t\t\t\t.form-control:focus {\r\n\t\t\t\t\toutline: none;\r\n\t\t\t\t\tborder-color: var(--neon-blue);\r\n\t\t\t\t\tbox-shadow: 0 0 10px rgba(0, 229, 255, 0.15);\r\n\t\t\t\t\tbackground: rgba(5, 7, 15, 0.9);\r\n\t\t\t\t}\r\n\t\t\t\t.btn {\r\n\t\t\t\t\tdisplay: inline-flex;\r\n\t\t\t\t\talign-items: center;\r\n\t\t\t\t\tjustify-content: center;\r\n\t\t\t\t\twidth: 100%;\r\n\t\t\t\t\theight: 44px;\r\n\t\t\t\t\tborder-radius: 8px;\r\n\t\t\t\t\tfont-size: 15px;\r\n\t\t\t\t\tfont-weight: 600;\r\n\t\t\t\t\tborder: 1px solid transparent;\r\n\t\t\t\t\tcursor: pointer;\r\n\t\t\t\t\ttransition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);\r\n\t\t\t\t\tfont-family: inherit;\r\n\t\t\t\t\tmargin-top: 10px;\r\n\t\t\t\t\tbackground: linear-gradient(135deg, var(--neon-blue), var(--deep-purple));\r\n\t\t\t\t\tcolor: #05070f;\r\n\t\t\t\t\tbox-shadow: 0 4px 15px rgba(0, 229, 255, 0.2);\r\n\t\t\t\t}\r\n\t\t\t\t.btn:hover {\r\n\t\t\t\t\ttransform: translateY(-1px);\r\n\t\t\t\t\tbox-shadow: 0 6px 20px rgba(0, 229, 255, 0.35), 0 0 10px rgba(192, 132, 252, 0.25);\r\n\t\t\t\t}\r\n\t\t\t\t.alert {\r\n\t\t\t\t\tpadding: 12px 16px;\r\n\t\t\t\t\tborder-radius: 8px;\r\n\t\t\t\t\tmargin-bottom: 20px;\r\n\t\t\t\t\tfont-size: 14px;\r\n\t\t\t\t\tbackground: rgba(255, 23, 68, 0.12);\r\n\t\t\t\t\tborder: 1px solid rgba(255, 23, 68, 0.2);\r\n\t\t\t\t\tcolor: var(--danger);\r\n\t\t\t\t}\r\n\t\t\t\t.auth-link {\r\n\t\t\t\t\ttext-align: center;\r\n\t\t\t\t\tmargin-top: 20px;\r\n\t\t\t\t\tfont-size: 13px;\r\n\t\t\t\t\tcolor: var(--muted);\r\n\t\t\t\t}\r\n\t\t\t\t.auth-link a {\r\n\t\t\t\t\tcolor: var(--neon-purple);\r\n\t\t\t\t\ttext-decoration: none;\r\n\t\t\t\t\tfont-weight: 600;\r\n\t\t\t\t}\r\n\t\t\t\t.auth-link a:hover {\r\n\t\t\t\t\ttext-decoration: underline;\r\n\t\t\t\t}\r\n\t\t\t</style></head><body><div class=\"container\"><div class=\"brand\"><div class=\"mark\">LB</div><h1>LoomBloom</h1></div><div class=\"header-text\"><h2>Enterprise Setup</h2><p>Register your enterprise details to begin</p></div>")
-		if templ_7745c5c3_Err != nil {
-			return templ_7745c5c3_Err
-		}
-		if errStr != "" {
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 2, "<div class=\"alert\">")
-			if templ_7745c5c3_Err != nil {
-				return templ_7745c5c3_Err
-			}
-			var templ_7745c5c3_Var2 string
-			templ_7745c5c3_Var2, templ_7745c5c3_Err = templ.JoinStringErrs(errStr)
-			if templ_7745c5c3_Err != nil {
-				return templ.Error{Err: templ_7745c5c3_Err, FileName: `pkg/views/onboarding.templ`, Line: 183, Col: 32}
-			}
-			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var2))
-			if templ_7745c5c3_Err != nil {
-				return templ_7745c5c3_Err
-			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 3, "</div>")
-			if templ_7745c5c3_Err != nil {
-				return templ_7745c5c3_Err
-			}
-		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 4, "<form method=\"POST\" action=\"/setup\"><div class=\"form-group\"><label for=\"name\">Enterprise Name</label> <input type=\"text\" id=\"name\" name=\"name\" class=\"form-control\" placeholder=\"e.g. Acme Textiles\" required></div><div class=\"form-group\"><label for=\"gst_number\">GST Number</label> <input type=\"text\" id=\"gst_number\" name=\"gst_number\" class=\"form-control\" placeholder=\"e.g. 22AAAAA0000A1Z5\" required></div><div class=\"form-group\"><label for=\"owner_name\">Owner Name</label> <input type=\"text\" id=\"owner_name\" name=\"owner_name\" class=\"form-control\" placeholder=\"e.g. John Doe\" required></div><div class=\"form-group\"><label for=\"owner_email\">Owner Email</label> <input type=\"email\" id=\"owner_email\" name=\"owner_email\" class=\"form-control\" placeholder=\"e.g. john@example.com\" required></div><div class=\"form-group\"><label for=\"phone\">Owner Phone Number</label> <input type=\"tel\" id=\"phone\" name=\"phone\" class=\"form-control\" placeholder=\"e.g. 9876543210\" required></div><div class=\"form-group\"><label for=\"password\">Password</label> <input type=\"password\" id=\"password\" name=\"password\" class=\"form-control\" placeholder=\"Create a password\" required></div><button type=\"submit\" class=\"btn\">Register</button></form><div class=\"auth-link\">Already have an account? <a href=\"/login\">Login</a></div></div></body></html>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 1, "<svg width=\"18\" height=\"18\" viewBox=\"0 0 18 18\" aria-hidden=\"true\" style=\"flex-shrink:0;\"><path fill=\"#EA4335\" d=\"M9 3.48c1.69 0 2.83.73 3.48 1.34l2.54-2.48C13.46.89 11.43 0 9 0 5.48 0 2.44 2.02.96 4.96l2.91 2.26C4.6 5.05 6.62 3.48 9 3.48z\"></path> <path fill=\"#4285F4\" d=\"M17.64 9.2c0-.74-.06-1.28-.19-1.84H9v3.34h4.96c-.1.83-.64 2.08-1.84 2.92l2.84 2.2c1.7-1.57 2.68-3.88 2.68-6.62z\"></path> <path fill=\"#FBBC05\" d=\"M3.88 10.78A5.54 5.54 0 0 1 3.58 9c0-.62.11-1.22.29-1.78L.96 4.96A9.008 9.008 0 0 0 0 9c0 1.45.35 2.82.96 4.04l2.92-2.26z\"></path> <path fill=\"#34A853\" d=\"M9 18c2.43 0 4.47-.8 5.96-2.18l-2.84-2.2c-.76.53-1.78.9-3.12.9-2.38 0-4.4-1.57-5.12-3.74L.97 13.04C2.45 15.98 5.48 18 9 18z\"></path></svg>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -64,7 +45,7 @@ func SetupPage(errStr string) templ.Component {
 	})
 }
 
-func LoginPage(errStr string) templ.Component {
+func SetupPage(data SetupPageData) templ.Component {
 	return templruntime.GeneratedTemplate(func(templ_7745c5c3_Input templruntime.GeneratedComponentInput) (templ_7745c5c3_Err error) {
 		templ_7745c5c3_W, ctx := templ_7745c5c3_Input.Writer, templ_7745c5c3_Input.Context
 		if templ_7745c5c3_CtxErr := ctx.Err(); templ_7745c5c3_CtxErr != nil {
@@ -80,26 +61,41 @@ func LoginPage(errStr string) templ.Component {
 			}()
 		}
 		ctx = templ.InitializeContext(ctx)
-		templ_7745c5c3_Var3 := templ.GetChildren(ctx)
-		if templ_7745c5c3_Var3 == nil {
-			templ_7745c5c3_Var3 = templ.NopComponent
+		templ_7745c5c3_Var2 := templ.GetChildren(ctx)
+		if templ_7745c5c3_Var2 == nil {
+			templ_7745c5c3_Var2 = templ.NopComponent
 		}
 		ctx = templ.ClearChildren(ctx)
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 5, "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Login - LoomBloom</title><style>\r\n\t\t\t\t@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');\r\n\r\n\t\t\t\t:root {\r\n\t\t\t\t\tcolor-scheme: dark;\r\n\t\t\t\t\t--ink: #f8fafc;\r\n\t\t\t\t\t--muted: #94a3b8;\r\n\t\t\t\t\t--line: rgba(99, 102, 241, 0.12);\r\n\t\t\t\t\t--paper: #05070f;\r\n\t\t\t\t\t--panel: rgba(13, 17, 35, 0.65);\r\n\t\t\t\t\t--accent: #00e5ff;\r\n\t\t\t\t\t--accent-2: #c084fc;\r\n\t\t\t\t\t--neon-blue: #00e5ff;\r\n\t\t\t\t\t--neon-purple: #c084fc;\r\n\t\t\t\t\t--deep-purple: #7c3aed;\r\n\t\t\t\t\t--danger: #ff1744;\r\n\t\t\t\t}\r\n\t\t\t\t* { box-sizing: border-box; }\r\n\t\t\t\tbody {\r\n\t\t\t\t\tmargin: 0;\r\n\t\t\t\t\tfont-family: 'Plus Jakarta Sans', Inter, sans-serif;\r\n\t\t\t\t\tcolor: var(--ink);\r\n\t\t\t\t\tbackground: radial-gradient(circle at 50% 0%, #150d30 0%, #05070f 75%);\r\n\t\t\t\t\tbackground-attachment: fixed;\r\n\t\t\t\t\tmin-height: 100vh;\r\n\t\t\t\t\tdisplay: grid;\r\n\t\t\t\t\tplace-items: center;\r\n\t\t\t\t\tpadding: 24px;\r\n\t\t\t\t}\r\n\t\t\t\t.container {\r\n\t\t\t\t\twidth: 100%;\r\n\t\t\t\t\tmax-width: 440px;\r\n\t\t\t\t\tbackground: var(--panel);\r\n\t\t\t\t\tborder: 1px solid var(--line);\r\n\t\t\t\t\tborder-radius: 16px;\r\n\t\t\t\t\tpadding: 36px;\r\n\t\t\t\t\tbackdrop-filter: blur(16px);\r\n\t\t\t\t\tbox-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.5), 0 0 25px rgba(0, 229, 255, 0.05);\r\n\t\t\t\t}\r\n\t\t\t\t.brand {\r\n\t\t\t\t\tdisplay: flex;\r\n\t\t\t\t\talign-items: center;\r\n\t\t\t\t\tjustify-content: center;\r\n\t\t\t\t\tgap: 12px;\r\n\t\t\t\t\tmargin-bottom: 32px;\r\n\t\t\t\t}\r\n\t\t\t\t.mark {\r\n\t\t\t\t\tdisplay: grid;\r\n\t\t\t\t\tplace-items: center;\r\n\t\t\t\t\twidth: 44px;\r\n\t\t\t\t\theight: 44px;\r\n\t\t\t\t\tborder-radius: 12px;\r\n\t\t\t\t\tbackground: linear-gradient(135deg, var(--neon-blue), var(--deep-purple));\r\n\t\t\t\t\tcolor: #05070f;\r\n\t\t\t\t\tfont-weight: 800;\r\n\t\t\t\t\tfont-size: 18px;\r\n\t\t\t\t\tbox-shadow: 0 0 20px rgba(0, 229, 255, 0.35);\r\n\t\t\t\t\tfont-family: 'Outfit', sans-serif;\r\n\t\t\t\t}\r\n\t\t\t\t.brand h1 {\r\n\t\t\t\t\tfont-family: 'Outfit', sans-serif;\r\n\t\t\t\t\tfont-size: 24px;\r\n\t\t\t\t\tfont-weight: 700;\r\n\t\t\t\t\tmargin: 0;\r\n\t\t\t\t\tletter-spacing: -0.5px;\r\n\t\t\t\t}\r\n\t\t\t\t.header-text {\r\n\t\t\t\t\ttext-align: center;\r\n\t\t\t\t\tmargin-bottom: 28px;\r\n\t\t\t\t}\r\n\t\t\t\t.header-text h2 {\r\n\t\t\t\t\tfont-family: 'Outfit', sans-serif;\r\n\t\t\t\t\tfont-size: 20px;\r\n\t\t\t\t\tfont-weight: 600;\r\n\t\t\t\t\tmargin: 0 0 8px 0;\r\n\t\t\t\t\tcolor: var(--neon-purple);\r\n\t\t\t\t}\r\n\t\t\t\t.header-text p {\r\n\t\t\t\t\tfont-size: 14px;\r\n\t\t\t\t\tcolor: var(--muted);\r\n\t\t\t\t\tmargin: 0;\r\n\t\t\t\t\tline-height: 1.5;\r\n\t\t\t\t}\r\n\t\t\t\t.form-group {\r\n\t\t\t\t\tmargin-bottom: 20px;\r\n\t\t\t\t}\r\n\t\t\t\t.form-group label {\r\n\t\t\t\t\tdisplay: block;\r\n\t\t\t\t\tfont-size: 13px;\r\n\t\t\t\t\tfont-weight: 600;\r\n\t\t\t\t\tmargin-bottom: 6px;\r\n\t\t\t\t\tcolor: var(--muted);\r\n\t\t\t\t}\r\n\t\t\t\t.form-control {\r\n\t\t\t\t\twidth: 100%;\r\n\t\t\t\t\theight: 42px;\r\n\t\t\t\t\tpadding: 10px 14px;\r\n\t\t\t\t\tborder: 1px solid rgba(255, 255, 255, 0.08);\r\n\t\t\t\t\tborder-radius: 8px;\r\n\t\t\t\t\tbackground: rgba(5, 7, 15, 0.7);\r\n\t\t\t\t\tcolor: var(--ink);\r\n\t\t\t\t\tfont-family: inherit;\r\n\t\t\t\t\tfont-size: 14px;\r\n\t\t\t\t\ttransition: all 0.2s ease;\r\n\t\t\t\t}\r\n\t\t\t\t.form-control:focus {\r\n\t\t\t\t\toutline: none;\r\n\t\t\t\t\tborder-color: var(--neon-blue);\r\n\t\t\t\t\tbox-shadow: 0 0 10px rgba(0, 229, 255, 0.15);\r\n\t\t\t\t\tbackground: rgba(5, 7, 15, 0.9);\r\n\t\t\t\t}\r\n\t\t\t\t.btn {\r\n\t\t\t\t\tdisplay: inline-flex;\r\n\t\t\t\t\talign-items: center;\r\n\t\t\t\t\tjustify-content: center;\r\n\t\t\t\t\twidth: 100%;\r\n\t\t\t\t\theight: 44px;\r\n\t\t\t\t\tborder-radius: 8px;\r\n\t\t\t\t\tfont-size: 15px;\r\n\t\t\t\t\tfont-weight: 600;\r\n\t\t\t\t\tborder: 1px solid transparent;\r\n\t\t\t\t\tcursor: pointer;\r\n\t\t\t\t\ttransition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);\r\n\t\t\t\t\tfont-family: inherit;\r\n\t\t\t\t\tmargin-top: 10px;\r\n\t\t\t\t\tbackground: linear-gradient(135deg, var(--neon-blue), var(--deep-purple));\r\n\t\t\t\t\tcolor: #05070f;\r\n\t\t\t\t\tbox-shadow: 0 4px 15px rgba(0, 229, 255, 0.2);\r\n\t\t\t\t}\r\n\t\t\t\t.btn:hover {\r\n\t\t\t\t\ttransform: translateY(-1px);\r\n\t\t\t\t\tbox-shadow: 0 6px 20px rgba(0, 229, 255, 0.35), 0 0 10px rgba(192, 132, 252, 0.25);\r\n\t\t\t\t}\r\n\t\t\t\t.alert {\r\n\t\t\t\t\tpadding: 12px 16px;\r\n\t\t\t\t\tborder-radius: 8px;\r\n\t\t\t\t\tmargin-bottom: 20px;\r\n\t\t\t\t\tfont-size: 14px;\r\n\t\t\t\t\tbackground: rgba(255, 23, 68, 0.12);\r\n\t\t\t\t\tborder: 1px solid rgba(255, 23, 68, 0.2);\r\n\t\t\t\t\tcolor: var(--danger);\r\n\t\t\t\t}\r\n\t\t\t\t.auth-link {\r\n\t\t\t\t\ttext-align: center;\r\n\t\t\t\t\tmargin-top: 20px;\r\n\t\t\t\t\tfont-size: 13px;\r\n\t\t\t\t\tcolor: var(--muted);\r\n\t\t\t\t}\r\n\t\t\t\t.auth-link a {\r\n\t\t\t\t\tcolor: var(--neon-purple);\r\n\t\t\t\t\ttext-decoration: none;\r\n\t\t\t\t\tfont-weight: 600;\r\n\t\t\t\t}\r\n\t\t\t\t.auth-link a:hover {\r\n\t\t\t\t\ttext-decoration: underline;\r\n\t\t\t\t}\r\n\t\t\t</style></head><body><div class=\"container\"><div class=\"brand\"><div class=\"mark\">LB</div><h1>LoomBloom</h1></div><div class=\"header-text\"><h2>Welcome Back</h2><p>Enter your credentials to login</p></div>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 2, "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Register Your Enterprise - LoomBloom</title><style>\r\n\t\t\t\t@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');\r\n\r\n\t\t\t\t:root {\r\n\t\t\t\t\tcolor-scheme: dark;\r\n\t\t\t\t\t--ink: #f8fafc;\r\n\t\t\t\t\t--muted: #94a3b8;\r\n\t\t\t\t\t--line: rgba(99, 102, 241, 0.12);\r\n\t\t\t\t\t--paper: #05070f;\r\n\t\t\t\t\t--panel: rgba(13, 17, 35, 0.65);\r\n\t\t\t\t\t--accent: #00e5ff;\r\n\t\t\t\t\t--accent-2: #c084fc;\r\n\t\t\t\t\t--neon-blue: #00e5ff;\r\n\t\t\t\t\t--neon-purple: #c084fc;\r\n\t\t\t\t\t--deep-purple: #7c3aed;\r\n\t\t\t\t\t--danger: #ff1744;\r\n\t\t\t\t}\r\n\t\t\t\t* { box-sizing: border-box; }\r\n\t\t\t\tbody {\r\n\t\t\t\t\tmargin: 0;\r\n\t\t\t\t\tfont-family: 'Plus Jakarta Sans', Inter, sans-serif;\r\n\t\t\t\t\tcolor: var(--ink);\r\n\t\t\t\t\tbackground: radial-gradient(circle at 50% 0%, #150d30 0%, #05070f 75%);\r\n\t\t\t\t\tbackground-attachment: fixed;\r\n\t\t\t\t\tmin-height: 100vh;\r\n\t\t\t\t\tdisplay: grid;\r\n\t\t\t\t\tplace-items: center;\r\n\t\t\t\t\tpadding: 24px;\r\n\t\t\t\t}\r\n\t\t\t\t.container {\r\n\t\t\t\t\twidth: 100%;\r\n\t\t\t\t\tmax-width: 480px;\r\n\t\t\t\t\tbackground: var(--panel);\r\n\t\t\t\t\tborder: 1px solid var(--line);\r\n\t\t\t\t\tborder-radius: 16px;\r\n\t\t\t\t\tpadding: 36px;\r\n\t\t\t\t\tbackdrop-filter: blur(16px);\r\n\t\t\t\t\tbox-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.5), 0 0 25px rgba(0, 229, 255, 0.05);\r\n\t\t\t\t}\r\n\t\t\t\t.brand {\r\n\t\t\t\t\tdisplay: flex;\r\n\t\t\t\t\talign-items: center;\r\n\t\t\t\t\tjustify-content: center;\r\n\t\t\t\t\tgap: 12px;\r\n\t\t\t\t\tmargin-bottom: 32px;\r\n\t\t\t\t}\r\n\t\t\t\t.mark {\r\n\t\t\t\t\tdisplay: grid;\r\n\t\t\t\t\tplace-items: center;\r\n\t\t\t\t\twidth: 44px;\r\n\t\t\t\t\theight: 44px;\r\n\t\t\t\t\tborder-radius: 12px;\r\n\t\t\t\t\tbackground: linear-gradient(135deg, var(--neon-blue), var(--deep-purple));\r\n\t\t\t\t\tcolor: #05070f;\r\n\t\t\t\t\tfont-weight: 800;\r\n\t\t\t\t\tfont-size: 18px;\r\n\t\t\t\t\tbox-shadow: 0 0 20px rgba(0, 229, 255, 0.35);\r\n\t\t\t\t\tfont-family: 'Outfit', sans-serif;\r\n\t\t\t\t}\r\n\t\t\t\t.brand h1 {\r\n\t\t\t\t\tfont-family: 'Outfit', sans-serif;\r\n\t\t\t\t\tfont-size: 24px;\r\n\t\t\t\t\tfont-weight: 700;\r\n\t\t\t\t\tmargin: 0;\r\n\t\t\t\t\tletter-spacing: -0.5px;\r\n\t\t\t\t}\r\n\t\t\t\t.header-text {\r\n\t\t\t\t\ttext-align: center;\r\n\t\t\t\t\tmargin-bottom: 28px;\r\n\t\t\t\t}\r\n\t\t\t\t.header-text h2 {\r\n\t\t\t\t\tfont-family: 'Outfit', sans-serif;\r\n\t\t\t\t\tfont-size: 20px;\r\n\t\t\t\t\tfont-weight: 600;\r\n\t\t\t\t\tmargin: 0 0 8px 0;\r\n\t\t\t\t\tcolor: var(--neon-purple);\r\n\t\t\t\t}\r\n\t\t\t\t.header-text p {\r\n\t\t\t\t\tfont-size: 14px;\r\n\t\t\t\t\tcolor: var(--muted);\r\n\t\t\t\t\tmargin: 0;\r\n\t\t\t\t}\r\n\t\t\t\t.form-group {\r\n\t\t\t\t\tmargin-bottom: 20px;\r\n\t\t\t\t}\r\n\t\t\t\t.form-group label {\r\n\t\t\t\t\tdisplay: block;\r\n\t\t\t\t\tfont-size: 13px;\r\n\t\t\t\t\tfont-weight: 600;\r\n\t\t\t\t\tmargin-bottom: 6px;\r\n\t\t\t\t\tcolor: var(--muted);\r\n\t\t\t\t}\r\n\t\t\t\t.form-control {\r\n\t\t\t\t\twidth: 100%;\r\n\t\t\t\t\theight: 42px;\r\n\t\t\t\t\tpadding: 10px 14px;\r\n\t\t\t\t\tborder: 1px solid rgba(255, 255, 255, 0.08);\r\n\t\t\t\t\tborder-radius: 8px;\r\n\t\t\t\t\tbackground: rgba(5, 7, 15, 0.7);\r\n\t\t\t\t\tcolor: var(--ink);\r\n\t\t\t\t\tfont-family: inherit;\r\n\t\t\t\t\tfont-size: 14px;\r\n\t\t\t\t\ttransition: all 0.2s ease;\r\n\t\t\t\t}\r\n\t\t\t\t.form-control:focus {\r\n\t\t\t\t\toutline: none;\r\n\t\t\t\t\tborder-color: var(--neon-blue);\r\n\t\t\t\t\tbox-shadow: 0 0 10px rgba(0, 229, 255, 0.15);\r\n\t\t\t\t\tbackground: rgba(5, 7, 15, 0.9);\r\n\t\t\t\t}\r\n\t\t\t\t.btn {\r\n\t\t\t\t\tdisplay: inline-flex;\r\n\t\t\t\t\talign-items: center;\r\n\t\t\t\t\tjustify-content: center;\r\n\t\t\t\t\twidth: 100%;\r\n\t\t\t\t\theight: 44px;\r\n\t\t\t\t\tborder-radius: 8px;\r\n\t\t\t\t\tfont-size: 15px;\r\n\t\t\t\t\tfont-weight: 600;\r\n\t\t\t\t\tborder: 1px solid transparent;\r\n\t\t\t\t\tcursor: pointer;\r\n\t\t\t\t\ttransition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);\r\n\t\t\t\t\tfont-family: inherit;\r\n\t\t\t\t\tmargin-top: 10px;\r\n\t\t\t\t\tbackground: linear-gradient(135deg, var(--neon-blue), var(--deep-purple));\r\n\t\t\t\t\tcolor: #05070f;\r\n\t\t\t\t\tbox-shadow: 0 4px 15px rgba(0, 229, 255, 0.2);\r\n\t\t\t\t}\r\n\t\t\t\t.btn:hover {\r\n\t\t\t\t\ttransform: translateY(-1px);\r\n\t\t\t\t\tbox-shadow: 0 6px 20px rgba(0, 229, 255, 0.35), 0 0 10px rgba(192, 132, 252, 0.25);\r\n\t\t\t\t}\r\n\t\t\t\t.alert {\r\n\t\t\t\t\tpadding: 12px 16px;\r\n\t\t\t\t\tborder-radius: 8px;\r\n\t\t\t\t\tmargin-bottom: 20px;\r\n\t\t\t\t\tfont-size: 14px;\r\n\t\t\t\t\tbackground: rgba(255, 23, 68, 0.12);\r\n\t\t\t\t\tborder: 1px solid rgba(255, 23, 68, 0.2);\r\n\t\t\t\t\tcolor: var(--danger);\r\n\t\t\t\t}\r\n\t\t\t\t.auth-link {\r\n\t\t\t\t\ttext-align: center;\r\n\t\t\t\t\tmargin-top: 20px;\r\n\t\t\t\t\tfont-size: 13px;\r\n\t\t\t\t\tcolor: var(--muted);\r\n\t\t\t\t}\r\n\t\t\t\t.auth-link a {\r\n\t\t\t\t\tcolor: var(--neon-purple);\r\n\t\t\t\t\ttext-decoration: none;\r\n\t\t\t\t\tfont-weight: 600;\r\n\t\t\t\t}\r\n\t\t\t\t.auth-link a:hover {\r\n\t\t\t\t\ttext-decoration: underline;\r\n\t\t\t\t}\r\n\t\t\t\t.btn-google {\r\n\t\t\t\t\tdisplay: inline-flex;\r\n\t\t\t\t\talign-items: center;\r\n\t\t\t\t\tjustify-content: center;\r\n\t\t\t\t\tgap: 10px;\r\n\t\t\t\t\twidth: 100%;\r\n\t\t\t\t\theight: 44px;\r\n\t\t\t\t\tborder-radius: 8px;\r\n\t\t\t\t\tfont-size: 14px;\r\n\t\t\t\t\tfont-weight: 600;\r\n\t\t\t\t\tborder: 1px solid rgba(255, 255, 255, 0.14);\r\n\t\t\t\t\tbackground: rgba(255, 255, 255, 0.05);\r\n\t\t\t\t\tcolor: var(--ink);\r\n\t\t\t\t\ttext-decoration: none;\r\n\t\t\t\t\tcursor: pointer;\r\n\t\t\t\t\ttransition: all 0.2s ease;\r\n\t\t\t\t\tfont-family: inherit;\r\n\t\t\t\t}\r\n\t\t\t\t.btn-google:hover {\r\n\t\t\t\t\tbackground: rgba(255, 255, 255, 0.1);\r\n\t\t\t\t\tborder-color: rgba(0, 229, 255, 0.35);\r\n\t\t\t\t\ttransform: translateY(-1px);\r\n\t\t\t\t}\r\n\t\t\t\t.oauth-divider {\r\n\t\t\t\t\tdisplay: flex;\r\n\t\t\t\t\talign-items: center;\r\n\t\t\t\t\tgap: 12px;\r\n\t\t\t\t\tmargin: 20px 0;\r\n\t\t\t\t\tcolor: var(--muted);\r\n\t\t\t\t\tfont-size: 12px;\r\n\t\t\t\t\tfont-weight: 600;\r\n\t\t\t\t\tletter-spacing: 0.06em;\r\n\t\t\t\t\ttext-transform: uppercase;\r\n\t\t\t\t}\r\n\t\t\t\t.oauth-divider::before,\r\n\t\t\t\t.oauth-divider::after {\r\n\t\t\t\t\tcontent: \"\";\r\n\t\t\t\t\tflex: 1;\r\n\t\t\t\t\theight: 1px;\r\n\t\t\t\t\tbackground: rgba(255, 255, 255, 0.1);\r\n\t\t\t\t}\r\n\t\t\t\t.google-badge {\r\n\t\t\t\t\tdisplay: flex;\r\n\t\t\t\t\talign-items: center;\r\n\t\t\t\t\tjustify-content: space-between;\r\n\t\t\t\t\tgap: 10px;\r\n\t\t\t\t\tpadding: 12px 14px;\r\n\t\t\t\t\tborder-radius: 8px;\r\n\t\t\t\t\tmargin-bottom: 20px;\r\n\t\t\t\t\tbackground: rgba(0, 229, 255, 0.08);\r\n\t\t\t\t\tborder: 1px solid rgba(0, 229, 255, 0.22);\r\n\t\t\t\t\tfont-size: 13px;\r\n\t\t\t\t\tcolor: var(--ink);\r\n\t\t\t\t}\r\n\t\t\t\t.google-badge-left {\r\n\t\t\t\t\tdisplay: flex;\r\n\t\t\t\t\talign-items: center;\r\n\t\t\t\t\tgap: 10px;\r\n\t\t\t\t\tmin-width: 0;\r\n\t\t\t\t}\r\n\t\t\t\t.google-badge-email {\r\n\t\t\t\t\toverflow: hidden;\r\n\t\t\t\t\ttext-overflow: ellipsis;\r\n\t\t\t\t\twhite-space: nowrap;\r\n\t\t\t\t}\r\n\t\t\t\t.google-badge a {\r\n\t\t\t\t\tcolor: var(--neon-purple);\r\n\t\t\t\t\ttext-decoration: none;\r\n\t\t\t\t\tfont-size: 12px;\r\n\t\t\t\t\tfont-weight: 600;\r\n\t\t\t\t\tflex-shrink: 0;\r\n\t\t\t\t}\r\n\t\t\t\t.google-badge a:hover {\r\n\t\t\t\t\ttext-decoration: underline;\r\n\t\t\t\t}\r\n\t\t\t\t.form-control[readonly] {\r\n\t\t\t\t\topacity: 0.72;\r\n\t\t\t\t\tcursor: not-allowed;\r\n\t\t\t\t}\r\n\t\t\t</style></head><body><div class=\"container\"><div class=\"brand\"><div class=\"mark\">LB</div><h1>LoomBloom</h1></div><div class=\"header-text\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		if errStr != "" {
+		if data.GooglePending {
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 3, "<h2>Complete Enterprise Setup</h2><p>Finish registering your enterprise to continue</p>")
+			if templ_7745c5c3_Err != nil {
+				return templ_7745c5c3_Err
+			}
+		} else {
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 4, "<h2>Enterprise Setup</h2><p>Register your enterprise details to begin</p>")
+			if templ_7745c5c3_Err != nil {
+				return templ_7745c5c3_Err
+			}
+		}
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 5, "</div>")
+		if templ_7745c5c3_Err != nil {
+			return templ_7745c5c3_Err
+		}
+		if data.Error != "" {
 			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 6, "<div class=\"alert\">")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			var templ_7745c5c3_Var4 string
-			templ_7745c5c3_Var4, templ_7745c5c3_Err = templ.JoinStringErrs(errStr)
+			var templ_7745c5c3_Var3 string
+			templ_7745c5c3_Var3, templ_7745c5c3_Err = templ.JoinStringErrs(data.Error)
 			if templ_7745c5c3_Err != nil {
-				return templ.Error{Err: templ_7745c5c3_Err, FileName: `pkg/views/onboarding.templ`, Line: 398, Col: 32}
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `pkg/views/onboarding.templ`, Line: 280, Col: 36}
 			}
-			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var4))
+			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var3))
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -108,7 +104,113 @@ func LoginPage(errStr string) templ.Component {
 				return templ_7745c5c3_Err
 			}
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 8, "<form method=\"POST\" action=\"/login\" id=\"loginForm\"><div class=\"form-group\"><label for=\"email\">Email</label> <input type=\"email\" id=\"email\" name=\"email\" class=\"form-control\" placeholder=\"e.g. john@example.com\" autofocus></div><div style=\"text-align: center; color: var(--muted); margin-bottom: 20px; font-weight: 600; font-size: 14px;\">OR</div><div class=\"form-group\"><label for=\"phone\">Phone Number</label> <input type=\"tel\" id=\"phone\" name=\"phone\" class=\"form-control\" placeholder=\"e.g. 9876543210\"></div><div class=\"form-group\"><label for=\"password\">Password</label> <input type=\"password\" id=\"password\" name=\"password\" class=\"form-control\" placeholder=\"Enter your password\" required></div><button type=\"submit\" class=\"btn\">Login</button></form><script>\r\n\t\t\t\t\tconst emailInput = document.getElementById('email');\r\n\t\t\t\t\tconst phoneInput = document.getElementById('phone');\r\n\t\t\t\t\tconst form = document.getElementById('loginForm');\r\n\r\n\t\t\t\t\tfunction updateRequired() {\r\n\t\t\t\t\t\tif (emailInput.value.trim() !== '') {\r\n\t\t\t\t\t\t\tphoneInput.disabled = true;\r\n\t\t\t\t\t\t\tphoneInput.removeAttribute('required');\r\n\t\t\t\t\t\t\temailInput.setAttribute('required', 'required');\r\n\t\t\t\t\t\t} else if (phoneInput.value.trim() !== '') {\r\n\t\t\t\t\t\t\temailInput.disabled = true;\r\n\t\t\t\t\t\t\temailInput.removeAttribute('required');\r\n\t\t\t\t\t\t\tphoneInput.setAttribute('required', 'required');\r\n\t\t\t\t\t\t} else {\r\n\t\t\t\t\t\t\temailInput.disabled = false;\r\n\t\t\t\t\t\t\tphoneInput.disabled = false;\r\n\t\t\t\t\t\t\temailInput.removeAttribute('required');\r\n\t\t\t\t\t\t\tphoneInput.removeAttribute('required');\r\n\t\t\t\t\t\t}\r\n\t\t\t\t\t}\r\n\r\n\t\t\t\t\temailInput.addEventListener('input', updateRequired);\r\n\t\t\t\t\tphoneInput.addEventListener('input', updateRequired);\r\n\r\n\t\t\t\t\tform.addEventListener('submit', (e) => {\r\n\t\t\t\t\t\tif (emailInput.value.trim() === '' && phoneInput.value.trim() === '') {\r\n\t\t\t\t\t\t\te.preventDefault();\r\n\t\t\t\t\t\t\talert('Please enter either your email or phone number.');\r\n\t\t\t\t\t\t}\r\n\t\t\t\t\t});\r\n\t\t\t\t</script><div class=\"auth-link\">Don't have an account? <a href=\"/setup\">Register</a></div></div></body></html>")
+		if data.GooglePending {
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 8, "<div class=\"google-badge\"><div class=\"google-badge-left\">")
+			if templ_7745c5c3_Err != nil {
+				return templ_7745c5c3_Err
+			}
+			templ_7745c5c3_Err = googleIcon().Render(ctx, templ_7745c5c3_Buffer)
+			if templ_7745c5c3_Err != nil {
+				return templ_7745c5c3_Err
+			}
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 9, "<span class=\"google-badge-email\">")
+			if templ_7745c5c3_Err != nil {
+				return templ_7745c5c3_Err
+			}
+			var templ_7745c5c3_Var4 string
+			templ_7745c5c3_Var4, templ_7745c5c3_Err = templ.JoinStringErrs(data.OwnerEmail)
+			if templ_7745c5c3_Err != nil {
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `pkg/views/onboarding.templ`, Line: 287, Col: 57}
+			}
+			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var4))
+			if templ_7745c5c3_Err != nil {
+				return templ_7745c5c3_Err
+			}
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 10, "</span></div><a href=\"/setup?clear_google=1\">Change</a></div>")
+			if templ_7745c5c3_Err != nil {
+				return templ_7745c5c3_Err
+			}
+		} else if data.GoogleEnabled {
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 11, "<a href=\"/auth/google/login\" class=\"btn-google\">")
+			if templ_7745c5c3_Err != nil {
+				return templ_7745c5c3_Err
+			}
+			templ_7745c5c3_Err = googleIcon().Render(ctx, templ_7745c5c3_Buffer)
+			if templ_7745c5c3_Err != nil {
+				return templ_7745c5c3_Err
+			}
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 12, "Continue with Google</a><div class=\"oauth-divider\">or register with email</div>")
+			if templ_7745c5c3_Err != nil {
+				return templ_7745c5c3_Err
+			}
+		}
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 13, "<form method=\"POST\" action=\"/setup\"><div class=\"form-group\"><label for=\"name\">Enterprise Name</label> <input type=\"text\" id=\"name\" name=\"name\" class=\"form-control\" placeholder=\"e.g. Acme Textiles\" required></div><div class=\"form-group\"><label for=\"gst_number\">GST Number</label> <input type=\"text\" id=\"gst_number\" name=\"gst_number\" class=\"form-control\" placeholder=\"e.g. 22AAAAA0000A1Z5\" required></div><div class=\"form-group\"><label for=\"owner_name\">Owner Name</label> <input type=\"text\" id=\"owner_name\" name=\"owner_name\" class=\"form-control\" placeholder=\"e.g. John Doe\" value=\"")
+		if templ_7745c5c3_Err != nil {
+			return templ_7745c5c3_Err
+		}
+		var templ_7745c5c3_Var5 string
+		templ_7745c5c3_Var5, templ_7745c5c3_Err = templ.ResolveAttributeValue(data.OwnerName)
+		if templ_7745c5c3_Err != nil {
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `pkg/views/onboarding.templ`, Line: 310, Col: 130}
+		}
+		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var5)
+		if templ_7745c5c3_Err != nil {
+			return templ_7745c5c3_Err
+		}
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 14, "\" required></div><div class=\"form-group\"><label for=\"owner_email\">Owner Email</label> ")
+		if templ_7745c5c3_Err != nil {
+			return templ_7745c5c3_Err
+		}
+		if data.GooglePending {
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 15, "<input type=\"email\" id=\"owner_email\" name=\"owner_email\" class=\"form-control\" value=\"")
+			if templ_7745c5c3_Err != nil {
+				return templ_7745c5c3_Err
+			}
+			var templ_7745c5c3_Var6 string
+			templ_7745c5c3_Var6, templ_7745c5c3_Err = templ.ResolveAttributeValue(data.OwnerEmail)
+			if templ_7745c5c3_Err != nil {
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `pkg/views/onboarding.templ`, Line: 315, Col: 107}
+			}
+			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var6)
+			if templ_7745c5c3_Err != nil {
+				return templ_7745c5c3_Err
+			}
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 16, "\" readonly required>")
+			if templ_7745c5c3_Err != nil {
+				return templ_7745c5c3_Err
+			}
+		} else {
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 17, "<input type=\"email\" id=\"owner_email\" name=\"owner_email\" class=\"form-control\" placeholder=\"e.g. john@example.com\" required>")
+			if templ_7745c5c3_Err != nil {
+				return templ_7745c5c3_Err
+			}
+		}
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 18, "</div><div class=\"form-group\"><label for=\"phone\">Owner Phone Number</label> <input type=\"tel\" id=\"phone\" name=\"phone\" class=\"form-control\" placeholder=\"e.g. 9876543210\" required></div>")
+		if templ_7745c5c3_Err != nil {
+			return templ_7745c5c3_Err
+		}
+		if !data.GooglePending {
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 19, "<div class=\"form-group\"><label for=\"password\">Password</label> <input type=\"password\" id=\"password\" name=\"password\" class=\"form-control\" placeholder=\"Create a password\" required></div>")
+			if templ_7745c5c3_Err != nil {
+				return templ_7745c5c3_Err
+			}
+		}
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 20, "<button type=\"submit\" class=\"btn\">")
+		if templ_7745c5c3_Err != nil {
+			return templ_7745c5c3_Err
+		}
+		if data.GooglePending {
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 21, "Complete Setup")
+			if templ_7745c5c3_Err != nil {
+				return templ_7745c5c3_Err
+			}
+		} else {
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 22, "Register")
+			if templ_7745c5c3_Err != nil {
+				return templ_7745c5c3_Err
+			}
+		}
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 23, "</button></form><div class=\"auth-link\">Already have an account? <a href=\"/login\">Login</a></div></div></body></html>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -116,7 +218,7 @@ func LoginPage(errStr string) templ.Component {
 	})
 }
 
-func PlansPage(org store.Organization, errStr string) templ.Component {
+func LoginPage(errStr string, googleEnabled bool) templ.Component {
 	return templruntime.GeneratedTemplate(func(templ_7745c5c3_Input templruntime.GeneratedComponentInput) (templ_7745c5c3_Err error) {
 		templ_7745c5c3_W, ctx := templ_7745c5c3_Input.Writer, templ_7745c5c3_Input.Context
 		if templ_7745c5c3_CtxErr := ctx.Err(); templ_7745c5c3_CtxErr != nil {
@@ -132,35 +234,49 @@ func PlansPage(org store.Organization, errStr string) templ.Component {
 			}()
 		}
 		ctx = templ.InitializeContext(ctx)
-		templ_7745c5c3_Var5 := templ.GetChildren(ctx)
-		if templ_7745c5c3_Var5 == nil {
-			templ_7745c5c3_Var5 = templ.NopComponent
+		templ_7745c5c3_Var7 := templ.GetChildren(ctx)
+		if templ_7745c5c3_Var7 == nil {
+			templ_7745c5c3_Var7 = templ.NopComponent
 		}
 		ctx = templ.ClearChildren(ctx)
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 9, "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Select a Subscription Plan - LoomBloom</title><style>\r\n\t\t\t\t@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');\r\n\r\n\t\t\t\t:root {\r\n\t\t\t\t\tcolor-scheme: dark;\r\n\t\t\t\t\t--ink: #f8fafc;\r\n\t\t\t\t\t--muted: #94a3b8;\r\n\t\t\t\t\t--line: rgba(99, 102, 241, 0.12);\r\n\t\t\t\t\t--paper: #05070f;\r\n\t\t\t\t\t--panel: rgba(13, 17, 35, 0.65);\r\n\t\t\t\t\t--accent: #00e5ff;\r\n\t\t\t\t\t--accent-2: #c084fc;\r\n\t\t\t\t\t--neon-blue: #00e5ff;\r\n\t\t\t\t\t--neon-purple: #c084fc;\r\n\t\t\t\t\t--deep-purple: #7c3aed;\r\n\t\t\t\t\t--danger: #ff1744;\r\n\t\t\t\t\t--ok: #00e676;\r\n\t\t\t\t}\r\n\t\t\t\t* { box-sizing: border-box; }\r\n\t\t\t\tbody {\r\n\t\t\t\t\tmargin: 0;\r\n\t\t\t\t\tfont-family: 'Plus Jakarta Sans', Inter, sans-serif;\r\n\t\t\t\t\tcolor: var(--ink);\r\n\t\t\t\t\tbackground: radial-gradient(circle at 50% 0%, #150d30 0%, #05070f 75%);\r\n\t\t\t\t\tbackground-attachment: fixed;\r\n\t\t\t\t\tmin-height: 100vh;\r\n\t\t\t\t\tdisplay: flex;\r\n\t\t\t\t\tflex-direction: column;\r\n\t\t\t\t\talign-items: center;\r\n\t\t\t\t\tpadding: 40px 24px;\r\n\t\t\t\t}\r\n\t\t\t\t.header {\r\n\t\t\t\t\ttext-align: center;\r\n\t\t\t\t\tmargin-bottom: 48px;\r\n\t\t\t\t\tmax-width: 600px;\r\n\t\t\t\t}\r\n\t\t\t\t.brand {\r\n\t\t\t\t\tdisplay: flex;\r\n\t\t\t\t\talign-items: center;\r\n\t\t\t\t\tjustify-content: center;\r\n\t\t\t\t\tgap: 12px;\r\n\t\t\t\t\tmargin-bottom: 24px;\r\n\t\t\t\t}\r\n\t\t\t\t.mark {\r\n\t\t\t\t\tdisplay: grid;\r\n\t\t\t\t\tplace-items: center;\r\n\t\t\t\t\twidth: 44px;\r\n\t\t\t\t\theight: 44px;\r\n\t\t\t\t\tborder-radius: 12px;\r\n\t\t\t\t\tbackground: linear-gradient(135deg, var(--neon-blue), var(--deep-purple));\r\n\t\t\t\t\tcolor: #05070f;\r\n\t\t\t\t\tfont-weight: 800;\r\n\t\t\t\t\tfont-size: 18px;\r\n\t\t\t\t\tbox-shadow: 0 0 20px rgba(0, 229, 255, 0.35);\r\n\t\t\t\t\tfont-family: 'Outfit', sans-serif;\r\n\t\t\t\t}\r\n\t\t\t\t.brand h1 {\r\n\t\t\t\t\tfont-family: 'Outfit', sans-serif;\r\n\t\t\t\t\tfont-size: 26px;\r\n\t\t\t\t\tfont-weight: 700;\r\n\t\t\t\t\tmargin: 0;\r\n\t\t\t\t\tletter-spacing: -0.5px;\r\n\t\t\t\t}\r\n\t\t\t\t.header h2 {\r\n\t\t\t\t\tfont-family: 'Outfit', sans-serif;\r\n\t\t\t\t\tfont-size: 32px;\r\n\t\t\t\t\tfont-weight: 700;\r\n\t\t\t\t\tmargin: 0 0 12px 0;\r\n\t\t\t\t\tbackground: linear-gradient(to right, #ffffff, #94a3b8);\r\n\t\t\t\t\t-webkit-background-clip: text;\r\n\t\t\t\t\t-webkit-text-fill-color: transparent;\r\n\t\t\t\t}\r\n\t\t\t\t.header p {\r\n\t\t\t\t\tfont-size: 16px;\r\n\t\t\t\t\tcolor: var(--muted);\r\n\t\t\t\t\tmargin: 0;\r\n\t\t\t\t\tline-height: 1.5;\r\n\t\t\t\t}\r\n\t\t\t\t.plans-grid {\r\n\t\t\t\t\tdisplay: grid;\r\n\t\t\t\t\tgrid-template-columns: repeat(auto-fit, minmax(280px, 1fr));\r\n\t\t\t\t\tgap: 32px;\r\n\t\t\t\t\twidth: 100%;\r\n\t\t\t\t\tmax-width: 960px;\r\n\t\t\t\t\tmargin-bottom: 48px;\r\n\t\t\t\t}\r\n\t\t\t\t.plan-card {\r\n\t\t\t\t\tbackground: var(--panel);\r\n\t\t\t\t\tborder: 1px solid var(--line);\r\n\t\t\t\t\tborder-radius: 16px;\r\n\t\t\t\t\tpadding: 40px 32px;\r\n\t\t\t\t\tdisplay: flex;\r\n\t\t\t\t\tflex-direction: column;\r\n\t\t\t\t\tbackdrop-filter: blur(16px);\r\n\t\t\t\t\tbox-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);\r\n\t\t\t\t\tposition: relative;\r\n\t\t\t\t\ttransition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);\r\n\t\t\t\t\toverflow: hidden;\r\n\t\t\t\t}\r\n\t\t\t\t.plan-card:hover {\r\n\t\t\t\t\tborder-color: rgba(0, 229, 255, 0.25);\r\n\t\t\t\t\tbox-shadow: 0 12px 40px rgba(0, 229, 255, 0.06), 0 0 15px rgba(192, 132, 252, 0.05);\r\n\t\t\t\t\ttransform: translateY(-4px);\r\n\t\t\t\t}\r\n\t\t\t\t.plan-card.popular {\r\n\t\t\t\t\tborder-color: rgba(192, 132, 252, 0.4);\r\n\t\t\t\t\tbox-shadow: 0 8px 32px 0 rgba(192, 132, 252, 0.08);\r\n\t\t\t\t}\r\n\t\t\t\t.plan-card.popular:hover {\r\n\t\t\t\t\tborder-color: var(--neon-purple);\r\n\t\t\t\t\tbox-shadow: 0 12px 40px rgba(192, 132, 252, 0.15), 0 0 20px rgba(0, 229, 255, 0.08);\r\n\t\t\t\t}\r\n\t\t\t\t.badge {\r\n\t\t\t\t\tposition: absolute;\r\n\t\t\t\t\ttop: 16px;\r\n\t\t\t\t\tright: 16px;\r\n\t\t\t\t\tbackground: linear-gradient(135deg, var(--neon-purple), var(--deep-purple));\r\n\t\t\t\t\tcolor: #05070f;\r\n\t\t\t\t\tfont-size: 11px;\r\n\t\t\t\t\tfont-weight: 700;\r\n\t\t\t\t\tpadding: 4px 10px;\r\n\t\t\t\t\tborder-radius: 999px;\r\n\t\t\t\t\ttext-transform: uppercase;\r\n\t\t\t\t\tletter-spacing: 0.5px;\r\n\t\t\t\t}\r\n\t\t\t\t.plan-name {\r\n\t\t\t\t\tfont-family: 'Outfit', sans-serif;\r\n\t\t\t\t\tfont-size: 22px;\r\n\t\t\t\t\tfont-weight: 600;\r\n\t\t\t\t\tmargin-bottom: 8px;\r\n\t\t\t\t\tcolor: var(--ink);\r\n\t\t\t\t}\r\n\t\t\t\t.plan-card.popular .plan-name {\r\n\t\t\t\t\tcolor: var(--neon-purple);\r\n\t\t\t\t}\r\n\t\t\t\t.plan-desc {\r\n\t\t\t\t\tfont-size: 13px;\r\n\t\t\t\t\tcolor: var(--muted);\r\n\t\t\t\t\tmargin-bottom: 24px;\r\n\t\t\t\t\tmin-height: 36px;\r\n\t\t\t\t}\r\n\t\t\t\t.plan-price {\r\n\t\t\t\t\tmargin-bottom: 28px;\r\n\t\t\t\t\tdisplay: flex;\r\n\t\t\t\t\talign-items: baseline;\r\n\t\t\t\t\tgap: 4px;\r\n\t\t\t\t}\r\n\t\t\t\t.price {\r\n\t\t\t\t\tfont-family: 'Outfit', sans-serif;\r\n\t\t\t\t\tfont-size: 40px;\r\n\t\t\t\t\tfont-weight: 700;\r\n\t\t\t\t\tcolor: var(--ink);\r\n\t\t\t\t}\r\n\t\t\t\t.period {\r\n\t\t\t\t\tfont-size: 14px;\r\n\t\t\t\t\tcolor: var(--muted);\r\n\t\t\t\t}\r\n\t\t\t\t.features-list {\r\n\t\t\t\t\tlist-style: none;\r\n\t\t\t\t\tpadding: 0;\r\n\t\t\t\t\tmargin: 0 0 36px 0;\r\n\t\t\t\t\tflex-grow: 1;\r\n\t\t\t\t}\r\n\t\t\t\t.features-list li {\r\n\t\t\t\t\tdisplay: flex;\r\n\t\t\t\t\talign-items: center;\r\n\t\t\t\t\tgap: 10px;\r\n\t\t\t\t\tfont-size: 14px;\r\n\t\t\t\t\tcolor: var(--ink);\r\n\t\t\t\t\tmargin-bottom: 12px;\r\n\t\t\t\t}\r\n\t\t\t\t.features-list li::before {\r\n\t\t\t\t\tcontent: \"✓\";\r\n\t\t\t\t\tcolor: var(--ok);\r\n\t\t\t\t\tfont-weight: 700;\r\n\t\t\t\t}\r\n\t\t\t\t.btn-select {\r\n\t\t\t\t\tdisplay: inline-flex;\r\n\t\t\t\t\talign-items: center;\r\n\t\t\t\t\tjustify-content: center;\r\n\t\t\t\t\twidth: 100%;\r\n\t\t\t\t\theight: 44px;\r\n\t\t\t\t\tborder-radius: 8px;\r\n\t\t\t\t\tfont-size: 15px;\r\n\t\t\t\t\tfont-weight: 600;\r\n\t\t\t\t\tborder: 1px solid rgba(255, 255, 255, 0.08);\r\n\t\t\t\t\tcursor: pointer;\r\n\t\t\t\t\tbackground: rgba(255, 255, 255, 0.03);\r\n\t\t\t\t\tcolor: var(--ink);\r\n\t\t\t\t\ttransition: all 0.2s;\r\n\t\t\t\t\tfont-family: inherit;\r\n\t\t\t\t\ttext-decoration: none;\r\n\t\t\t\t}\r\n\t\t\t\t.btn-select:hover {\r\n\t\t\t\t\tbackground: rgba(255, 255, 255, 0.08);\r\n\t\t\t\t\tborder-color: rgba(255, 255, 255, 0.15);\r\n\t\t\t\t}\r\n\t\t\t\t.plan-card.popular .btn-select {\r\n\t\t\t\t\tbackground: linear-gradient(135deg, var(--neon-blue), var(--deep-purple));\r\n\t\t\t\t\tcolor: #05070f;\r\n\t\t\t\t\tborder: none;\r\n\t\t\t\t\tbox-shadow: 0 4px 15px rgba(0, 229, 255, 0.15);\r\n\t\t\t\t}\r\n\t\t\t\t.plan-card.popular .btn-select:hover {\r\n\t\t\t\t\ttransform: translateY(-1px);\r\n\t\t\t\t\tbox-shadow: 0 6px 20px rgba(0, 229, 255, 0.3), 0 0 10px rgba(192, 132, 252, 0.2);\r\n\t\t\t\t}\r\n\t\t\t\t.alert {\r\n\t\t\t\t\tpadding: 12px 16px;\r\n\t\t\t\t\tborder-radius: 8px;\r\n\t\t\t\t\tmargin-bottom: 24px;\r\n\t\t\t\t\tfont-size: 14px;\r\n\t\t\t\t\tbackground: rgba(255, 23, 68, 0.12);\r\n\t\t\t\t\tborder: 1px solid rgba(255, 23, 68, 0.2);\r\n\t\t\t\t\tcolor: var(--danger);\r\n\t\t\t\t\tmax-width: 600px;\r\n\t\t\t\t\twidth: 100%;\r\n\t\t\t\t\ttext-align: center;\r\n\t\t\t\t}\r\n\t\t\t\t.simulate-notice {\r\n\t\t\t\t\tfont-size: 12px;\r\n\t\t\t\t\tcolor: var(--muted);\r\n\t\t\t\t\ttext-align: center;\r\n\t\t\t\t\tmargin-top: 16px;\r\n\t\t\t\t}\r\n\t\t\t</style></head><body><div class=\"header\"><div class=\"brand\"><div class=\"mark\">LB</div><h1>LoomBloom</h1></div><h2>Choose Your Enterprise Plan</h2><p>Scale your loom operations with precise tracking, worker payroll details, and real-time production metrics.</p></div>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 24, "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Login - LoomBloom</title><style>\r\n\t\t\t\t@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');\r\n\r\n\t\t\t\t:root {\r\n\t\t\t\t\tcolor-scheme: dark;\r\n\t\t\t\t\t--ink: #f8fafc;\r\n\t\t\t\t\t--muted: #94a3b8;\r\n\t\t\t\t\t--line: rgba(99, 102, 241, 0.12);\r\n\t\t\t\t\t--paper: #05070f;\r\n\t\t\t\t\t--panel: rgba(13, 17, 35, 0.65);\r\n\t\t\t\t\t--accent: #00e5ff;\r\n\t\t\t\t\t--accent-2: #c084fc;\r\n\t\t\t\t\t--neon-blue: #00e5ff;\r\n\t\t\t\t\t--neon-purple: #c084fc;\r\n\t\t\t\t\t--deep-purple: #7c3aed;\r\n\t\t\t\t\t--danger: #ff1744;\r\n\t\t\t\t}\r\n\t\t\t\t* { box-sizing: border-box; }\r\n\t\t\t\tbody {\r\n\t\t\t\t\tmargin: 0;\r\n\t\t\t\t\tfont-family: 'Plus Jakarta Sans', Inter, sans-serif;\r\n\t\t\t\t\tcolor: var(--ink);\r\n\t\t\t\t\tbackground: radial-gradient(circle at 50% 0%, #150d30 0%, #05070f 75%);\r\n\t\t\t\t\tbackground-attachment: fixed;\r\n\t\t\t\t\tmin-height: 100vh;\r\n\t\t\t\t\tdisplay: grid;\r\n\t\t\t\t\tplace-items: center;\r\n\t\t\t\t\tpadding: 24px;\r\n\t\t\t\t}\r\n\t\t\t\t.container {\r\n\t\t\t\t\twidth: 100%;\r\n\t\t\t\t\tmax-width: 440px;\r\n\t\t\t\t\tbackground: var(--panel);\r\n\t\t\t\t\tborder: 1px solid var(--line);\r\n\t\t\t\t\tborder-radius: 16px;\r\n\t\t\t\t\tpadding: 36px;\r\n\t\t\t\t\tbackdrop-filter: blur(16px);\r\n\t\t\t\t\tbox-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.5), 0 0 25px rgba(0, 229, 255, 0.05);\r\n\t\t\t\t}\r\n\t\t\t\t.brand {\r\n\t\t\t\t\tdisplay: flex;\r\n\t\t\t\t\talign-items: center;\r\n\t\t\t\t\tjustify-content: center;\r\n\t\t\t\t\tgap: 12px;\r\n\t\t\t\t\tmargin-bottom: 32px;\r\n\t\t\t\t}\r\n\t\t\t\t.mark {\r\n\t\t\t\t\tdisplay: grid;\r\n\t\t\t\t\tplace-items: center;\r\n\t\t\t\t\twidth: 44px;\r\n\t\t\t\t\theight: 44px;\r\n\t\t\t\t\tborder-radius: 12px;\r\n\t\t\t\t\tbackground: linear-gradient(135deg, var(--neon-blue), var(--deep-purple));\r\n\t\t\t\t\tcolor: #05070f;\r\n\t\t\t\t\tfont-weight: 800;\r\n\t\t\t\t\tfont-size: 18px;\r\n\t\t\t\t\tbox-shadow: 0 0 20px rgba(0, 229, 255, 0.35);\r\n\t\t\t\t\tfont-family: 'Outfit', sans-serif;\r\n\t\t\t\t}\r\n\t\t\t\t.brand h1 {\r\n\t\t\t\t\tfont-family: 'Outfit', sans-serif;\r\n\t\t\t\t\tfont-size: 24px;\r\n\t\t\t\t\tfont-weight: 700;\r\n\t\t\t\t\tmargin: 0;\r\n\t\t\t\t\tletter-spacing: -0.5px;\r\n\t\t\t\t}\r\n\t\t\t\t.header-text {\r\n\t\t\t\t\ttext-align: center;\r\n\t\t\t\t\tmargin-bottom: 28px;\r\n\t\t\t\t}\r\n\t\t\t\t.header-text h2 {\r\n\t\t\t\t\tfont-family: 'Outfit', sans-serif;\r\n\t\t\t\t\tfont-size: 20px;\r\n\t\t\t\t\tfont-weight: 600;\r\n\t\t\t\t\tmargin: 0 0 8px 0;\r\n\t\t\t\t\tcolor: var(--neon-purple);\r\n\t\t\t\t}\r\n\t\t\t\t.header-text p {\r\n\t\t\t\t\tfont-size: 14px;\r\n\t\t\t\t\tcolor: var(--muted);\r\n\t\t\t\t\tmargin: 0;\r\n\t\t\t\t\tline-height: 1.5;\r\n\t\t\t\t}\r\n\t\t\t\t.form-group {\r\n\t\t\t\t\tmargin-bottom: 20px;\r\n\t\t\t\t}\r\n\t\t\t\t.form-group label {\r\n\t\t\t\t\tdisplay: block;\r\n\t\t\t\t\tfont-size: 13px;\r\n\t\t\t\t\tfont-weight: 600;\r\n\t\t\t\t\tmargin-bottom: 6px;\r\n\t\t\t\t\tcolor: var(--muted);\r\n\t\t\t\t}\r\n\t\t\t\t.form-control {\r\n\t\t\t\t\twidth: 100%;\r\n\t\t\t\t\theight: 42px;\r\n\t\t\t\t\tpadding: 10px 14px;\r\n\t\t\t\t\tborder: 1px solid rgba(255, 255, 255, 0.08);\r\n\t\t\t\t\tborder-radius: 8px;\r\n\t\t\t\t\tbackground: rgba(5, 7, 15, 0.7);\r\n\t\t\t\t\tcolor: var(--ink);\r\n\t\t\t\t\tfont-family: inherit;\r\n\t\t\t\t\tfont-size: 14px;\r\n\t\t\t\t\ttransition: all 0.2s ease;\r\n\t\t\t\t}\r\n\t\t\t\t.form-control:focus {\r\n\t\t\t\t\toutline: none;\r\n\t\t\t\t\tborder-color: var(--neon-blue);\r\n\t\t\t\t\tbox-shadow: 0 0 10px rgba(0, 229, 255, 0.15);\r\n\t\t\t\t\tbackground: rgba(5, 7, 15, 0.9);\r\n\t\t\t\t}\r\n\t\t\t\t.btn {\r\n\t\t\t\t\tdisplay: inline-flex;\r\n\t\t\t\t\talign-items: center;\r\n\t\t\t\t\tjustify-content: center;\r\n\t\t\t\t\twidth: 100%;\r\n\t\t\t\t\theight: 44px;\r\n\t\t\t\t\tborder-radius: 8px;\r\n\t\t\t\t\tfont-size: 15px;\r\n\t\t\t\t\tfont-weight: 600;\r\n\t\t\t\t\tborder: 1px solid transparent;\r\n\t\t\t\t\tcursor: pointer;\r\n\t\t\t\t\ttransition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);\r\n\t\t\t\t\tfont-family: inherit;\r\n\t\t\t\t\tmargin-top: 10px;\r\n\t\t\t\t\tbackground: linear-gradient(135deg, var(--neon-blue), var(--deep-purple));\r\n\t\t\t\t\tcolor: #05070f;\r\n\t\t\t\t\tbox-shadow: 0 4px 15px rgba(0, 229, 255, 0.2);\r\n\t\t\t\t}\r\n\t\t\t\t.btn:hover {\r\n\t\t\t\t\ttransform: translateY(-1px);\r\n\t\t\t\t\tbox-shadow: 0 6px 20px rgba(0, 229, 255, 0.35), 0 0 10px rgba(192, 132, 252, 0.25);\r\n\t\t\t\t}\r\n\t\t\t\t.alert {\r\n\t\t\t\t\tpadding: 12px 16px;\r\n\t\t\t\t\tborder-radius: 8px;\r\n\t\t\t\t\tmargin-bottom: 20px;\r\n\t\t\t\t\tfont-size: 14px;\r\n\t\t\t\t\tbackground: rgba(255, 23, 68, 0.12);\r\n\t\t\t\t\tborder: 1px solid rgba(255, 23, 68, 0.2);\r\n\t\t\t\t\tcolor: var(--danger);\r\n\t\t\t\t}\r\n\t\t\t\t.auth-link {\r\n\t\t\t\t\ttext-align: center;\r\n\t\t\t\t\tmargin-top: 20px;\r\n\t\t\t\t\tfont-size: 13px;\r\n\t\t\t\t\tcolor: var(--muted);\r\n\t\t\t\t}\r\n\t\t\t\t.auth-link a {\r\n\t\t\t\t\tcolor: var(--neon-purple);\r\n\t\t\t\t\ttext-decoration: none;\r\n\t\t\t\t\tfont-weight: 600;\r\n\t\t\t\t}\r\n\t\t\t\t.auth-link a:hover {\r\n\t\t\t\t\ttext-decoration: underline;\r\n\t\t\t\t}\r\n\t\t\t\t.btn-google {\r\n\t\t\t\t\tdisplay: inline-flex;\r\n\t\t\t\t\talign-items: center;\r\n\t\t\t\t\tjustify-content: center;\r\n\t\t\t\t\tgap: 10px;\r\n\t\t\t\t\twidth: 100%;\r\n\t\t\t\t\theight: 44px;\r\n\t\t\t\t\tborder-radius: 8px;\r\n\t\t\t\t\tfont-size: 14px;\r\n\t\t\t\t\tfont-weight: 600;\r\n\t\t\t\t\tborder: 1px solid rgba(255, 255, 255, 0.14);\r\n\t\t\t\t\tbackground: rgba(255, 255, 255, 0.05);\r\n\t\t\t\t\tcolor: var(--ink);\r\n\t\t\t\t\ttext-decoration: none;\r\n\t\t\t\t\tcursor: pointer;\r\n\t\t\t\t\ttransition: all 0.2s ease;\r\n\t\t\t\t\tfont-family: inherit;\r\n\t\t\t\t}\r\n\t\t\t\t.btn-google:hover {\r\n\t\t\t\t\tbackground: rgba(255, 255, 255, 0.1);\r\n\t\t\t\t\tborder-color: rgba(0, 229, 255, 0.35);\r\n\t\t\t\t\ttransform: translateY(-1px);\r\n\t\t\t\t}\r\n\t\t\t\t.oauth-divider {\r\n\t\t\t\t\tdisplay: flex;\r\n\t\t\t\t\talign-items: center;\r\n\t\t\t\t\tgap: 12px;\r\n\t\t\t\t\tmargin: 20px 0;\r\n\t\t\t\t\tcolor: var(--muted);\r\n\t\t\t\t\tfont-size: 12px;\r\n\t\t\t\t\tfont-weight: 600;\r\n\t\t\t\t\tletter-spacing: 0.06em;\r\n\t\t\t\t\ttext-transform: uppercase;\r\n\t\t\t\t}\r\n\t\t\t\t.oauth-divider::before,\r\n\t\t\t\t.oauth-divider::after {\r\n\t\t\t\t\tcontent: \"\";\r\n\t\t\t\t\tflex: 1;\r\n\t\t\t\t\theight: 1px;\r\n\t\t\t\t\tbackground: rgba(255, 255, 255, 0.1);\r\n\t\t\t\t}\r\n\t\t\t</style></head><body><div class=\"container\"><div class=\"brand\"><div class=\"mark\">LB</div><h1>LoomBloom</h1></div><div class=\"header-text\"><h2>Welcome Back</h2><p>Enter your credentials to login</p></div>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
 		if errStr != "" {
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 10, "<div class=\"alert\">")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 25, "<div class=\"alert\">")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			var templ_7745c5c3_Var6 string
-			templ_7745c5c3_Var6, templ_7745c5c3_Err = templ.JoinStringErrs(errStr)
+			var templ_7745c5c3_Var8 string
+			templ_7745c5c3_Var8, templ_7745c5c3_Err = templ.JoinStringErrs(errStr)
 			if templ_7745c5c3_Err != nil {
-				return templ.Error{Err: templ_7745c5c3_Err, FileName: `pkg/views/onboarding.templ`, Line: 703, Col: 31}
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `pkg/views/onboarding.templ`, Line: 564, Col: 32}
 			}
-			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var6))
+			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var8))
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 11, "</div>")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 26, "</div>")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 12, "<div class=\"plans-grid\"><!-- Starter Plan --><div class=\"plan-card\"><div class=\"plan-name\">Starter</div><div class=\"plan-desc\">For small loom owners getting started.</div><div class=\"plan-price\"><span class=\"price\">₹1,499</span> <span class=\"period\">/ month</span></div><ul class=\"features-list\"><li>Up to 10 Looms / Machines</li><li>Up to 15 Workers</li><li>Production Log Book</li><li>Basic Stock Control</li><li>Email Support</li></ul><form method=\"POST\" action=\"/checkout\"><input type=\"hidden\" name=\"plan\" value=\"starter\"> <button type=\"submit\" class=\"btn-select\">Select Starter</button></form><div class=\"simulate-notice\">Billed monthly</div></div><!-- Pro Plan --><div class=\"plan-card popular\"><div class=\"badge\">Most Popular</div><div class=\"plan-name\">Pro Bloom</div><div class=\"plan-desc\">For medium/large loom manufacturers.</div><div class=\"plan-price\"><span class=\"price\">₹2,999</span> <span class=\"period\">/ month</span></div><ul class=\"features-list\"><li>Unlimited Looms / Machines</li><li>Unlimited Workers</li><li>Advanced Production Metrics</li><li>Stock Tracking & alerts</li><li>Priority 24/7 Support</li><li>Shift Management Logs</li></ul><form method=\"POST\" action=\"/checkout\"><input type=\"hidden\" name=\"plan\" value=\"pro\"> <button type=\"submit\" class=\"btn-select\">Select Pro</button></form><div class=\"simulate-notice\">Billed monthly</div></div><!-- Enterprise Plan --><div class=\"plan-card\"><div class=\"plan-name\">Enterprise</div><div class=\"plan-desc\">Custom integrations & multiple factories.</div><div class=\"plan-price\"><span class=\"price\">₹5,999</span> <span class=\"period\">/ month</span></div><ul class=\"features-list\"><li>Multi-Factory Administration</li><li>Custom API Integrations</li><li>Dedicated Account Rep</li><li>SLA Guaranteed Uptime</li><li>Custom Reporting Modules</li></ul><form method=\"POST\" action=\"/checkout\"><input type=\"hidden\" name=\"plan\" value=\"enterprise\"> <button type=\"submit\" class=\"btn-select\">Select Enterprise</button></form><div class=\"simulate-notice\">Billed monthly</div></div></div></body></html>")
+		if googleEnabled {
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 27, "<a href=\"/auth/google/login\" class=\"btn-google\">")
+			if templ_7745c5c3_Err != nil {
+				return templ_7745c5c3_Err
+			}
+			templ_7745c5c3_Err = googleIcon().Render(ctx, templ_7745c5c3_Buffer)
+			if templ_7745c5c3_Err != nil {
+				return templ_7745c5c3_Err
+			}
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 28, "Continue with Google</a><div class=\"oauth-divider\">or continue with password</div>")
+			if templ_7745c5c3_Err != nil {
+				return templ_7745c5c3_Err
+			}
+		}
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 29, "<form method=\"POST\" action=\"/login\" id=\"loginForm\"><div class=\"form-group\"><label for=\"email\">Email</label> <input type=\"email\" id=\"email\" name=\"email\" class=\"form-control\" placeholder=\"e.g. john@example.com\" autofocus></div><div style=\"text-align: center; color: var(--muted); margin-bottom: 20px; font-weight: 600; font-size: 14px;\">OR</div><div class=\"form-group\"><label for=\"phone\">Phone Number</label> <input type=\"tel\" id=\"phone\" name=\"phone\" class=\"form-control\" placeholder=\"e.g. 9876543210\"></div><div class=\"form-group\"><label for=\"password\">Password</label> <input type=\"password\" id=\"password\" name=\"password\" class=\"form-control\" placeholder=\"Enter your password\" required></div><button type=\"submit\" class=\"btn\">Login</button></form><script>\r\n\t\t\t\t\tconst emailInput = document.getElementById('email');\r\n\t\t\t\t\tconst phoneInput = document.getElementById('phone');\r\n\t\t\t\t\tconst form = document.getElementById('loginForm');\r\n\r\n\t\t\t\t\tfunction updateRequired() {\r\n\t\t\t\t\t\tif (emailInput.value.trim() !== '') {\r\n\t\t\t\t\t\t\tphoneInput.disabled = true;\r\n\t\t\t\t\t\t\tphoneInput.removeAttribute('required');\r\n\t\t\t\t\t\t\temailInput.setAttribute('required', 'required');\r\n\t\t\t\t\t\t} else if (phoneInput.value.trim() !== '') {\r\n\t\t\t\t\t\t\temailInput.disabled = true;\r\n\t\t\t\t\t\t\temailInput.removeAttribute('required');\r\n\t\t\t\t\t\t\tphoneInput.setAttribute('required', 'required');\r\n\t\t\t\t\t\t} else {\r\n\t\t\t\t\t\t\temailInput.disabled = false;\r\n\t\t\t\t\t\t\tphoneInput.disabled = false;\r\n\t\t\t\t\t\t\temailInput.removeAttribute('required');\r\n\t\t\t\t\t\t\tphoneInput.removeAttribute('required');\r\n\t\t\t\t\t\t}\r\n\t\t\t\t\t}\r\n\r\n\t\t\t\t\temailInput.addEventListener('input', updateRequired);\r\n\t\t\t\t\tphoneInput.addEventListener('input', updateRequired);\r\n\r\n\t\t\t\t\tform.addEventListener('submit', (e) => {\r\n\t\t\t\t\t\tif (emailInput.value.trim() === '' && phoneInput.value.trim() === '') {\r\n\t\t\t\t\t\t\te.preventDefault();\r\n\t\t\t\t\t\t\talert('Please enter either your email or phone number.');\r\n\t\t\t\t\t\t}\r\n\t\t\t\t\t});\r\n\t\t\t\t</script><div class=\"auth-link\">Don't have an account? <a href=\"/setup\">Register</a></div></div></body></html>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
