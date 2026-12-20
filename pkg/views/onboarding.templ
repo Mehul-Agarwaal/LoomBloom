@@ -4,7 +4,24 @@ import (
 	"loombloom/pkg/store"
 )
 
-templ SetupPage(errStr string) {
+type SetupPageData struct {
+	Error         string
+	GoogleEnabled bool
+	GooglePending bool
+	OwnerName     string
+	OwnerEmail    string
+}
+
+templ googleIcon() {
+	<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" style="flex-shrink:0;">
+		<path fill="#EA4335" d="M9 3.48c1.69 0 2.83.73 3.48 1.34l2.54-2.48C13.46.89 11.43 0 9 0 5.48 0 2.44 2.02.96 4.96l2.91 2.26C4.6 5.05 6.62 3.48 9 3.48z"></path>
+		<path fill="#4285F4" d="M17.64 9.2c0-.74-.06-1.28-.19-1.84H9v3.34h4.96c-.1.83-.64 2.08-1.84 2.92l2.84 2.2c1.7-1.57 2.68-3.88 2.68-6.62z"></path>
+		<path fill="#FBBC05" d="M3.88 10.78A5.54 5.54 0 0 1 3.58 9c0-.62.11-1.22.29-1.78L.96 4.96A9.008 9.008 0 0 0 0 9c0 1.45.35 2.82.96 4.04l2.92-2.26z"></path>
+		<path fill="#34A853" d="M9 18c2.43 0 4.47-.8 5.96-2.18l-2.84-2.2c-.76.53-1.78.9-3.12.9-2.38 0-4.4-1.57-5.12-3.74L.97 13.04C2.45 15.98 5.48 18 9 18z"></path>
+	</svg>
+}
+
+templ SetupPage(data SetupPageData) {
 	<!doctype html>
 	<html lang="en">
 		<head>
@@ -166,6 +183,85 @@ templ SetupPage(errStr string) {
 				.auth-link a:hover {
 					text-decoration: underline;
 				}
+				.btn-google {
+					display: inline-flex;
+					align-items: center;
+					justify-content: center;
+					gap: 10px;
+					width: 100%;
+					height: 44px;
+					border-radius: 8px;
+					font-size: 14px;
+					font-weight: 600;
+					border: 1px solid rgba(255, 255, 255, 0.14);
+					background: rgba(255, 255, 255, 0.05);
+					color: var(--ink);
+					text-decoration: none;
+					cursor: pointer;
+					transition: all 0.2s ease;
+					font-family: inherit;
+				}
+				.btn-google:hover {
+					background: rgba(255, 255, 255, 0.1);
+					border-color: rgba(0, 229, 255, 0.35);
+					transform: translateY(-1px);
+				}
+				.oauth-divider {
+					display: flex;
+					align-items: center;
+					gap: 12px;
+					margin: 20px 0;
+					color: var(--muted);
+					font-size: 12px;
+					font-weight: 600;
+					letter-spacing: 0.06em;
+					text-transform: uppercase;
+				}
+				.oauth-divider::before,
+				.oauth-divider::after {
+					content: "";
+					flex: 1;
+					height: 1px;
+					background: rgba(255, 255, 255, 0.1);
+				}
+				.google-badge {
+					display: flex;
+					align-items: center;
+					justify-content: space-between;
+					gap: 10px;
+					padding: 12px 14px;
+					border-radius: 8px;
+					margin-bottom: 20px;
+					background: rgba(0, 229, 255, 0.08);
+					border: 1px solid rgba(0, 229, 255, 0.22);
+					font-size: 13px;
+					color: var(--ink);
+				}
+				.google-badge-left {
+					display: flex;
+					align-items: center;
+					gap: 10px;
+					min-width: 0;
+				}
+				.google-badge-email {
+					overflow: hidden;
+					text-overflow: ellipsis;
+					white-space: nowrap;
+				}
+				.google-badge a {
+					color: var(--neon-purple);
+					text-decoration: none;
+					font-size: 12px;
+					font-weight: 600;
+					flex-shrink: 0;
+				}
+				.google-badge a:hover {
+					text-decoration: underline;
+				}
+				.form-control[readonly] {
+					opacity: 0.72;
+					cursor: not-allowed;
+				}
 			</style>
 		</head>
 		<body>
@@ -175,12 +271,33 @@ templ SetupPage(errStr string) {
 					<h1>LoomBloom</h1>
 				</div>
 				<div class="header-text">
-					<h2>Enterprise Setup</h2>
-					<p>Register your enterprise details to begin</p>
+					if data.GooglePending {
+						<h2>Complete Enterprise Setup</h2>
+						<p>Finish registering your enterprise to continue</p>
+					} else {
+						<h2>Enterprise Setup</h2>
+						<p>Register your enterprise details to begin</p>
+					}
 				</div>
 				
-				if errStr != "" {
-					<div class="alert">{ errStr }</div>
+				if data.Error != "" {
+					<div class="alert">{ data.Error }</div>
+				}
+
+				if data.GooglePending {
+					<div class="google-badge">
+						<div class="google-badge-left">
+							@googleIcon()
+							<span class="google-badge-email">{ data.OwnerEmail }</span>
+						</div>
+						<a href="/setup?clear_google=1">Change</a>
+					</div>
+				} else if data.GoogleEnabled {
+					<a href="/auth/google/login" class="btn-google">
+						@googleIcon()
+						Continue with Google
+					</a>
+					<div class="oauth-divider">or register with email</div>
 				}
 
 				<form method="POST" action="/setup">
@@ -194,21 +311,33 @@ templ SetupPage(errStr string) {
 					</div>
 					<div class="form-group">
 						<label for="owner_name">Owner Name</label>
-						<input type="text" id="owner_name" name="owner_name" class="form-control" placeholder="e.g. John Doe" required/>
+						<input type="text" id="owner_name" name="owner_name" class="form-control" placeholder="e.g. John Doe" value={ data.OwnerName } required/>
 					</div>
 					<div class="form-group">
 						<label for="owner_email">Owner Email</label>
-						<input type="email" id="owner_email" name="owner_email" class="form-control" placeholder="e.g. john@example.com" required/>
+						if data.GooglePending {
+							<input type="email" id="owner_email" name="owner_email" class="form-control" value={ data.OwnerEmail } readonly required/>
+						} else {
+							<input type="email" id="owner_email" name="owner_email" class="form-control" placeholder="e.g. john@example.com" required/>
+						}
 					</div>
 					<div class="form-group">
 						<label for="phone">Owner Phone Number</label>
 						<input type="tel" id="phone" name="phone" class="form-control" placeholder="e.g. 9876543210" required/>
 					</div>
-					<div class="form-group">
-						<label for="password">Password</label>
-						<input type="password" id="password" name="password" class="form-control" placeholder="Create a password" required/>
-					</div>
-					<button type="submit" class="btn">Register</button>
+					if !data.GooglePending {
+						<div class="form-group">
+							<label for="password">Password</label>
+							<input type="password" id="password" name="password" class="form-control" placeholder="Create a password" required/>
+						</div>
+					}
+					<button type="submit" class="btn">
+						if data.GooglePending {
+							Complete Setup
+						} else {
+							Register
+						}
+					</button>
 				</form>
 				<div class="auth-link">
 					Already have an account? <a href="/login">Login</a>
@@ -218,7 +347,7 @@ templ SetupPage(errStr string) {
 	</html>
 }
 
-templ LoginPage(errStr string) {
+templ LoginPage(errStr string, googleEnabled bool) {
 	<!doctype html>
 	<html lang="en">
 		<head>
@@ -381,6 +510,47 @@ templ LoginPage(errStr string) {
 				.auth-link a:hover {
 					text-decoration: underline;
 				}
+				.btn-google {
+					display: inline-flex;
+					align-items: center;
+					justify-content: center;
+					gap: 10px;
+					width: 100%;
+					height: 44px;
+					border-radius: 8px;
+					font-size: 14px;
+					font-weight: 600;
+					border: 1px solid rgba(255, 255, 255, 0.14);
+					background: rgba(255, 255, 255, 0.05);
+					color: var(--ink);
+					text-decoration: none;
+					cursor: pointer;
+					transition: all 0.2s ease;
+					font-family: inherit;
+				}
+				.btn-google:hover {
+					background: rgba(255, 255, 255, 0.1);
+					border-color: rgba(0, 229, 255, 0.35);
+					transform: translateY(-1px);
+				}
+				.oauth-divider {
+					display: flex;
+					align-items: center;
+					gap: 12px;
+					margin: 20px 0;
+					color: var(--muted);
+					font-size: 12px;
+					font-weight: 600;
+					letter-spacing: 0.06em;
+					text-transform: uppercase;
+				}
+				.oauth-divider::before,
+				.oauth-divider::after {
+					content: "";
+					flex: 1;
+					height: 1px;
+					background: rgba(255, 255, 255, 0.1);
+				}
 			</style>
 		</head>
 		<body>
@@ -396,6 +566,14 @@ templ LoginPage(errStr string) {
 				
 				if errStr != "" {
 					<div class="alert">{ errStr }</div>
+				}
+
+				if googleEnabled {
+					<a href="/auth/google/login" class="btn-google">
+						@googleIcon()
+						Continue with Google
+					</a>
+					<div class="oauth-divider">or continue with password</div>
 				}
 
 				<form method="POST" action="/login" id="loginForm">

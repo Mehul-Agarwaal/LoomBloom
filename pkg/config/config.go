@@ -10,24 +10,30 @@ import (
 )
 
 type Config struct {
-	AppEnv          string
-	HTTPAddr        string
-	DatabaseURL     string
-	ReadTimeout     time.Duration
-	WriteTimeout    time.Duration
-	ShutdownTimeout time.Duration
+	AppEnv             string
+	HTTPAddr           string
+	DatabaseURL        string
+	ReadTimeout        time.Duration
+	WriteTimeout       time.Duration
+	ShutdownTimeout    time.Duration
+	GoogleClientID     string
+	GoogleClientSecret string
+	GoogleRedirectURL  string
 }
 
 func Load() (Config, error) {
 	loadDotEnv(".env")
 
 	cfg := Config{
-		AppEnv:          getEnv("APP_ENV", "development"),
-		HTTPAddr:        getEnv("HTTP_ADDR", getPortFallback()),
-		DatabaseURL:     os.Getenv("DATABASE_URL"),
-		ReadTimeout:     getDuration("READ_TIMEOUT", 5*time.Second),
-		WriteTimeout:    getDuration("WRITE_TIMEOUT", 10*time.Second),
-		ShutdownTimeout: getDuration("SHUTDOWN_TIMEOUT", 10*time.Second),
+		AppEnv:             getEnv("APP_ENV", "development"),
+		HTTPAddr:           getEnv("HTTP_ADDR", getPortFallback()),
+		DatabaseURL:        os.Getenv("DATABASE_URL"),
+		ReadTimeout:        getDuration("READ_TIMEOUT", 5*time.Second),
+		WriteTimeout:       getDuration("WRITE_TIMEOUT", 10*time.Second),
+		ShutdownTimeout:    getDuration("SHUTDOWN_TIMEOUT", 10*time.Second),
+		GoogleClientID:     os.Getenv("GOOGLE_CLIENT_ID"),
+		GoogleClientSecret: os.Getenv("GOOGLE_CLIENT_SECRET"),
+		GoogleRedirectURL:  getEnv("GOOGLE_REDIRECT_URL", "http://localhost:8080/auth/google/callback"),
 	}
 
 	if cfg.DatabaseURL == "" {
