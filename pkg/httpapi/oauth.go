@@ -260,10 +260,6 @@ func (api API) googleCallbackHandler(w http.ResponseWriter, r *http.Request) {
 	if err == nil {
 		api.logger.Info("Google login: matched google_id", "org_id", org.ID)
 		api.createSessionCookie(w, r, org.ID)
-		if org.SubscriptionPlan == "" || org.SubscriptionPlan == "inactive" {
-			http.Redirect(w, r, "/plans", http.StatusSeeOther)
-			return
-		}
 		http.Redirect(w, r, "/", http.StatusSeeOther)
 		return
 	}
@@ -279,10 +275,6 @@ func (api API) googleCallbackHandler(w http.ResponseWriter, r *http.Request) {
 			}
 			api.logger.Info("Google login: linked existing account by email", "org_id", org.ID)
 			api.createSessionCookie(w, r, org.ID)
-			if org.SubscriptionPlan == "" || org.SubscriptionPlan == "inactive" {
-				http.Redirect(w, r, "/plans", http.StatusSeeOther)
-				return
-			}
 			http.Redirect(w, r, "/", http.StatusSeeOther)
 			return
 		}

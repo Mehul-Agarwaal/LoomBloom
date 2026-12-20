@@ -8,10 +8,6 @@ package views
 import "github.com/a-h/templ"
 import templruntime "github.com/a-h/templ/runtime"
 
-import (
-	"loombloom/pkg/store"
-)
-
 type SetupPageData struct {
 	Error         string
 	GoogleEnabled bool
@@ -97,7 +93,7 @@ func SetupPage(data SetupPageData) templ.Component {
 			var templ_7745c5c3_Var3 string
 			templ_7745c5c3_Var3, templ_7745c5c3_Err = templ.JoinStringErrs(data.Error)
 			if templ_7745c5c3_Err != nil {
-				return templ.Error{Err: templ_7745c5c3_Err, FileName: `pkg/views/onboarding.templ`, Line: 284, Col: 36}
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `pkg/views/onboarding.templ`, Line: 280, Col: 36}
 			}
 			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var3))
 			if templ_7745c5c3_Err != nil {
@@ -124,7 +120,7 @@ func SetupPage(data SetupPageData) templ.Component {
 			var templ_7745c5c3_Var4 string
 			templ_7745c5c3_Var4, templ_7745c5c3_Err = templ.JoinStringErrs(data.OwnerEmail)
 			if templ_7745c5c3_Err != nil {
-				return templ.Error{Err: templ_7745c5c3_Err, FileName: `pkg/views/onboarding.templ`, Line: 291, Col: 57}
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `pkg/views/onboarding.templ`, Line: 287, Col: 57}
 			}
 			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var4))
 			if templ_7745c5c3_Err != nil {
@@ -155,7 +151,7 @@ func SetupPage(data SetupPageData) templ.Component {
 		var templ_7745c5c3_Var5 string
 		templ_7745c5c3_Var5, templ_7745c5c3_Err = templ.ResolveAttributeValue(data.OwnerName)
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `pkg/views/onboarding.templ`, Line: 314, Col: 130}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `pkg/views/onboarding.templ`, Line: 310, Col: 130}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var5)
 		if templ_7745c5c3_Err != nil {
@@ -173,7 +169,7 @@ func SetupPage(data SetupPageData) templ.Component {
 			var templ_7745c5c3_Var6 string
 			templ_7745c5c3_Var6, templ_7745c5c3_Err = templ.ResolveAttributeValue(data.OwnerEmail)
 			if templ_7745c5c3_Err != nil {
-				return templ.Error{Err: templ_7745c5c3_Err, FileName: `pkg/views/onboarding.templ`, Line: 319, Col: 107}
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `pkg/views/onboarding.templ`, Line: 315, Col: 107}
 			}
 			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var6)
 			if templ_7745c5c3_Err != nil {
@@ -255,7 +251,7 @@ func LoginPage(errStr string, googleEnabled bool) templ.Component {
 			var templ_7745c5c3_Var8 string
 			templ_7745c5c3_Var8, templ_7745c5c3_Err = templ.JoinStringErrs(errStr)
 			if templ_7745c5c3_Err != nil {
-				return templ.Error{Err: templ_7745c5c3_Err, FileName: `pkg/views/onboarding.templ`, Line: 568, Col: 32}
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `pkg/views/onboarding.templ`, Line: 564, Col: 32}
 			}
 			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var8))
 			if templ_7745c5c3_Err != nil {
@@ -281,58 +277,6 @@ func LoginPage(errStr string, googleEnabled bool) templ.Component {
 			}
 		}
 		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 29, "<form method=\"POST\" action=\"/login\" id=\"loginForm\"><div class=\"form-group\"><label for=\"email\">Email</label> <input type=\"email\" id=\"email\" name=\"email\" class=\"form-control\" placeholder=\"e.g. john@example.com\" autofocus></div><div style=\"text-align: center; color: var(--muted); margin-bottom: 20px; font-weight: 600; font-size: 14px;\">OR</div><div class=\"form-group\"><label for=\"phone\">Phone Number</label> <input type=\"tel\" id=\"phone\" name=\"phone\" class=\"form-control\" placeholder=\"e.g. 9876543210\"></div><div class=\"form-group\"><label for=\"password\">Password</label> <input type=\"password\" id=\"password\" name=\"password\" class=\"form-control\" placeholder=\"Enter your password\" required></div><button type=\"submit\" class=\"btn\">Login</button></form><script>\r\n\t\t\t\t\tconst emailInput = document.getElementById('email');\r\n\t\t\t\t\tconst phoneInput = document.getElementById('phone');\r\n\t\t\t\t\tconst form = document.getElementById('loginForm');\r\n\r\n\t\t\t\t\tfunction updateRequired() {\r\n\t\t\t\t\t\tif (emailInput.value.trim() !== '') {\r\n\t\t\t\t\t\t\tphoneInput.disabled = true;\r\n\t\t\t\t\t\t\tphoneInput.removeAttribute('required');\r\n\t\t\t\t\t\t\temailInput.setAttribute('required', 'required');\r\n\t\t\t\t\t\t} else if (phoneInput.value.trim() !== '') {\r\n\t\t\t\t\t\t\temailInput.disabled = true;\r\n\t\t\t\t\t\t\temailInput.removeAttribute('required');\r\n\t\t\t\t\t\t\tphoneInput.setAttribute('required', 'required');\r\n\t\t\t\t\t\t} else {\r\n\t\t\t\t\t\t\temailInput.disabled = false;\r\n\t\t\t\t\t\t\tphoneInput.disabled = false;\r\n\t\t\t\t\t\t\temailInput.removeAttribute('required');\r\n\t\t\t\t\t\t\tphoneInput.removeAttribute('required');\r\n\t\t\t\t\t\t}\r\n\t\t\t\t\t}\r\n\r\n\t\t\t\t\temailInput.addEventListener('input', updateRequired);\r\n\t\t\t\t\tphoneInput.addEventListener('input', updateRequired);\r\n\r\n\t\t\t\t\tform.addEventListener('submit', (e) => {\r\n\t\t\t\t\t\tif (emailInput.value.trim() === '' && phoneInput.value.trim() === '') {\r\n\t\t\t\t\t\t\te.preventDefault();\r\n\t\t\t\t\t\t\talert('Please enter either your email or phone number.');\r\n\t\t\t\t\t\t}\r\n\t\t\t\t\t});\r\n\t\t\t\t</script><div class=\"auth-link\">Don't have an account? <a href=\"/setup\">Register</a></div></div></body></html>")
-		if templ_7745c5c3_Err != nil {
-			return templ_7745c5c3_Err
-		}
-		return nil
-	})
-}
-
-func PlansPage(org store.Organization, errStr string) templ.Component {
-	return templruntime.GeneratedTemplate(func(templ_7745c5c3_Input templruntime.GeneratedComponentInput) (templ_7745c5c3_Err error) {
-		templ_7745c5c3_W, ctx := templ_7745c5c3_Input.Writer, templ_7745c5c3_Input.Context
-		if templ_7745c5c3_CtxErr := ctx.Err(); templ_7745c5c3_CtxErr != nil {
-			return templ_7745c5c3_CtxErr
-		}
-		templ_7745c5c3_Buffer, templ_7745c5c3_IsBuffer := templruntime.GetBuffer(templ_7745c5c3_W)
-		if !templ_7745c5c3_IsBuffer {
-			defer func() {
-				templ_7745c5c3_BufErr := templruntime.ReleaseBuffer(templ_7745c5c3_Buffer)
-				if templ_7745c5c3_Err == nil {
-					templ_7745c5c3_Err = templ_7745c5c3_BufErr
-				}
-			}()
-		}
-		ctx = templ.InitializeContext(ctx)
-		templ_7745c5c3_Var9 := templ.GetChildren(ctx)
-		if templ_7745c5c3_Var9 == nil {
-			templ_7745c5c3_Var9 = templ.NopComponent
-		}
-		ctx = templ.ClearChildren(ctx)
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 30, "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Select a Subscription Plan - LoomBloom</title><style>\r\n\t\t\t\t@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');\r\n\r\n\t\t\t\t:root {\r\n\t\t\t\t\tcolor-scheme: dark;\r\n\t\t\t\t\t--ink: #f8fafc;\r\n\t\t\t\t\t--muted: #94a3b8;\r\n\t\t\t\t\t--line: rgba(99, 102, 241, 0.12);\r\n\t\t\t\t\t--paper: #05070f;\r\n\t\t\t\t\t--panel: rgba(13, 17, 35, 0.65);\r\n\t\t\t\t\t--accent: #00e5ff;\r\n\t\t\t\t\t--accent-2: #c084fc;\r\n\t\t\t\t\t--neon-blue: #00e5ff;\r\n\t\t\t\t\t--neon-purple: #c084fc;\r\n\t\t\t\t\t--deep-purple: #7c3aed;\r\n\t\t\t\t\t--danger: #ff1744;\r\n\t\t\t\t\t--ok: #00e676;\r\n\t\t\t\t}\r\n\t\t\t\t* { box-sizing: border-box; }\r\n\t\t\t\tbody {\r\n\t\t\t\t\tmargin: 0;\r\n\t\t\t\t\tfont-family: 'Plus Jakarta Sans', Inter, sans-serif;\r\n\t\t\t\t\tcolor: var(--ink);\r\n\t\t\t\t\tbackground: radial-gradient(circle at 50% 0%, #150d30 0%, #05070f 75%);\r\n\t\t\t\t\tbackground-attachment: fixed;\r\n\t\t\t\t\tmin-height: 100vh;\r\n\t\t\t\t\tdisplay: flex;\r\n\t\t\t\t\tflex-direction: column;\r\n\t\t\t\t\talign-items: center;\r\n\t\t\t\t\tpadding: 40px 24px;\r\n\t\t\t\t}\r\n\t\t\t\t.header {\r\n\t\t\t\t\ttext-align: center;\r\n\t\t\t\t\tmargin-bottom: 48px;\r\n\t\t\t\t\tmax-width: 600px;\r\n\t\t\t\t}\r\n\t\t\t\t.brand {\r\n\t\t\t\t\tdisplay: flex;\r\n\t\t\t\t\talign-items: center;\r\n\t\t\t\t\tjustify-content: center;\r\n\t\t\t\t\tgap: 12px;\r\n\t\t\t\t\tmargin-bottom: 24px;\r\n\t\t\t\t}\r\n\t\t\t\t.mark {\r\n\t\t\t\t\tdisplay: grid;\r\n\t\t\t\t\tplace-items: center;\r\n\t\t\t\t\twidth: 44px;\r\n\t\t\t\t\theight: 44px;\r\n\t\t\t\t\tborder-radius: 12px;\r\n\t\t\t\t\tbackground: linear-gradient(135deg, var(--neon-blue), var(--deep-purple));\r\n\t\t\t\t\tcolor: #05070f;\r\n\t\t\t\t\tfont-weight: 800;\r\n\t\t\t\t\tfont-size: 18px;\r\n\t\t\t\t\tbox-shadow: 0 0 20px rgba(0, 229, 255, 0.35);\r\n\t\t\t\t\tfont-family: 'Outfit', sans-serif;\r\n\t\t\t\t}\r\n\t\t\t\t.brand h1 {\r\n\t\t\t\t\tfont-family: 'Outfit', sans-serif;\r\n\t\t\t\t\tfont-size: 26px;\r\n\t\t\t\t\tfont-weight: 700;\r\n\t\t\t\t\tmargin: 0;\r\n\t\t\t\t\tletter-spacing: -0.5px;\r\n\t\t\t\t}\r\n\t\t\t\t.header h2 {\r\n\t\t\t\t\tfont-family: 'Outfit', sans-serif;\r\n\t\t\t\t\tfont-size: 32px;\r\n\t\t\t\t\tfont-weight: 700;\r\n\t\t\t\t\tmargin: 0 0 12px 0;\r\n\t\t\t\t\tbackground: linear-gradient(to right, #ffffff, #94a3b8);\r\n\t\t\t\t\t-webkit-background-clip: text;\r\n\t\t\t\t\t-webkit-text-fill-color: transparent;\r\n\t\t\t\t}\r\n\t\t\t\t.header p {\r\n\t\t\t\t\tfont-size: 16px;\r\n\t\t\t\t\tcolor: var(--muted);\r\n\t\t\t\t\tmargin: 0;\r\n\t\t\t\t\tline-height: 1.5;\r\n\t\t\t\t}\r\n\t\t\t\t.plans-grid {\r\n\t\t\t\t\tdisplay: grid;\r\n\t\t\t\t\tgrid-template-columns: repeat(auto-fit, minmax(280px, 1fr));\r\n\t\t\t\t\tgap: 32px;\r\n\t\t\t\t\twidth: 100%;\r\n\t\t\t\t\tmax-width: 960px;\r\n\t\t\t\t\tmargin-bottom: 48px;\r\n\t\t\t\t}\r\n\t\t\t\t.plan-card {\r\n\t\t\t\t\tbackground: var(--panel);\r\n\t\t\t\t\tborder: 1px solid var(--line);\r\n\t\t\t\t\tborder-radius: 16px;\r\n\t\t\t\t\tpadding: 40px 32px;\r\n\t\t\t\t\tdisplay: flex;\r\n\t\t\t\t\tflex-direction: column;\r\n\t\t\t\t\tbackdrop-filter: blur(16px);\r\n\t\t\t\t\tbox-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);\r\n\t\t\t\t\tposition: relative;\r\n\t\t\t\t\ttransition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);\r\n\t\t\t\t\toverflow: hidden;\r\n\t\t\t\t}\r\n\t\t\t\t.plan-card:hover {\r\n\t\t\t\t\tborder-color: rgba(0, 229, 255, 0.25);\r\n\t\t\t\t\tbox-shadow: 0 12px 40px rgba(0, 229, 255, 0.06), 0 0 15px rgba(192, 132, 252, 0.05);\r\n\t\t\t\t\ttransform: translateY(-4px);\r\n\t\t\t\t}\r\n\t\t\t\t.plan-card.popular {\r\n\t\t\t\t\tborder-color: rgba(192, 132, 252, 0.4);\r\n\t\t\t\t\tbox-shadow: 0 8px 32px 0 rgba(192, 132, 252, 0.08);\r\n\t\t\t\t}\r\n\t\t\t\t.plan-card.popular:hover {\r\n\t\t\t\t\tborder-color: var(--neon-purple);\r\n\t\t\t\t\tbox-shadow: 0 12px 40px rgba(192, 132, 252, 0.15), 0 0 20px rgba(0, 229, 255, 0.08);\r\n\t\t\t\t}\r\n\t\t\t\t.badge {\r\n\t\t\t\t\tposition: absolute;\r\n\t\t\t\t\ttop: 16px;\r\n\t\t\t\t\tright: 16px;\r\n\t\t\t\t\tbackground: linear-gradient(135deg, var(--neon-purple), var(--deep-purple));\r\n\t\t\t\t\tcolor: #05070f;\r\n\t\t\t\t\tfont-size: 11px;\r\n\t\t\t\t\tfont-weight: 700;\r\n\t\t\t\t\tpadding: 4px 10px;\r\n\t\t\t\t\tborder-radius: 999px;\r\n\t\t\t\t\ttext-transform: uppercase;\r\n\t\t\t\t\tletter-spacing: 0.5px;\r\n\t\t\t\t}\r\n\t\t\t\t.plan-name {\r\n\t\t\t\t\tfont-family: 'Outfit', sans-serif;\r\n\t\t\t\t\tfont-size: 22px;\r\n\t\t\t\t\tfont-weight: 600;\r\n\t\t\t\t\tmargin-bottom: 8px;\r\n\t\t\t\t\tcolor: var(--ink);\r\n\t\t\t\t}\r\n\t\t\t\t.plan-card.popular .plan-name {\r\n\t\t\t\t\tcolor: var(--neon-purple);\r\n\t\t\t\t}\r\n\t\t\t\t.plan-desc {\r\n\t\t\t\t\tfont-size: 13px;\r\n\t\t\t\t\tcolor: var(--muted);\r\n\t\t\t\t\tmargin-bottom: 24px;\r\n\t\t\t\t\tmin-height: 36px;\r\n\t\t\t\t}\r\n\t\t\t\t.plan-price {\r\n\t\t\t\t\tmargin-bottom: 28px;\r\n\t\t\t\t\tdisplay: flex;\r\n\t\t\t\t\talign-items: baseline;\r\n\t\t\t\t\tgap: 4px;\r\n\t\t\t\t}\r\n\t\t\t\t.price {\r\n\t\t\t\t\tfont-family: 'Outfit', sans-serif;\r\n\t\t\t\t\tfont-size: 40px;\r\n\t\t\t\t\tfont-weight: 700;\r\n\t\t\t\t\tcolor: var(--ink);\r\n\t\t\t\t}\r\n\t\t\t\t.period {\r\n\t\t\t\t\tfont-size: 14px;\r\n\t\t\t\t\tcolor: var(--muted);\r\n\t\t\t\t}\r\n\t\t\t\t.features-list {\r\n\t\t\t\t\tlist-style: none;\r\n\t\t\t\t\tpadding: 0;\r\n\t\t\t\t\tmargin: 0 0 36px 0;\r\n\t\t\t\t\tflex-grow: 1;\r\n\t\t\t\t}\r\n\t\t\t\t.features-list li {\r\n\t\t\t\t\tdisplay: flex;\r\n\t\t\t\t\talign-items: center;\r\n\t\t\t\t\tgap: 10px;\r\n\t\t\t\t\tfont-size: 14px;\r\n\t\t\t\t\tcolor: var(--ink);\r\n\t\t\t\t\tmargin-bottom: 12px;\r\n\t\t\t\t}\r\n\t\t\t\t.features-list li::before {\r\n\t\t\t\t\tcontent: \"✓\";\r\n\t\t\t\t\tcolor: var(--ok);\r\n\t\t\t\t\tfont-weight: 700;\r\n\t\t\t\t}\r\n\t\t\t\t.btn-select {\r\n\t\t\t\t\tdisplay: inline-flex;\r\n\t\t\t\t\talign-items: center;\r\n\t\t\t\t\tjustify-content: center;\r\n\t\t\t\t\twidth: 100%;\r\n\t\t\t\t\theight: 44px;\r\n\t\t\t\t\tborder-radius: 8px;\r\n\t\t\t\t\tfont-size: 15px;\r\n\t\t\t\t\tfont-weight: 600;\r\n\t\t\t\t\tborder: 1px solid rgba(255, 255, 255, 0.08);\r\n\t\t\t\t\tcursor: pointer;\r\n\t\t\t\t\tbackground: rgba(255, 255, 255, 0.03);\r\n\t\t\t\t\tcolor: var(--ink);\r\n\t\t\t\t\ttransition: all 0.2s;\r\n\t\t\t\t\tfont-family: inherit;\r\n\t\t\t\t\ttext-decoration: none;\r\n\t\t\t\t}\r\n\t\t\t\t.btn-select:hover {\r\n\t\t\t\t\tbackground: rgba(255, 255, 255, 0.08);\r\n\t\t\t\t\tborder-color: rgba(255, 255, 255, 0.15);\r\n\t\t\t\t}\r\n\t\t\t\t.plan-card.popular .btn-select {\r\n\t\t\t\t\tbackground: linear-gradient(135deg, var(--neon-blue), var(--deep-purple));\r\n\t\t\t\t\tcolor: #05070f;\r\n\t\t\t\t\tborder: none;\r\n\t\t\t\t\tbox-shadow: 0 4px 15px rgba(0, 229, 255, 0.15);\r\n\t\t\t\t}\r\n\t\t\t\t.plan-card.popular .btn-select:hover {\r\n\t\t\t\t\ttransform: translateY(-1px);\r\n\t\t\t\t\tbox-shadow: 0 6px 20px rgba(0, 229, 255, 0.3), 0 0 10px rgba(192, 132, 252, 0.2);\r\n\t\t\t\t}\r\n\t\t\t\t.alert {\r\n\t\t\t\t\tpadding: 12px 16px;\r\n\t\t\t\t\tborder-radius: 8px;\r\n\t\t\t\t\tmargin-bottom: 24px;\r\n\t\t\t\t\tfont-size: 14px;\r\n\t\t\t\t\tbackground: rgba(255, 23, 68, 0.12);\r\n\t\t\t\t\tborder: 1px solid rgba(255, 23, 68, 0.2);\r\n\t\t\t\t\tcolor: var(--danger);\r\n\t\t\t\t\tmax-width: 600px;\r\n\t\t\t\t\twidth: 100%;\r\n\t\t\t\t\ttext-align: center;\r\n\t\t\t\t}\r\n\t\t\t\t.simulate-notice {\r\n\t\t\t\t\tfont-size: 12px;\r\n\t\t\t\t\tcolor: var(--muted);\r\n\t\t\t\t\ttext-align: center;\r\n\t\t\t\t\tmargin-top: 16px;\r\n\t\t\t\t}\r\n\t\t\t</style></head><body><div class=\"header\"><div class=\"brand\"><div class=\"mark\">LB</div><h1>LoomBloom</h1></div><h2>Choose Your Enterprise Plan</h2><p>Scale your loom operations with precise tracking, worker payroll details, and real-time production metrics.</p></div>")
-		if templ_7745c5c3_Err != nil {
-			return templ_7745c5c3_Err
-		}
-		if errStr != "" {
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 31, "<div class=\"alert\">")
-			if templ_7745c5c3_Err != nil {
-				return templ_7745c5c3_Err
-			}
-			var templ_7745c5c3_Var10 string
-			templ_7745c5c3_Var10, templ_7745c5c3_Err = templ.JoinStringErrs(errStr)
-			if templ_7745c5c3_Err != nil {
-				return templ.Error{Err: templ_7745c5c3_Err, FileName: `pkg/views/onboarding.templ`, Line: 881, Col: 31}
-			}
-			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var10))
-			if templ_7745c5c3_Err != nil {
-				return templ_7745c5c3_Err
-			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 32, "</div>")
-			if templ_7745c5c3_Err != nil {
-				return templ_7745c5c3_Err
-			}
-		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 33, "<div class=\"plans-grid\"><!-- Starter Plan --><div class=\"plan-card\"><div class=\"plan-name\">Starter</div><div class=\"plan-desc\">For small loom owners getting started.</div><div class=\"plan-price\"><span class=\"price\">₹1,499</span> <span class=\"period\">/ month</span></div><ul class=\"features-list\"><li>Up to 10 Looms / Machines</li><li>Up to 15 Workers</li><li>Production Log Book</li><li>Basic Stock Control</li><li>Email Support</li></ul><form method=\"POST\" action=\"/checkout\"><input type=\"hidden\" name=\"plan\" value=\"starter\"> <button type=\"submit\" class=\"btn-select\">Select Starter</button></form><div class=\"simulate-notice\">Billed monthly</div></div><!-- Pro Plan --><div class=\"plan-card popular\"><div class=\"badge\">Most Popular</div><div class=\"plan-name\">Pro Bloom</div><div class=\"plan-desc\">For medium/large loom manufacturers.</div><div class=\"plan-price\"><span class=\"price\">₹2,999</span> <span class=\"period\">/ month</span></div><ul class=\"features-list\"><li>Unlimited Looms / Machines</li><li>Unlimited Workers</li><li>Advanced Production Metrics</li><li>Stock Tracking & alerts</li><li>Priority 24/7 Support</li><li>Shift Management Logs</li></ul><form method=\"POST\" action=\"/checkout\"><input type=\"hidden\" name=\"plan\" value=\"pro\"> <button type=\"submit\" class=\"btn-select\">Select Pro</button></form><div class=\"simulate-notice\">Billed monthly</div></div><!-- Enterprise Plan --><div class=\"plan-card\"><div class=\"plan-name\">Enterprise</div><div class=\"plan-desc\">Custom integrations & multiple factories.</div><div class=\"plan-price\"><span class=\"price\">₹5,999</span> <span class=\"period\">/ month</span></div><ul class=\"features-list\"><li>Multi-Factory Administration</li><li>Custom API Integrations</li><li>Dedicated Account Rep</li><li>SLA Guaranteed Uptime</li><li>Custom Reporting Modules</li></ul><form method=\"POST\" action=\"/checkout\"><input type=\"hidden\" name=\"plan\" value=\"enterprise\"> <button type=\"submit\" class=\"btn-select\">Select Enterprise</button></form><div class=\"simulate-notice\">Billed monthly</div></div></div></body></html>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
