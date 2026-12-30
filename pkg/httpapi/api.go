@@ -30,8 +30,12 @@ func New(store store.Store, logger *slog.Logger, opts ...Option) API {
 func (api API) Routes() http.Handler {
 	mux := http.NewServeMux()
 
-	// Static brand assets
-	mux.Handle("GET /images/", http.FileServer(http.FS(public.Assets)))
+	// Static brand assets with long-lived browser/CDN caching
+	imageServer := http.FileServer(http.FS(public.Assets))
+	mux.Handle("GET /images/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Cache-Control", "public, max-age=604800, stale-while-revalidate=86400")
+		imageServer.ServeHTTP(w, r)
+	}))
 
 	// Dashboard
 	mux.HandleFunc("GET /", api.dashboard)
